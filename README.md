@@ -5,7 +5,7 @@
 **An interactive deep dive into how Large Language Models work —  
 built directly from the lectures of Andrej Karpathy & Julia Turc.**
 
-[![Open Site](https://img.shields.io/badge/Open-Live_Site-4ecdc4?style=for-the-badge&logo=github&logoColor=white)](https://sergiio.github.io/llm-masterclass/)
+[![Open Site](https://img.shields.io/badge/Open-Live_Site-4ecdc4?style=for-the-badge&logo=github&logoColor=white)](https://sergiiob.github.io/llm-masterclass/)
 [![Karpathy](https://img.shields.io/badge/Karpathy-3_Videos-6c5ce7?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@AndrejKarpathy)
 [![Julia Turc](https://img.shields.io/badge/Julia_Turc-5_Videos-4ecdc4?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@juliaturc1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
@@ -33,11 +33,11 @@ A pair of interactive HTML documents that compress **8 video lectures** (20+ hou
 ## 🚀 Quick Start
 
 **Option 1 — Open the live site:**  
-👉 **[sergiio.github.io/llm-masterclass](https://sergiio.github.io/llm-masterclass/)**
+👉 **[sergiiob.github.io/llm-masterclass](https://sergiiob.github.io/llm-masterclass/)**
 
 **Option 2 — Run locally:**
 ```bash
-git clone https://github.com/sergiio/llm-masterclass.git
+git clone https://github.com/SergiioB/llm-masterclass.git
 cd llm-masterclass
 # Open index.html in any browser — no server needed
 ```

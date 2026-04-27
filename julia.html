@@ -69,6 +69,16 @@ table.ct th{background:var(--bg3);color:var(--text);font-weight:600}
 table.ct tr:hover{background:rgba(78,205,196,.05)}
 .ia{background:var(--bg);border:1px solid var(--bg3);border-radius:var(--rs);padding:16px;margin:10px 0;min-height:50px}
 mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-radius:3px}
+.fm{background:var(--bg);border:1px solid var(--bg3);border-radius:var(--r);padding:18px 24px;margin:14px 0;text-align:center;font-family:'Cascadia Code','Fira Code',monospace;font-size:1.05rem;color:var(--text);line-height:2.2;overflow-x:auto}
+.fm .fl{color:var(--text3);font-size:.72rem;font-family:'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;text-align:left}
+.fm .v{color:var(--accent);font-style:italic}
+.fm .op{color:var(--text3);padding:0 4px}
+.fm .fn{color:var(--accent3)}
+.fm .cmt{color:var(--text3);font-size:.82rem;font-style:italic;font-family:'Segoe UI',system-ui,sans-serif;padding-left:16px;border-left:2px solid var(--bg4);margin-top:10px;text-align:left}
+.fm .step{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--bg4)}
+.fm table{margin:8px auto;border-collapse:collapse}
+.fm table td{padding:4px 12px;text-align:center;border:none;font-size:.95rem}
+.fm table th{padding:4px 12px;text-align:center;border:none;color:var(--text3);font-size:.75rem;font-weight:400;text-transform:uppercase;letter-spacing:.5px}
 .timeline{position:relative;padding-left:30px;margin:16px 0}
 .timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--bg3)}
 .timeline .t-item{position:relative;margin-bottom:16px}
@@ -164,14 +174,36 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <li><strong>Zero point (Z)</strong>: "When the range is asymmetric (e.g., minus 1 to plus 2), zero falls into a specific bucket called the zero point."</li>
 </ul>
 
-<div class="co co-quote"><div class="co-i">📐</div><div class="co-t"><strong>Julia's Key Formula</strong>"Given a real value R, quantization means dividing R by the scale S and rounding to the closest integer. Dequantization reverses this: R-hat = (Q - Z) × S. Of course, we can only recover an approximation because we cannot undo the rounding."</div></div>
+<div class="fm"><div class="fl">Quantization Scheme (as Julia derives it)</div>
+<table><tr><th>Step</th><th>Symmetric</th><th>Asymmetric (with zero point)</th></tr>
+<tr><td style="color:var(--text3)">Scale</td><td><span class="v">S</span> <span class="op">=</span> (<span class="v">β</span> − <span class="v">α</span>) <span class="op">/</span> (<span class="v">Q<sub>max</sub></span> − <span class="v">Q<sub>min</sub></span>)</td><td><span class="v">S</span> <span class="op">=</span> (<span class="v">β</span> − <span class="v">α</span>) <span class="op">/</span> (<span class="v">Q<sub>max</sub></span> − <span class="v">Q<sub>min</sub></span>)</td></tr>
+<tr><td style="color:var(--text3)">Zero point</td><td style="color:var(--text3)">Z = 0</td><td><span class="v">Z</span> <span class="op">=</span> <span class="fn">round</span>(−<span class="v">α</span> <span class="op">/</span> <span class="v">S</span>) + <span class="v">Q<sub>min</sub></span></td></tr>
+<tr><td style="color:var(--text3)">Quantize</td><td><span class="v">Q</span> <span class="op">=</span> <span class="fn">round</span>(<span class="v">R</span> <span class="op">/</span> <span class="v">S</span>)</td><td><span class="v">Q</span> <span class="op">=</span> <span class="fn">round</span>(<span class="v">R</span> <span class="op">/</span> <span class="v">S</span>) + <span class="v">Z</span></td></tr>
+<tr><td style="color:var(--text3)">Dequantize</td><td><span class="v">R̂</span> <span class="op">=</span> <span class="v">Q</span> <span class="op">×</span> <span class="v">S</span></td><td><span class="v">R̂</span> <span class="op">=</span> (<span class="v">Q</span> − <span class="v">Z</span>) <span class="op">×</span> <span class="v">S</span></td></tr></table>
+<div class="cmt">As Julia notes: "We can only recover an approximation because we cannot undo the rounding." α and β are the clipping range min/max found during calibration.</div>
+</div>
 
 <h3>Fixed Point Arithmetic</h3>
 <p>Julia explains how to multiply integers by real-valued scales without floating point: <strong>"Fixed point means the decimal point doesn't float. We fix it. For example, $12.34 could be stored as 1234 with a scale of 100. In practice we use powers of two instead of base 10."</strong></p>
-<p>The key insight: <strong>"We express S as the product between a negative power of two and some other value S0 that we keep above 0.5. This way multiplying X × S translates to an integer multiplication followed by bit shifts."</strong></p>
+
+<div class="fm"><div class="fl">Fixed-Point Decomposition</div>
+<span class="v">S</span> <span class="op">=</span> 2<sup>−<span class="v">n</span></sup> <span class="op">×</span> <span class="v">S<sub>0</sub></span>
+<span class="step"></span>
+<span class="v">V<sub>stored</sub></span> <span class="op">=</span> <span class="fn">round</span>(<span class="v">V</span> <span class="op">×</span> 2<sup><span class="v">n</span></sup>)
+<span class="step"></span>
+<span class="v">X</span> <span class="op">×</span> <span class="v">S</span> <span class="op">=</span> (<span class="v">X</span> <span class="op">×</span> <span class="v">S<sub>0</sub></span>) <span class="op">»</span> <span class="v">n</span>
+<div class="cmt">"We absorb precision into the negative power of two so that S₀ stays above 0.5. Multiplying X × S becomes an integer multiplication followed by bit shifts." — S₀ is stored as a fixed-point number; n is a pre-computed shift.</div>
+</div>
 
 <h3>Matrix Multiplications</h3>
-<p>Julia explains why this matters at scale: <strong>"In a modern LLM like Llama 4, matrices of size 4000 × 4000 mean 10 billion operations. The scale S only needs to be applied once per output row — only a few thousand times. So when the hardware allows it, certain implementations actually perform the scale multiplication in floating point. The real bottleneck isn't compute, it's memory bandwidth."</strong></p>
+<p>Julia explains why this matters at scale: <strong>"In a modern LLM like Llama 4, matrices of size 4000 × 4000 mean 10 billion operations. The scale S only needs to be applied once per output row — only a few thousand times."</strong></p>
+
+<div class="fm"><div class="fl">Quantized Matrix Multiplication</div>
+<span class="v">C<sub>ij</sub></span> <span class="op">=</span> <span class="op">Σ</span><sub><span class="v">k</span></sub> <span class="fn">Q<sub>1</sub></span>[<span class="v">i</span>,<span class="v">k</span>] <span class="op">×</span> <span class="fn">Q<sub>2</sub></span>[<span class="v">k</span>,<span class="v">j</span>]
+<span class="step"></span>
+<span class="v">R̂<sub>3</sub></span> <span class="op">=</span> (<span class="v">C</span> <span class="op">−</span> <span class="v">Z<sub>1</sub></span><span class="op">·</span><span class="v">Z<sub>2</sub></span><span class="op">·</span><span class="v">n</span>) <span class="op">×</span> <span class="v">S<sub>1</sub></span> <span class="op">×</span> <span class="v">S<sub>2</sub></span>
+<div class="cmt">The integer dot-product C is computed first, then dequantized by the scales. The scale is applied once per output row — O(n) times, not O(n²). The real bottleneck isn't compute, it's memory bandwidth.</div>
+</div>
 </div>
 
 <!-- ============================================================ -->
@@ -214,16 +246,39 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <p>She explains the two-level scheme: "Eight regular blocks are grouped into one super block. Each regular block still contains 32 INT4 weights, but the scales and offsets are stored as INT8 — they are themselves quantized. To dequantize them, we need an extra pair of FP16 constants for the entire super block."</p>
 <p>This saves significant space: "For a 16B parameter model, the overhead is only 1 GB instead of 2."</p>
 
+<div class="fm"><div class="fl">K-Quants: Two-Level Dequantization</div>
+<span class="v">S<sub>block</sub></span> <span class="op">=</span> <span class="fn">dequant</span>(<span class="v">S<sub>int8</sub></span>, <span class="v">S<sub>super</sub></span><sup>FP16</sup>)
+<span class="step"></span>
+<span class="v">α<sub>block</sub></span> <span class="op">=</span> <span class="fn">dequant</span>(<span class="v">α<sub>int8</sub></span>, <span class="v">α<sub>super</sub></span><sup>FP16</sup>)
+<span class="step"></span>
+<span class="v">Ŵ</span> <span class="op">=</span> <span class="fn">dequant</span>(<span class="v">Q<sub>int4</sub></span>, <span class="v">S<sub>block</sub></span>, <span class="v">α<sub>block</sub></span>)
+<div class="cmt">"The super scale dequantizes the block scale which dequantizes the weights." Super block = 8 regular blocks of 32 weights each. Only 2 FP16 constants per super block instead of per regular block.</div>
+</div>
+
 <div class="co co-warn"><div class="co-i">🏷️</div><div class="co-t"><strong>What Does the K Stand For?</strong>"There are plenty of hypotheses online, but we don't know for sure. I believe it comes from Kavarov, the developer who submitted the K-quants pull request. Or it could stand for kernels. One thing I will tell you: it does NOT come from K-means clustering. This is a misunderstanding you'll see everywhere online."</div></div>
 
 <h3>Generation 3: I-Quants (Vector Quantization)</h3>
 <p>This is a major conceptual shift. Julia explains: <strong>"I-quants interpret groups of weights as vectors in an n-dimensional space. Quantizing means finding its nearest reference vector in a codebook and applying a scale."</strong></p>
-<p>For 8-dimensional vectors: "We're storing an 8-bit code plus 8 bits worth of signs. That's 2 bits per weight. The codebook always has positive coordinates; negative signs are stored separately, virtually expanding the codebook by 256×."</p>
+
+<div class="fm"><div class="fl">Vector Quantization (I-Quants)</div>
+<span class="v">code</span> <span class="op">=</span> <span class="fn">argmin</span><sub><span class="v">c</span></sub> <span class="op">‖</span> <span class="v">w</span> − <span class="v">v<sub>c</sub></span> <span class="op">‖</span>
+<span class="step"></span>
+<span class="v">ŵ</span> <span class="op">=</span> <span class="v">S</span> <span class="op">×</span> <span class="v">v<sub>code</sub></span> <span class="op">×</span> <span class="fn">signs</span>(<span class="v">w</span>)
+<div class="cmt">For 8-dimensional vectors: 8-bit code + 8 bits of signs = 2 bits/weight. Codebook has positive coordinates only; negative signs stored separately, virtually expanding the codebook by 256×.</div>
+</div>
 
 <h3>The Importance Matrix</h3>
 <p>Julia explains: <strong>"Not all model weights are equally important. A weight is considered important if small changes to it cause large changes in the model's output."</strong></p>
 <p>How it works: "We observe model behavior on a calibration dataset, typically a few hundred examples from WikiText. The importance score for each row combines the squared output activation with the magnitude of each individual weight."</p>
 <p>The key trick: "We decouple the constants used during quantization and dequantization. Instead of the original scale, we use an optimized S' that minimizes a weighted mean squared error, where the weights are the importance scores."</p>
+
+<div class="fm"><div class="fl">Importance-Weighted Optimization</div>
+<span class="v">Loss</span> <span class="op">=</span> <span class="op">Σ</span><sub><span class="v">i</span></sub> <span class="v">I<sub>i</sub></span> <span class="op">×</span> (<span class="v">W<sub>i</sub></span> − <span class="v">Ŵ<sub>i</sub></span>)<sup>2</sup>
+<div class="cmt">Where Iᵢ is the importance score and Ŵᵢ = (Qᵢ − Z′) × S′</div>
+<span class="step"></span>
+<span class="v">S′</span>, <span class="v">Z′</span> <span class="op">=</span> <span class="fn">argmin</span><sub><span class="v">S′, Z′</span></sub> <span class="v">Loss</span>(<span class="v">S′</span>, <span class="v">Z′</span>)
+<div class="cmt">"Since this is a simple quadratic, there's a closed-form expression for the optimal solution." GGUF also does a grid search around S to find the best clipping range.</div>
+</div>
 
 <h3>Mixed Precision (_S, _M, _L, _XL)</h3>
 <p>Julia clarifies: <strong>"Not all model weights get quantized down to the same bit width. Some weights are truly in 4 bits, some are in full precision (like layer norm), and some are in between. The small version uses Q5 and the medium version uses Q6 for these manually flagged weights."</strong></p>
@@ -242,6 +297,12 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <p>She shares a quote from Bill Gates that Microsoft uses: <strong>"I don't think there's anything unique about human intelligence. All the neurons in the brain that make up perceptions and emotions operate in a binary fashion."</strong></p>
 <p>But the reality: <strong>"The giveaway is in the title of their BitNet paper. They're not really 1-bit, but actually 1.58-bit. In 1-bit LLMs the binary weight values are -1 and +1. Ternary values use all three: -1, 0, +1. We need at least log₂(3) = 1.58 bits."</strong></p>
 
+<div class="fm"><div class="fl">Why 1.58 Bits?</div>
+<span class="v">Binary</span> <span class="op">:</span> {−1, +1} <span class="op">→</span> 2 values <span class="op">→</span> <span class="fn">log</span><sub>2</sub>(2) = <strong>1 bit</strong>
+<span class="step"></span>
+<span class="v">Ternary</span> <span class="op">:</span> {−1, 0, +1} <span class="op">→</span> 3 values <span class="op">→</span> <span class="fn">log</span><sub>2</sub>(3) ≈ <strong>1.58 bits</strong>
+</div>
+
 <h3>The Real-World Gains</h3>
 <div class="kvg">
 <div class="kvi"><div class="kl">GPU Speed</div><div class="kv">9× faster inference</div></div>
@@ -259,6 +320,13 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 </ul>
 <p>She's careful to clarify: <strong>"The secret behind 1-bit LLMs is that they're not really 1-bit. There's still parts of the network that run in full precision."</strong></p>
 
+<div class="fm"><div class="fl">BitLinear Forward Pass</div>
+<span class="v">X<sub>int8</sub></span> <span class="op">=</span> <span class="fn">quantize</span>(<span class="fn">LayerNorm</span>(<span class="v">X</span><sup>FP16</sup>))
+<span class="step"></span>
+<span class="v">Y</span> <span class="op">=</span> <span class="fn">dequantize</span>(<span class="v">X<sub>int8</sub></span> <span class="op">×</span> <span class="v">W<sub>ternary</sub></span>)
+<div class="cmt">Where W ∈ {−1, 0, +1}. Multiplications reduce to additions/subtractions. LayerNorm prevents outlier activations from crushing everything to zero.</div>
+</div>
+
 <h3>LayerNorm: The Critical Ingredient</h3>
 <p>Before quantizing activations, a LayerNorm is applied: <strong>"This shifts the activation mean to zero and variance to one. It makes quantization easier and resilient to outliers."</strong> She gives a counterexample: an activation with one huge value (120) while others are near zero — quantization would squash everything else to zero.</p>
 
@@ -274,12 +342,23 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 
 <div class="co co-info"><div class="co-i">🔧</div><div class="co-t"><strong>The Straight-Through Estimator (STE)</strong>"The quantization process involves lossy operations like rounding. There's no derivative for the round function. The answer is the straight-through estimator — one of Hinton's many contributions. It's a fancy name for saying we're going to pretend rounding never happened and set the derivative to 1."</div></div>
 
+<div class="fm"><div class="fl">Straight-Through Estimator</div>
+<span class="fn">∂</span><span class="v">Q</span> <span class="op">/</span> <span class="fn">∂</span><span class="v">R</span> <span class="op">=</span> 1
+<div class="cmt">"We bury our heads in the sand, pretend rounding never happened, and set the derivative to the neutral value of 1. In practice it's a good enough approximation."</div>
+</div>
+
 <h3>Storing Fractional Bits: Bitpacking &amp; ELUT</h3>
 <p>Julia explains the storage challenge: <strong>"Most modern hardware doesn't support a 2-bit data type. We have to simulate it in software."</strong></p>
-<ul>
-<li><strong>Bit packing</strong>: Pack four 2-bit weights into a single uint8</li>
-<li><strong>ELUT (Elementwise Lookup Table)</strong>: Group three weights together (27 combinations = 5 bits = 1.67 bits/weight, close to the 1.58 theoretical minimum)</li>
-</ul>
+
+<div class="fm"><div class="fl">Bitpacking &amp; ELUT Encoding</div>
+<span class="v">Bit packing</span> <span class="op">:</span> 4 × 2-bit values <span class="op">→</span> 1 × uint8
+<span class="step"></span>
+<span class="v">ELUT (TL2)</span> <span class="op">:</span> group of 3 ternary values
+<div class="cmt">3³ = 27 possible combinations → ⌈log₂(27)⌉ = 5 bits → 5/3 ≈ 1.67 bits/weight</div>
+<span class="step"></span>
+<span class="v">ELUT (TL1)</span> <span class="op">:</span> group of 2 ternary values
+<div class="cmt">3² = 9 possible combinations → ⌈log₂(9)⌉ = 4 bits → 4/2 = 2 bits/weight (easier to pack into uint8)</div>
+</div>
 <p>On computation, Julia mentions: <strong>"When the only multipliers are -1, 0, and +1, computing the output matrix reduces to additions and subtractions."</strong> Microsoft released bitnet.cpp, a lightweight C++ runtime for efficiently running ternary LLMs.</p>
 <p>And a note on Nvidia: <strong>"Quantization makes inference more efficient, but not necessarily training. So to the Nvidia haters online, I'm sorry, but leather jacket man isn't going out of business anytime soon."</strong></p>
 
@@ -322,11 +401,37 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <h3>Microscaling Formats (MXFP4 &amp; NVFP4)</h3>
 <p>Julia explains the new standard: <strong>"Hardware companies (Nvidia, AMD, Intel, Qualcomm) came together to propose Microscaling (MX) data formats. A single MXFP4 value encapsulates 32 4-bit values plus one 8-bit scale."</strong></p>
 
+<div class="fm"><div class="fl">MXFP4 Block Format (E2M1)</div>
+<table><tr><th></th><th>Sign</th><th>Exponent</th><th>Mantissa</th><th>Total</th></tr>
+<tr><td style="color:var(--text3)">Block value</td><td>1 bit</td><td>2 bits</td><td>1 bit</td><td><strong>4 bits</strong></td></tr>
+<tr><td style="color:var(--text3)">MXFP4 scale</td><td>—</td><td>8 bits</td><td>—</td><td><strong>8 bits</strong></td></tr>
+<tr><td style="color:var(--text3)">NVFP4 scale</td><td>1 bit</td><td>4 bits</td><td>3 bits</td><td><strong>8 bits</strong></td></tr></table>
+<div class="cmt">One MXFP4 block = 32 × 4-bit values + 1 × 8-bit scale. Julia: "Only 11 out of 16 combinations are valid numbers; the rest are special values (Inf, NaN) which signal underflows and overflows in a real training loop."</div>
+</div>
+
 <h3>Why FP4, Not INT4?</h3>
 <p>Julia gives a clear mathematical reason: <strong>"Model weights follow a normal distribution clustered around zero. With INT4, we divide the space into equally sized bins — middle bins get oversubscribed, outer bins barely get utilized. FP4 spreads values unevenly, which matches the normal distribution better."</strong></p>
 
+<div class="fm"><div class="fl">FP4 vs INT4 — Why Floating Point Wins</div>
+<span class="v">INT4</span> <span class="op">:</span> 16 equally-spaced bins <span class="op">→</span> <span class="fn">optimal for</span> <span class="v">Uniform</span>(<span class="v">α</span>, <span class="v">β</span>)
+<span class="step"></span>
+<span class="v">FP4 (E2M1)</span> <span class="op">:</span> 16 <span class="fn">log-spaced</span> bins <span class="op">→</span> <span class="fn">optimal for</span> <span class="v">𝒩</span>(0, <span class="v">σ²</span>)
+<span class="step"></span>
+<span class="v">NF4 (QLoRA)</span> <span class="op">:</span> 16 <span class="fn">handpicked</span> values <span class="op">→</span> theoretically optimal for <span class="v">𝒩</span>(0, 1) <span class="op">|</span> <span class="cmt" style="border:none;padding:0">but doesn't map to hardware</span>
+<div class="cmt">"Model weights tend to follow a normal distribution clustered tightly around zero. With INT4, middle bins get oversubscribed and outer bins barely get utilized."</div>
+</div>
+
 <h3>Stochastic Rounding</h3>
 <p>Julia explains the key modeling trick: <strong>"The rounding function introduces bias. If gradients often land near the edge of a bucket, round-to-nearest consistently rounds them down, nudging the model in the wrong direction. Stochastic rounding tosses a coin for each value — sometimes stepping left, sometimes right, eventually reaching the destination."</strong></p>
+
+<div class="fm"><div class="fl">Stochastic Rounding</div>
+<span class="v">Q</span> <span class="op">=</span> <span class="v">⌊R⌋</span> <span class="op">with prob.</span> (1 − <span class="v">p</span>) <span class="op">,</span> <span class="v">⌈R⌉</span> <span class="op">with prob.</span> <span class="v">p</span>
+<div class="cmt">Where p = R − ⌊R⌋ (the fractional part). On average: E[Q] = R, so the estimator is unbiased.</div>
+<span class="step"></span>
+<span class="v">E</span>[<span class="fn">round_stoch</span>(<span class="v">R</span>)] <span class="op">=</span> <span class="v">R</span> <span class="op">✓</span> <span class="cmt" style="border:none;padding:0">unbiased</span>
+<span class="step"></span>
+<span class="v">E</span>[<span class="fn">round_nearest</span>(<span class="v">R</span>)] <span class="op">≠</span> <span class="v">R</span> <span class="op">✗</span> <span class="cmt" style="border:none;padding:0">biased near bin edges</span>
+</div>
 </div>
 
 <!-- ============================================================ -->
@@ -380,8 +485,28 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <li><strong>Mask-based corruption</strong> (used by modern models): "A token will either stay the same or get replaced by a [MASK]. There's no direct transition from 'dog' to 'cat', just from 'dog' to [MASK]. In this setup, pure noise is a fully masked out sequence."</li>
 </ul>
 
+<div class="fm"><div class="fl">Discrete Diffusion — Transition Rules (D3PM)</div>
+<span class="v">Markov property</span> <span class="op">:</span> <span class="v">P</span>(<span class="v">X<sub>t</sub></span> <span class="op">|</span> <span class="v">X<sub>t−1</sub></span>, <span class="v">X<sub>t−2</sub></span>, …) <span class="op">=</span> <span class="v">P</span>(<span class="v">X<sub>t</sub></span> <span class="op">|</span> <span class="v">X<sub>t−1</sub></span>)
+<span class="step"></span>
+<span class="v">Q<sub>t</sub></span>[<span class="v">i</span>,<span class="v">j</span>] <span class="op">=</span> <span class="v">P</span>(<span class="v">X<sub>t</sub></span> <span class="op">=</span> <span class="v">j</span> <span class="op">|</span> <span class="v">X<sub>t−1</sub></span> <span class="op">=</span> <span class="v">i</span>) <span class="op">|</span> <span class="cmt" style="border:none;padding:0">size = |vocab|²</span>
+<span class="step"></span>
+<span class="v">Uniform</span> <span class="op">:</span> <span class="v">Q<sub>t</sub></span>[<span class="v">i</span>,<span class="v">j</span>] <span class="op">=</span> (1 − <span class="v">β<sub>t</sub></span>) <span class="op">·</span> <span class="fn">𝟙</span>[<span class="v">i</span>=<span class="v">j</span>] + <span class="v">β<sub>t</sub></span>/<span class="v">V</span>
+<span class="step"></span>
+<span class="v">Mask</span> <span class="op">:</span> <span class="v">Q<sub>t</sub></span>[<span class="v">i</span>,<span class="v">j</span>] <span class="op">=</span> (1 − <span class="v">β<sub>t</sub></span>) <span class="op">·</span> <span class="fn">𝟙</span>[<span class="v">i</span>=<span class="v">j</span>] + <span class="v">β<sub>t</sub></span> <span class="op">·</span> <span class="fn">𝟙</span>[<span class="v">j</span>=MASK]
+<div class="cmt">β<sub>t</sub> controls the noise schedule. β=0: all tokens stay unchanged. β=1: fully corrupted. V = vocabulary size. Modern models use the mask variant.</div>
+</div>
+
 <h3>LLaDA: A Case Study</h3>
 <p>Julia walks through the LLaDA paper:</p>
+
+<div class="fm"><div class="fl">Reverse Diffusion — Training Objective</div>
+<span class="v">Label</span> <span class="op">:</span> <span class="v">P</span>(<span class="v">X<sub>t−1</sub></span> <span class="op">|</span> <span class="v">X<sub>t</sub></span>, <span class="v">X<sub>0</sub></span>) <span class="op">|</span> <span class="cmt" style="border:none;padding:0">closed-form (D3PM derivation)</span>
+<span class="step"></span>
+<span class="v">Model</span> <span class="op">:</span> <span class="v">P<sub>θ</sub></span>(<span class="v">X<sub>t−1</sub></span> <span class="op">|</span> <span class="v">X<sub>t</sub></span>)
+<span class="step"></span>
+<span class="v">Loss</span> <span class="op">=</span> <span class="fn">min</span><sub><span class="v">θ</span></sub> <span class="v">D<sub>KL</sub></span>(<span class="v">P</span> <span class="op">‖</span> <span class="v">P<sub>θ</sub></span>) <span class="op">|</span> <span class="cmt" style="border:none;padding:0">or cross-entropy, or ELBO</span>
+<div class="cmt">"During training we cheat — we have access to X₀ (the original text). We condition on it to get a closed-form label for the model to learn. This becomes standard supervised learning."</div>
+</div>
 <ul>
 <li><strong>Pre-training</strong>: "Start with text, mask part of it, predict the masks. Interestingly, we randomly choose a single noise level. This makes training inefficient — we're only predicting 2 out of 8 tokens, while AR would predict all 8."</li>
 <li><strong>Instruction fine-tuning</strong>: "Concatenate prompt and response. Only the response gets masked."</li>
