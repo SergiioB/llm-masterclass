@@ -107,7 +107,7 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 <p class="desc">AI educator covering model quantization, efficient training, and new LLM paradigms. Her quantization playlist is the definitive resource for understanding how to compress and deploy LLMs. All content below is extracted directly from her video transcripts with timestamps.</p>
 <div class="meta">
 <span>🎬 youtube.com/@juliaturc1</span>
-<span>📋 5 Videos Covered</span>
+<span>📋 6 Videos Covered</span>
 <span>📅 2025</span>
 </div>
 </div>
@@ -521,20 +521,134 @@ mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-ra
 </div>
 
 <!-- ============================================================ -->
+<!-- VIDEO 6: KNOWLEDGE DISTILLATION -->
+<!-- ============================================================ -->
+<div class="sec" id="v6">
+<h2><span class="num">6</span>Knowledge Distillation — How LLMs Train Each Other</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=jrJKRYAdh7I" target="_blank">Knowledge Distillation: How LLMs train each other</a></em></p>
+
+<p>Julia opens with the big picture: <strong>"Large language models today don't just learn from raw text but also from each other. Google's Gemma 3 was trained by Gemini. Meta's smaller Llama 4 models Maverick and Scout were trained by the larger Behemoth."</strong></p>
+
+<h3>Why Distillation Matters: The Scaling Problem</h3>
+<p>Julia references the landmark 2020 scaling laws paper: <strong>"To make models better, we have to go bigger. There are three main directions of scale: compute, dataset size, and parameter count. Knowledge distillation helps us scale along the last two — data and parameters."</strong></p>
+
+<div class="cdg">
+<div class="cd"><h4>📊 Data Wall</h4><p>"We basically scrape the entirety of the internet. But distillation helps overcome this limitation by enabling powerful LLMs to generate more data."</p></div>
+<div class="cd"><h4>⏱️ Inference Latency</h4><p>"One big bottleneck is inference latency because bigger models are slower. Distillation decouples training from inference — we can use a giant model during training but end up with a smaller and faster model for deployment."</p></div>
+</div>
+
+<div class="kvg">
+<div class="kvi"><div class="kl">Google</div><div class="kv">Gemini → Gemma 2, Gemma 3</div></div>
+<div class="kvi"><div class="kl">Meta</div><div class="kv">Behemoth (2T) → Scout, Maverick</div></div>
+<div class="kvi"><div class="kl">DeepSeek</div><div class="kv">R1 (MoE) → Dense students</div></div>
+</div>
+
+<h3>The Origin Story: 2006 Model Compression</h3>
+<p>Julia traces distillation back to its roots: <strong>"It's the year 2006. Twitter just launched. Google acquires YouTube for $1.6 billion. And the first Borat movie hits the theaters. Great success."</strong></p>
+<p>The problem then: the best models were <strong>ensembles</strong> — collections of thousands of models whose predictions were averaged. But shipping 1,000 models onto a PDA wasn't practical.</p>
+<p>The 2006 solution: <strong>"Train one compressed model that predicts the average output directly."</strong></p>
+
+<div class="co co-info"><div class="co-i">🔀</div><div class="co-t"><strong>Ensembles ≠ Mixture of Experts</strong>"In ensembles, models are trained completely separately and they become replicas or copies of each other. But in mixture of experts, the experts are trained jointly with the gating network and they learn to become complementary and develop specialized skills."</div></div>
+
+<div class="fm"><div class="fl">2006 Model Compression Recipe</div>
+<span class="v">Step 1</span> <span class="op">:</span> Train <span class="v">N</span> independent classifiers <span class="op">→</span> match true labels from data
+<span class="step"></span>
+<span class="v">Step 2</span> <span class="op">:</span> Freeze all <span class="v">N</span> classifiers <span class="op">→</span> average their outputs <span class="op">→</span> use as <strong>soft labels</strong>
+<span class="step"></span>
+<span class="v">Result</span> <span class="op">:</span> Throw away the <span class="v">N</span> originals, ship only the small model
+<div class="cmt">"We've preserved the wisdom of a thousand models, but kept the inference cost tiny."</div>
+</div>
+
+<h3>Hinton's 2015 Paper: Dark Knowledge &amp; Soft Labels</h3>
+<p>Julia explains the naming: <strong>"The catchy name wasn't coined until 9 years later. Jeffrey Hinton and Jeff Dean introduced it in a 2015 paper while at Google."</strong></p>
+<p>The key insight — soft labels carry <strong>more information</strong> than hard labels:</p>
+
+<div class="fm"><div class="fl">Hard Labels vs Soft Labels</div>
+<table><tr><th></th><th>Digit 3</th><th>Digit 5</th><th>Digit 6</th></tr>
+<tr><td style="color:var(--text3)">Hard label</td><td style="color:var(--text3)">0</td><td><strong>100%</strong></td><td style="color:var(--text3)">0</td></tr>
+<tr><td style="color:var(--text3)">Soft label</td><td><span class="accent">12%</span></td><td><strong>85%</strong></td><td><span class="accent">2%</span></td></tr></table>
+<div class="cmt">"If you squint at this messy five, you might argue it looks a little bit like a three. The hard labels don't reflect this information at all, but the soft labels do. They assign the second highest probability to the digit three." Julia: "The paper poetically calls this extra information dark knowledge — knowledge about what the input is NOT."</div>
+</div>
+
+<div class="co co-succ"><div class="co-i">🦋</div><div class="co-t"><strong>Hinton's Butterfly Analogy</strong>"The larvae and adult forms are completely different because the butterfly's needs change over time. Similarly, a model needs a large parameter space during training, but at inference time, it needs to be fast, light, and efficient."</div></div>
+
+<h3>Temperature — It Comes From Distillation!</h3>
+<p>Julia reveals a surprising origin: <strong>"Today we use temperature as a creativity knob. High temperature means more surprising LLM outputs. But originally, temperature was introduced for distillation."</strong></p>
+<p>The goal was to amplify dark knowledge by artificially increasing the probabilities of wrong labels — when they're tiny (like 10⁻⁸), the student can't learn from them. Boosting them to 10⁻³ makes learning faster.</p>
+
+<div class="fm"><div class="fl">Temperature in Softmax</div>
+<span class="v">P<sub>i</sub></span> <span class="op">=</span> <span class="fn">exp</span>(<span class="v">z<sub>i</sub></span> <span class="op">/</span> <span class="v">T</span>) <span class="op">/</span> <span class="op">Σ</span><sub><span class="v">j</span></sub> <span class="fn">exp</span>(<span class="v">z<sub>j</sub></span> <span class="op">/</span> <span class="v">T</span>)
+<span class="step"></span>
+<span class="v">T</span> <span class="op">↑</span> <span class="op">→</span> distribution <span class="fn">smoother</span> <span class="op">→</span> dark knowledge amplified
+<span class="step"></span>
+<span class="v">T</span> <span class="op">↓</span> <span class="op">→</span> distribution <span class="fn">peakier</span> <span class="op">→</span> approaches hard labels
+</div>
+
+<h3>Proper Distillation vs. Behavioral Cloning</h3>
+<p>Julia makes a critical distinction that most coverage misses:</p>
+
+<div class="vs-grid">
+<div class="vs-box" style="border-color:var(--accent)">
+<h4 style="color:var(--accent)">Proper Distillation (Google, Meta)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"We feed the incomplete document to both the teacher and the student. Both models output a full probability distribution. Then we train the student using the teacher's output as a soft label."</p>
+<p style="font-size:.85rem;color:var(--text3);margin-top:8px">✅ Soft labels with dark knowledge<br>✅ Student learns the teacher's reasoning<br>❌ Requires white-box access to teacher<br>❌ Computationally very expensive</p>
+</div>
+<div class="vs-box" style="border-color:var(--accent4)">
+<h4 style="color:var(--accent4)">Behavioral Cloning (DeepSeek)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"They ask the teacher to generate data. Then they train the student using regular next word prediction. But the labels aren't soft anymore — they're just one-hot. There's no dark knowledge being passed."</p>
+<p style="font-size:.85rem;color:var(--text3);margin-top:8px">❌ Hard labels only (one-hot)<br>❌ Student copies outputs, not reasoning<br>✅ Works with black-box teachers<br>✅ Much cheaper to implement</p>
+</div>
+</div>
+
+<div class="co co-warn"><div class="co-i">⚠️</div><div class="co-t"><strong>Julia's Hot Take on DeepSeek</strong>"On paper, DeepSeek uses knowledge distillation to compress their large R1 model into smaller dense models. But personally, I think calling it distillation is a stretch. A more accurate name for their model compression technique is behavioral cloning. The student is simply learning to imitate the teacher's final outputs, not the reasoning behind them."</div></div>
+
+<h3>The Computational Cost of Proper Distillation</h3>
+<p>Julia does the math on why proper distillation is so expensive:</p>
+
+<div class="fm"><div class="fl">Back-of-Napkin Storage Calculation</div>
+<span class="v">Training set</span> <span class="op">:</span> 8 trillion tokens
+<span class="step"></span>
+<span class="v">Vocabulary</span> <span class="op">:</span> 128,000 tokens
+<span class="step"></span>
+<span class="v">Soft labels</span> <span class="op">=</span> 8 × 10<sup>12</sup> × 128 × 10<sup>3</sup> <span class="op">≈</span> 10<sup>18</sup> values
+<span class="step"></span>
+<span class="v">In FP8</span> <span class="op">:</span> ~10<sup>18</sup> bytes <span class="op">≈</span> <strong>entire contents of YouTube</strong>
+<div class="cmt">"That's way too much for a single distillation run, even for Google." Gemma's solution: sample only 256 tokens from the teacher's distribution instead of the full 128K. Still ~10¹⁵ values — "computed on the fly and immediately discarded."</div>
+</div>
+
+<h3>Co-Distillation (Meta's Approach)</h3>
+<p>Julia explains Meta's cost-saving trick: <strong>"In regular distillation, you need two forward passes per example — one during teacher training and one during student training. Co-distillation merges the two steps into one."</strong></p>
+<p>The teacher and student train simultaneously. The teacher produces its distribution and updates itself on hard labels. The student uses the teacher's output as soft labels right away.</p>
+<p>The catch: <strong>"The teacher isn't fully trained yet. It's still learning, which means its soft labels might be somewhat wrong. So early on, co-distillation can feel a little bit like the blind leading the blind."</strong> To compensate, Meta trains the student on a combination of soft and hard labels.</p>
+
+<h3>Where in the Pipeline?</h3>
+<p>Julia maps out where each provider applies distillation:</p>
+<table class="ct">
+<tr><th>Provider</th><th>Pre-Training</th><th>Post-Training</th><th>Method</th></tr>
+<tr><td>Gemma 3 (Google)</td><td>✅</td><td>✅</td><td>Proper distillation (both stages)</td></tr>
+<tr><td>Llama 4 (Meta)</td><td>✅</td><td>—</td><td>Co-distillation</td></tr>
+<tr><td>DeepSeek R1</td><td>—</td><td>✅</td><td>Behavioral cloning</td></tr>
+</table>
+
+<div class="co co-quote"><div class="co-i">📝</div><div class="co-t"><strong>Julia's Closing Thought</strong>"Distillation is a lot more than generating synthetic data with a powerful LLM. It's a technique with deep roots nearly 20 years old. And even though it might seem straightforward on the surface, the implementation details can really make it or break it."</div></div>
+</div>
+
+<!-- ============================================================ -->
 <!-- SUMMARY -->
 <!-- ============================================================ -->
 <div class="sec" style="border:none;text-align:center;padding:40px 0">
-<h2 style="justify-content:center">🎓 Quantization Series Complete</h2>
-<p style="color:var(--text2);max-width:600px;margin:0 auto 20px">This covers Julia Turc's quantization playlist and text diffusion video. All content is extracted directly from her video transcripts. For the full experience, watch the <a href="https://www.youtube.com/playlist?list=PL4bm2lr9UVG0HvePBXvsceO4yuLC8HhUh" target="_blank">original playlist on YouTube</a>.</p>
+<h2 style="justify-content:center">🎓 Series Complete</h2>
+<p style="color:var(--text2);max-width:600px;margin:0 auto 20px">This covers Julia Turc's quantization series, text diffusion, and knowledge distillation videos. All content is extracted directly from her video transcripts. For the full experience, watch the <a href="https://www.youtube.com/playlist?list=PL4bm2lr9UVG0HvePBXvsceO4yuLC8HhUh" target="_blank">original playlist on YouTube</a>.</p>
 
 <div style="margin:24px 0;padding:20px;background:var(--bg2);border-radius:var(--rs);max-width:500px;margin:16px auto;text-align:left">
-<strong style="color:var(--text);font-size:.9rem">📺 Videos Covered</strong>
+<strong style="color:var(--text);font-size:.9rem">📺 Videos Covered (6)</strong>
 <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:.83rem;color:var(--text2)">
 <div>✅ <a href="https://www.youtube.com/watch?v=qoQJq5UwV1c" target="_blank">Quantization Fundamentals</a></div>
 <div>✅ <a href="https://www.youtube.com/watch?v=vW30o4U9BFE" target="_blank">Reverse-Engineering GGUF</a></div>
 <div>✅ <a href="https://www.youtube.com/watch?v=WBm0nyDkVYM" target="_blank">1-Bit LLMs (BitNet / QAT)</a></div>
 <div>✅ <a href="https://www.youtube.com/watch?v=-cRedoYETzQ" target="_blank">Fully-Quantized Training (FP4)</a></div>
 <div>✅ <a href="https://www.youtube.com/watch?v=bmr718eZYGU" target="_blank">Text Diffusion</a></div>
+<div>✅ <a href="https://www.youtube.com/watch?v=jrJKRYAdh7I" target="_blank">Knowledge Distillation</a></div>
 </div>
 </div>
 

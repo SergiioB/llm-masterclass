@@ -7,7 +7,7 @@ built directly from the lectures of Andrej Karpathy & Julia Turc.**
 
 [![Open Site](https://img.shields.io/badge/Open-Live_Site-4ecdc4?style=for-the-badge&logo=github&logoColor=white)](https://sergiiob.github.io/llm-masterclass/)
 [![Karpathy](https://img.shields.io/badge/Karpathy-3_Videos-6c5ce7?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@AndrejKarpathy)
-[![Julia Turc](https://img.shields.io/badge/Julia_Turc-5_Videos-4ecdc4?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@juliaturc1)
+[![Julia Turc](https://img.shields.io/badge/Julia_Turc-6_Videos-4ecdc4?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@juliaturc1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 </div>
@@ -16,7 +16,7 @@ built directly from the lectures of Andrej Karpathy & Julia Turc.**
 
 ## What is this?
 
-A pair of interactive HTML documents that compress **8 video lectures** (20+ hours) into a searchable, skimmable reference you can keep open while coding. Every section is sourced from the creator's actual words — direct quotes, real examples, zero fabrication.
+A pair of interactive HTML documents that compress **9 video lectures** (22+ hours) into a searchable, skimmable reference you can keep open while coding. Every section is sourced from the creator's actual words — direct quotes, real examples, zero fabrication.
 
 **No math required.** Concepts are explained with analogies, interactive demos, and visual breakdowns.
 
@@ -65,6 +65,7 @@ Zero dependencies. No install step. No build. Just HTML.
 | 3 | [The Myth of 1-Bit LLMs](https://www.youtube.com/watch?v=WBm0nyDkVYM) | BitNet architecture, ternary weights, QAT, straight-through estimator, bitpacking |
 | 4 | [Training With Only 4 Bits](https://www.youtube.com/watch?v=-cRedoYETzQ) | FP4 training, Nvidia Tensor Cores, microscaling formats, stochastic rounding |
 | 5 | [Text Diffusion](https://www.youtube.com/watch?v=bmr718eZYGU) | AR vs diffusion, Markov chains, LLaDA, mask-based corruption, why BERT was a single-step diffusion model |
+| 6 | [Knowledge Distillation](https://www.youtube.com/watch?v=jrJKRYAdh7I) | Proper distillation vs behavioral cloning, soft labels, dark knowledge, temperature origins, co-distillation |
 
 ---
 
@@ -99,7 +100,7 @@ Zero dependencies. No install step. No build. Just HTML.
 ```
 llm-masterclass/
 ├── index.html          ← Karpathy: 3 videos, 42 sections, 21 interactive demos
-├── julia.html          ← Julia Turc: 5 videos, 49 direct quotes from transcripts
+├── julia.html          ← Julia Turc: 6 videos, 60+ direct quotes from transcripts
 ├── README.md           ← You are here
 ├── CONTRIBUTING.md     ← How to help
 ├── LICENSE             ← MIT
@@ -115,7 +116,7 @@ Transcripts are excluded from the repo (they're large SRT/cleaned text files use
 Every section is built from **actual video transcripts**, not general knowledge:
 
 - **Karpathy sections** follow his video chapter markers with content aligned to what he teaches
-- **Julia Turc sections** are constructed from word-for-word transcript extraction — **49 direct quotes** from 5 videos
+- **Julia Turc sections** are constructed from word-for-word transcript extraction — **60+ direct quotes** from 6 videos
 - Specific numbers (671B params, $200M training cost, 9× GPU speedup, 1000-2000 tokens/sec) are all verified against transcript text
 
 If you spot anything inaccurate, please [open an issue](../../issues).
