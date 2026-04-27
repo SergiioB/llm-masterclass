@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia Turc — Model Quantization &middot; LLM Masterclass</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--bg4:#222240;
+--text:#e0e0e8;--text2:#a0a0b8;--text3:#6a6a8a;
+--accent:#4ecdc4;--accent2:#44bd9e;--accent3:#6c5ce7;--accent4:#ff6b6b;--accent5:#ffd93d;--accent6:#78e08f;--accent7:#e056a0;
+--g1:linear-gradient(135deg,#4ecdc4,#44bd9e);--g2:linear-gradient(135deg,#6c5ce7,#a29bfe);
+--r:12px;--rs:8px;--sw:280px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--bg3);padding:2px 8px;border-radius:4px;font-family:'Cascadia Code',monospace;font-size:.9em;color:var(--accent)}
+pre{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--rs);padding:16px;overflow-x:auto;margin:12px 0;font-family:monospace;font-size:.85em;line-height:1.5}
+pre code{background:none;padding:0}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.back{position:fixed;top:16px;left:16px;z-index:200;background:var(--bg3);color:var(--text);border:1px solid var(--bg4);padding:8px 16px;border-radius:var(--rs);font-size:.85rem;text-decoration:none;transition:all .3s}
+.back:hover{background:var(--accent);color:#fff;text-decoration:none}
+.btt{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:var(--accent);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1.1rem;display:none;align-items:center;justify-content:center;z-index:100}
+.btt.visible{display:flex}
+.top-bar{background:var(--bg2);border-bottom:1px solid var(--bg3);padding:16px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.top-bar a{color:var(--text2);font-size:.85rem}
+.top-bar .sep{color:var(--text3)}
+.top-bar .current{color:var(--accent);font-weight:600}
+.content{max-width:900px;margin:0 auto;padding:40px 24px}
+.vhdr{text-align:center;padding:40px 0;border-bottom:1px solid var(--bg3);margin-bottom:40px}
+.vhdr .tag{display:inline-block;padding:4px 14px;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--g1);color:#fff;margin-bottom:10px}
+.vhdr h1{font-size:2rem;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.vhdr .desc{color:var(--text2);line-height:1.8}
+.vhdr .meta{display:flex;gap:16px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.vhdr .meta span{font-size:.85rem;color:var(--text3)}
+.sec{padding:30px 0;border-bottom:1px solid var(--bg3)}
+.sec h2{font-size:1.4rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec h2 .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--g1);color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0}
+.sec h3{font-size:1.1rem;margin:20px 0 10px;color:var(--accent2)}
+.sec p{color:var(--text2);margin-bottom:12px}
+.sec ul,.sec ol{color:var(--text2);margin:10px 0 12px 24px}
+.sec li{margin-bottom:5px}
+.co{padding:14px 18px;border-radius:var(--rs);margin:14px 0;display:flex;gap:10px;align-items:flex-start}
+.co-i{font-size:1.3rem;flex-shrink:0}.co-t{flex:1}.co-t strong{display:block;margin-bottom:4px}
+.co-quote{background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.25)}
+.co-info{background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.25)}
+.co-warn{background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.25)}
+.co-danger{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25)}
+.co-succ{background:rgba(120,224,143,.08);border:1px solid rgba(120,224,143,.25)}
+.cdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.cd{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--r);padding:18px;transition:all .3s}
+.cd:hover{transform:translateY(-3px);border-color:var(--accent)}
+.cd h4{font-size:.95rem;margin-bottom:6px}.cd p{font-size:.83rem;color:var(--text2);margin:0;line-height:1.6}
+.info{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--r);padding:24px;margin:18px 0;position:relative;overflow:hidden}
+.info::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--g1)}
+.info h3,.info h4{margin-top:0}
+.pipe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0;padding:14px;background:var(--bg);border-radius:var(--rs)}
+.pipe-s{background:var(--bg3);border:1px solid var(--bg4);border-radius:var(--rs);padding:7px 14px;text-align:center;font-size:.83rem}
+.pipe-a{color:var(--text3);font-size:1.2rem}
+.kvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}
+.kvi{background:var(--bg);border:1px solid var(--bg3);border-radius:var(--rs);padding:12px}
+.kvi .kl{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.kvi .kv{font-size:.95rem;font-weight:700;color:var(--accent)}
+table.ct{width:100%;border-collapse:collapse;margin:14px 0;font-size:.83rem}
+table.ct th,table.ct td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bg3)}
+table.ct th{background:var(--bg3);color:var(--text);font-weight:600}
+table.ct tr:hover{background:rgba(78,205,196,.05)}
+.ia{background:var(--bg);border:1px solid var(--bg3);border-radius:var(--rs);padding:16px;margin:10px 0;min-height:50px}
+mark{background:rgba(78,205,196,.25);color:var(--text);padding:1px 6px;border-radius:3px}
+.timeline{position:relative;padding-left:30px;margin:16px 0}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--bg3)}
+.timeline .t-item{position:relative;margin-bottom:16px}
+.timeline .t-item::before{content:'';position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline .t-item .t-year{font-size:.8rem;color:var(--accent);font-weight:700}
+.timeline .t-item .t-text{font-size:.88rem;color:var(--text2)}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.vs-box{padding:16px;border-radius:var(--rs);border:1px solid var(--bg3)}
+.vs-box h4{margin-bottom:8px}
+@media(max-width:900px){.content{padding:24px 16px}.vhdr h1{font-size:1.5rem}.cdg{grid-template-columns:1fr}.vs-grid{grid-template-columns:1fr}}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<a href="index.html" class="back">← Back to Karpathy</a>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="top-bar">
+<a href="index.html">Karpathy Masterclass</a><span class="sep">›</span><span class="current">Julia Turc — Quantization &amp; Beyond</span>
+</div>
+
+<div class="content">
+<div class="vhdr">
+<div class="tag">Instructor</div>
+<h1>Julia Turc — Quantization &amp; Beyond</h1>
+<p class="desc">AI educator covering model quantization, efficient training, and new LLM paradigms. Her quantization playlist is the definitive resource for understanding how to compress and deploy LLMs. All content below is extracted directly from her video transcripts with timestamps.</p>
+<div class="meta">
+<span>🎬 youtube.com/@juliaturc1</span>
+<span>📋 5 Videos Covered</span>
+<span>📅 2025</span>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VIDEO 1: QUANTIZATION FUNDAMENTALS -->
+<!-- ============================================================ -->
+<div class="sec" id="v1">
+<h2><span class="num">1</span>Quantization Fundamentals</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=qoQJq5UwV1c" target="_blank">How LLMs survive in low precision | Quantization Fundamentals</a></em></p>
+<p>Julia opens with the core motivation: <strong>"Quantization is what allows us to run massive models like DeepSeek R1 on just two GPUs and deploy AI models on edge devices that don't even support floating point operations."</strong></p>
+
+<h3>The Severance Analogy</h3>
+<p>Julia draws a creative parallel: <strong>"If you watch the Severance TV show, quantization is a little bit like working for the MDR department. We take real values, we put them into buckets, and never really understand what they mean."</strong></p>
+
+<h3>What Quantization Actually Is</h3>
+<p>As Julia defines it: <strong>"Quantization is the process of mapping a continuous space to a discrete one."</strong> She illustrates this with a simple example — all the real values between 0 and 1 can be split into 10 equally sized buckets. Values between 0.4 and 0.5 all fall into bucket number 4.</p>
+<p>She traces the history: <strong>"Quantization was first used in signal processing, turning real world waveforms like sound into digital data."</strong> A microphone samples amplitude at regular intervals (already a form of quantization), then rounds each sample to the nearest representable value.</p>
+<p>In machine learning specifically: <strong>"Quantization converts the model weights and sometimes activations from real values to integers. My original model parameters are values between minus 1 and 1. But in my quantized model, values range from minus 128 to plus 127."</strong></p>
+
+<h3>Why: The Scale of Modern LLMs</h3>
+<p>Julia uses DeepSeek R1 as her running example: <strong>"DeepSeek R1, the largest open weights model today, has a total of 671 billion parameters. In its original floating point precision, that's about 720 GB. Quantization can shrink that footprint by over 80% down to 131 GB, which is small enough to fit across two Nvidia H100 GPUs."</strong></p>
+
+<div class="cdg">
+<div class="cd"><h4>🏢 Data Center</h4><p>DeepSeek R1: 671B parameters → 720 GB at full precision → 131 GB quantized. Fits on two H100 GPUs.</p></div>
+<div class="cd"><h4>📱 Edge Devices</h4><p>"Google's Coral Edge TPU doesn't even support floating point operations at all. The only way to deploy your model would be to quantize it into 8-bit integers."</p></div>
+</div>
+
+<h3>Why Integers Are Faster</h3>
+<p>Julia gives a clear technical explanation: <strong>"An unsigned integer simply stores a number in base 2. Signed integers are just as efficient — this is due to a format called Two's Complement. The simple representation leads to efficient operations. Adding two integers is a trivial bitwise XOR with carryover. On modern CPUs, this instruction typically completes in a single clock cycle."</strong></p>
+<p>Contrast with floats: <strong>"Floating point numbers store a sign, an exponent, and the significand (also called mantissa). Adding two floats requires aligning the exponents, adding the significands, normalizing the results. On modern CPUs, this can take three or even four clock cycles."</strong></p>
+
+<div class="info">
+<h3>Number Formats Julia Covers</h3>
+<table class="ct">
+<tr><th>Format</th><th>Bits</th><th>Key Detail</th></tr>
+<tr><td>FP32 (IEEE 754)</td><td>32</td><td>Standard format, most general purpose</td></tr>
+<tr><td>BF16 (BFloat16)</td><td>16</td><td>"Introduced by Google Brain for machine learning. It allocates more bits to the exponent, which increases dynamic range — important for training."</td></tr>
+<tr><td>INT8</td><td>8</td><td>Signed: -128 to 127. Popular for quantized inference</td></tr>
+<tr><td>INT4</td><td>4</td><td>Signed: -8 to +7. Aggressive quantization</td></tr>
+</table>
+</div>
+
+<h3>When to Quantize: PTQ vs QAT</h3>
+<p>Julia explains the two main approaches:</p>
+
+<div class="vs-grid">
+<div class="vs-box" style="border-color:var(--accent3)">
+<h4 style="color:var(--accent3)">Post-Training Quantization (PTQ)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"A natural point to insert quantization is right after model training and before deployment. This is known as post-training quantization. Most open-weights LLMs today: providers like Meta and DeepSeek publish their models in floating point format, then the open source community picks them up and quantizes them."</p>
+</div>
+<div class="vs-box" style="border-color:var(--accent)">
+<h4 style="color:var(--accent)">Quantization-Aware Training (QAT)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"Sometimes we build models with the foresight that they will eventually be quantized. We can tweak the training process so that when quantization time comes, the model is more resilient to the loss in precision. Extreme quantization down to 4 bits or lower is very likely to require this."</p>
+</div>
+</div>
+
+<h3>How: The Quantization Scheme</h3>
+<p>Julia walks through the math with a concrete example — quantizing FP16 into INT4:</p>
+<ul>
+<li><strong>Clipping range</strong>: "The values in a neural network are typically in a narrow range between alpha and beta. Finding alpha and beta is called calibration."</li>
+<li><strong>Scale (S)</strong>: "The ratio between the width of the floating point interval and the width of the integer interval."</li>
+<li><strong>Symmetric quantization</strong>: "When the range is centered around zero, like minus 1 to plus 1."</li>
+<li><strong>Zero point (Z)</strong>: "When the range is asymmetric (e.g., minus 1 to plus 2), zero falls into a specific bucket called the zero point."</li>
+</ul>
+
+<div class="co co-quote"><div class="co-i">📐</div><div class="co-t"><strong>Julia's Key Formula</strong>"Given a real value R, quantization means dividing R by the scale S and rounding to the closest integer. Dequantization reverses this: R-hat = (Q - Z) × S. Of course, we can only recover an approximation because we cannot undo the rounding."</div></div>
+
+<h3>Fixed Point Arithmetic</h3>
+<p>Julia explains how to multiply integers by real-valued scales without floating point: <strong>"Fixed point means the decimal point doesn't float. We fix it. For example, $12.34 could be stored as 1234 with a scale of 100. In practice we use powers of two instead of base 10."</strong></p>
+<p>The key insight: <strong>"We express S as the product between a negative power of two and some other value S0 that we keep above 0.5. This way multiplying X × S translates to an integer multiplication followed by bit shifts."</strong></p>
+
+<h3>Matrix Multiplications</h3>
+<p>Julia explains why this matters at scale: <strong>"In a modern LLM like Llama 4, matrices of size 4000 × 4000 mean 10 billion operations. The scale S only needs to be applied once per output row — only a few thousand times. So when the hardware allows it, certain implementations actually perform the scale multiplication in floating point. The real bottleneck isn't compute, it's memory bandwidth."</strong></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- VIDEO 2: REVERSE-ENGINEERING GGUF -->
+<!-- ============================================================ -->
+<div class="sec" id="v2">
+<h2><span class="num">2</span>Reverse-Engineering GGUF — Post-Training Quantization</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=vW30o4U9BFE" target="_blank">Reverse-engineering GGUF | Post-Training Quantization</a></em></p>
+<p>Julia opens with the real-world motivation: <strong>"If you want to run [LLMs] locally with full privacy and no internet connection then you probably have to shrink them first."</strong> She notes that GGUF can bring DeepSeek R1 from 700 GB down to 100 GB.</p>
+
+<h3>The Documentation Problem</h3>
+<p>Julia is remarkably candid: <strong>"Getting the settings right is incredibly overwhelming. There are multiple algorithms and a ton of options and nobody really understands what they do. The documentation is really sparse and we're probably never going to see an official paper."</strong> She quotes one of the authors: <strong>"There are no papers because I don't like writing papers."</strong></p>
+
+<h3>The Technology Stack</h3>
+<div class="info">
+<h3>GGML → llama.cpp → GGUF</h3>
+<div class="pipe">
+<span class="pipe-s"><strong>GGML</strong><br><span style="font-size:.75rem">"A minimal high-performance tensor library for ML written in C/C++. Think of it as a very lean alternative to PyTorch."</span></span>
+<span class="pipe-a">→</span>
+<span class="pipe-s"><strong>llama.cpp</strong><br><span style="font-size:.75rem">"An LLM inference engine built on top of GGML. It adds higher level primitives for loading and running models on your computer."</span></span>
+<span class="pipe-a">→</span>
+<span class="pipe-s"><strong>GGUF</strong><br><span style="font-size:.75rem">"A binary file format that stores the quantized weights. Similar to HuggingFace's safetensors, but stores additional metadata."</span></span>
+</div>
+</div>
+
+<h3>Three Generations of GGUF Algorithms</h3>
+
+<div class="co co-info"><div class="co-i">📌</div><div class="co-t"><strong>Naming Convention</strong>"Legacy quants usually end in 0 or 1, while K-quants and I-quants include their letter in the name. The Q part tells us the bit width. Q4 means 4-bit integers."</div></div>
+
+<h3>Generation 1: Legacy Quants</h3>
+<p>Julia explains: <strong>"Even though they're deprecated, they're still relevant because later versions build on top of them."</strong></p>
+<ul>
+<li><strong>Type 0 (symmetric)</strong>: "We compute the scale S as the ratio between the float interval and the integer interval. Each weight is stored as a quantized integer along with a floating point scale."</li>
+<li><strong>Type 1 (asymmetric)</strong>: "Maps the minimum alpha to the leftmost bucket and maximum beta to the rightmost. This extra value (the offset) is why Type 1 is less memory efficient but more precise."</li>
+</ul>
+<p>Both use <strong>block quantization</strong>: "One set of constants for each block of 16 or 32 individual scalar weights. The block size is like a knob. When you increase it, you save space but lose granularity."</p>
+
+<h3>Generation 2: K-Quants</h3>
+<p>Julia's explanation: <strong>"K-quants reduce the overhead with a deceptively simple solution: why not quantize the quantization constants themselves?"</strong></p>
+<p>She explains the two-level scheme: "Eight regular blocks are grouped into one super block. Each regular block still contains 32 INT4 weights, but the scales and offsets are stored as INT8 — they are themselves quantized. To dequantize them, we need an extra pair of FP16 constants for the entire super block."</p>
+<p>This saves significant space: "For a 16B parameter model, the overhead is only 1 GB instead of 2."</p>
+
+<div class="co co-warn"><div class="co-i">🏷️</div><div class="co-t"><strong>What Does the K Stand For?</strong>"There are plenty of hypotheses online, but we don't know for sure. I believe it comes from Kavarov, the developer who submitted the K-quants pull request. Or it could stand for kernels. One thing I will tell you: it does NOT come from K-means clustering. This is a misunderstanding you'll see everywhere online."</div></div>
+
+<h3>Generation 3: I-Quants (Vector Quantization)</h3>
+<p>This is a major conceptual shift. Julia explains: <strong>"I-quants interpret groups of weights as vectors in an n-dimensional space. Quantizing means finding its nearest reference vector in a codebook and applying a scale."</strong></p>
+<p>For 8-dimensional vectors: "We're storing an 8-bit code plus 8 bits worth of signs. That's 2 bits per weight. The codebook always has positive coordinates; negative signs are stored separately, virtually expanding the codebook by 256×."</p>
+
+<h3>The Importance Matrix</h3>
+<p>Julia explains: <strong>"Not all model weights are equally important. A weight is considered important if small changes to it cause large changes in the model's output."</strong></p>
+<p>How it works: "We observe model behavior on a calibration dataset, typically a few hundred examples from WikiText. The importance score for each row combines the squared output activation with the magnitude of each individual weight."</p>
+<p>The key trick: "We decouple the constants used during quantization and dequantization. Instead of the original scale, we use an optimized S' that minimizes a weighted mean squared error, where the weights are the importance scores."</p>
+
+<h3>Mixed Precision (_S, _M, _L, _XL)</h3>
+<p>Julia clarifies: <strong>"Not all model weights get quantized down to the same bit width. Some weights are truly in 4 bits, some are in full precision (like layer norm), and some are in between. The small version uses Q5 and the medium version uses Q6 for these manually flagged weights."</strong></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- VIDEO 3: 1-BIT LLMS (BitNet / QAT) -->
+<!-- ============================================================ -->
+<div class="sec" id="v3">
+<h2><span class="num">3</span>The Myth of 1-Bit LLMs — BitNet &amp; Quantization-Aware Training</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=WBm0nyDkVYM" target="_blank">The myth of 1-bit LLMs | Quantization-Aware Training</a></em></p>
+
+<p>Julia opens provocatively: <strong>"Microsoft might be good at AI research, but they are great at PR. They coined the term '1-bit LLM' which sounds punchy, but really it's more of a metaphor."</strong> She frames it playfully: <strong>"That was my Eastern European voice which is casually telling you that there is no Santa. But I also have an adopted American voice which is a lot more optimistic."</strong></p>
+
+<h3>The Biological Inspiration</h3>
+<p>She shares a quote from Bill Gates that Microsoft uses: <strong>"I don't think there's anything unique about human intelligence. All the neurons in the brain that make up perceptions and emotions operate in a binary fashion."</strong></p>
+<p>But the reality: <strong>"The giveaway is in the title of their BitNet paper. They're not really 1-bit, but actually 1.58-bit. In 1-bit LLMs the binary weight values are -1 and +1. Ternary values use all three: -1, 0, +1. We need at least log₂(3) = 1.58 bits."</strong></p>
+
+<h3>The Real-World Gains</h3>
+<div class="kvg">
+<div class="kvi"><div class="kl">GPU Speed</div><div class="kv">9× faster inference</div></div>
+<div class="kvi"><div class="kl">CPU Speed</div><div class="kv">6× faster inference</div></div>
+<div class="kvi"><div class="kl">Memory</div><div class="kv">Proportional reduction</div></div>
+<div class="kvi"><div class="kl">Model Available</div><div class="kv">2B params (April 2025)</div></div>
+</div>
+
+<h3>BitNet Architecture: One Simple Change</h3>
+<p>Julia explains it's elegantly simple: <strong>"At a high level, BitNet looks like any other modern LLM — a stack of transformer blocks. The key innovation is one simple change: each linear layer is swapped with a custom BitLinear layer."</strong></p>
+<ul>
+<li><strong>Activations</strong>: 8-bit integers</li>
+<li><strong>Weights</strong>: Ternary (-1, 0, +1)</li>
+<li><strong>Everything else</strong>: Full precision (attention, embeddings, etc.)</li>
+</ul>
+<p>She's careful to clarify: <strong>"The secret behind 1-bit LLMs is that they're not really 1-bit. There's still parts of the network that run in full precision."</strong></p>
+
+<h3>LayerNorm: The Critical Ingredient</h3>
+<p>Before quantizing activations, a LayerNorm is applied: <strong>"This shifts the activation mean to zero and variance to one. It makes quantization easier and resilient to outliers."</strong> She gives a counterexample: an activation with one huge value (120) while others are near zero — quantization would squash everything else to zero.</p>
+
+<h3>Quantization-Aware Training (QAT)</h3>
+<p>Julia explains the core mechanism: <strong>"Instead of treating quantization as an afterthought, we'll expose the model to low-bit weights in its early childhood. It's a little bit like exposure therapy."</strong></p>
+<ul>
+<li>A <strong>master copy</strong> of weights stays in full precision for gradient computation</li>
+<li>Before each forward pass, weights are <strong>quantized on the fly</strong></li>
+<li>The forward pass uses ternary weights, just like inference</li>
+<li>The quantized weights are <strong>thrown away</strong> after each step</li>
+</ul>
+<p>Meta recommends: <strong>"Splitting your training budget into 90% full precision pre-training and 10% QAT."</strong> Note that QAT doesn't make training itself more efficient — it adds overhead — but it makes the resulting model much more resilient to quantization during deployment.</p>
+
+<div class="co co-info"><div class="co-i">🔧</div><div class="co-t"><strong>The Straight-Through Estimator (STE)</strong>"The quantization process involves lossy operations like rounding. There's no derivative for the round function. The answer is the straight-through estimator — one of Hinton's many contributions. It's a fancy name for saying we're going to pretend rounding never happened and set the derivative to 1."</div></div>
+
+<h3>Storing Fractional Bits: Bitpacking &amp; ELUT</h3>
+<p>Julia explains the storage challenge: <strong>"Most modern hardware doesn't support a 2-bit data type. We have to simulate it in software."</strong></p>
+<ul>
+<li><strong>Bit packing</strong>: Pack four 2-bit weights into a single uint8</li>
+<li><strong>ELUT (Elementwise Lookup Table)</strong>: Group three weights together (27 combinations = 5 bits = 1.67 bits/weight, close to the 1.58 theoretical minimum)</li>
+</ul>
+<p>On computation, Julia mentions: <strong>"When the only multipliers are -1, 0, and +1, computing the output matrix reduces to additions and subtractions."</strong> Microsoft released bitnet.cpp, a lightweight C++ runtime for efficiently running ternary LLMs.</p>
+<p>And a note on Nvidia: <strong>"Quantization makes inference more efficient, but not necessarily training. So to the Nvidia haters online, I'm sorry, but leather jacket man isn't going out of business anytime soon."</strong></p>
+
+<h3>Are They Actually Good?</h3>
+<p>Julia is honest about the current state: <strong>"I tried my go-to difficult question about PPO. The response was borderline incoherent. A more basic question: 'What is PPO?' — kind of lazy and repetitive. Reminded me of a fourth grader."</strong></p>
+<p>But fairly compared against other 1-2B open models: <strong>"BitNet falls right behind the leader (Qwen 2.5), not too bad given it takes 6× less memory."</strong> And scaling laws suggest larger versions will be much better.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- VIDEO 4: FULLY-QUANTIZED TRAINING (FP4) -->
+<!-- ============================================================ -->
+<div class="sec" id="v4">
+<h2><span class="num">4</span>Training Models With Only 4 Bits — Fully-Quantized Training</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=-cRedoYETzQ" target="_blank">Training models with only 4 bits | Fully-Quantized Training</a></em></p>
+
+<p>Julia captures the absurdity: <strong>"Four-bit gradients are brutally coarse and in theory models shouldn't even converge. Yet a new paper claims they trained an entire model in FP4 and matched FP16."</strong></p>
+
+<h3>Training Cost Context</h3>
+<p>Julia provides real numbers: <strong>"Training Gemini Ultra: ~$200M. GPT-4: about half that. Claude 3.7: a few tens of millions."</strong> (A Stanford report estimated Gemini Ultra at just under $200M; Anthropic's CEO revealed Claude 3.7 costs a few tens of millions.)</p>
+<p>DeepSeek's breakthrough: <strong>"Much of DeepSeek V3's efficiency comes from pushing matrix multiplications down to FP8. This drops memory requirements by 40% and increased training speed by 1.8×."</strong></p>
+
+<h3>The Historical Trend</h3>
+<div class="info">
+<h3>Precision Timeline (from Julia's video)</h3>
+<div class="timeline">
+<div class="t-item"><div class="t-year">1990s — FP32</div><div class="t-text">"The right compromise between memory and precision for gradient descent."</div></div>
+<div class="t-item"><div class="t-year">2018 — FP16 (BFloat16)</div><div class="t-text">"Google Brain unlocked 16-bit training with BFloat16."</div></div>
+<div class="t-item"><div class="t-year">2024 — FP8</div><div class="t-text">"DeepSeek V3: first production-quality LLM to train in FP8."</div></div>
+<div class="t-item"><div class="t-year">2025 — FP4</div><div class="t-text">"Pushing the limits with just 4 bits. Once sounded impossible."</div></div>
+</div>
+</div>
+
+<h3>Mixed Precision Is Inevitable</h3>
+<p>Julia is honest about the "FP4 all the way" claim: <strong>"It's more like FP4 some of the way. I know I'd be a terrible PR person."</strong> She explains that matrix multiplications (90% of compute in a 30B model) can be quantized, but token embeddings, attention scores, and softmax still need full precision.</p>
+
+<h3>Hardware: Nvidia Tensor Cores</h3>
+<p>Julia explains the GPU architecture: <strong>"The fundamental compute unit is the streaming multiprocessor (SM). An H100 has 132 SMs sharing 80 GB global memory. Inside each SM: 64 CUDA cores and 4 tensor cores."</strong></p>
+<p>The key capability: <strong>"Tensor cores perform mixed-precision matrix multiplication — lower precision inputs like FP4 and higher precision outputs like FP8. This prevents overflow when summing thousands of 4-bit elements."</strong></p>
+
+<h3>Microscaling Formats (MXFP4 &amp; NVFP4)</h3>
+<p>Julia explains the new standard: <strong>"Hardware companies (Nvidia, AMD, Intel, Qualcomm) came together to propose Microscaling (MX) data formats. A single MXFP4 value encapsulates 32 4-bit values plus one 8-bit scale."</strong></p>
+
+<h3>Why FP4, Not INT4?</h3>
+<p>Julia gives a clear mathematical reason: <strong>"Model weights follow a normal distribution clustered around zero. With INT4, we divide the space into equally sized bins — middle bins get oversubscribed, outer bins barely get utilized. FP4 spreads values unevenly, which matches the normal distribution better."</strong></p>
+
+<h3>Stochastic Rounding</h3>
+<p>Julia explains the key modeling trick: <strong>"The rounding function introduces bias. If gradients often land near the edge of a bucket, round-to-nearest consistently rounds them down, nudging the model in the wrong direction. Stochastic rounding tosses a coin for each value — sometimes stepping left, sometimes right, eventually reaching the destination."</strong></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- VIDEO 5: TEXT DIFFUSION -->
+<!-- ============================================================ -->
+<div class="sec" id="v5">
+<h2><span class="num">5</span>Text Diffusion: A New Paradigm for LLMs</h2>
+<p><em>Source: <a href="https://www.youtube.com/watch?v=bmr718eZYGU" target="_blank">Text diffusion: A new paradigm for LLMs</a></em></p>
+
+<p>Julia opens with a thought-provoking question: <strong>"Do your thoughts ever come in order or are they a little bit more chaotic? If your answer is the latter, then you already have an intuition for diffusion-based LLMs."</strong></p>
+
+<h3>AR vs Diffusion: The Fundamental Difference</h3>
+<div class="vs-grid">
+<div class="vs-box" style="border-color:var(--accent4)">
+<h4 style="color:var(--accent4)">Auto-Regressive (GPT, Claude, Gemini)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"Predict one token at a time based on previously generated tokens. Left-to-right generation, like writing English on paper."</p>
+</div>
+<div class="vs-box" style="border-color:var(--accent)">
+<h4 style="color:var(--accent)">Diffusion (Mercury, Gemini Diffusion)</h4>
+<p style="font-size:.88rem;color:var(--text2)">"Generate the entire text sequence at once, starting with complete gibberish. At each step, recompute a full draft — some words persist, some get replaced with better guesses. Like a student revising an essay."</p>
+</div>
+</div>
+
+<h3>Why Bother? Julia's Honest Take</h3>
+<p>Julia is refreshingly honest: <strong>"In my opinion, it's because we can. The most honest reason is just intellectual curiosity. The jury is still out on text diffusion."</strong></p>
+<p>But the promises are real:</p>
+<div class="cdg">
+<div class="cd"><h4>⚡ Speed</h4><p>"A study from ByteDance shows diffusion LLMs achieve 1000-2000 tokens/sec on an H20 GPU, while comparable AR models cap around 200. That's 10× speedup."</p></div>
+<div class="cd"><h4>🎯 Quality</h4><p>"Once a token is produced in AR, it can't be revised. Diffusion handles contradictions more naturally by iteratively revising the entire response."</p></div>
+<div class="cd"><h4>📝 Flexible Prompting</h4><p>"Diffusion allows the prompt to sit at any position — filling missing spans in a PDF, rewriting a paragraph in the middle of an essay, refactoring code."</p></div>
+</div>
+
+<h3>How Text Diffusion Works</h3>
+<p>Julia explains three implementation approaches that researchers have tried:</p>
+
+<h3>Approach 1: Diffusion in Latent Space</h3>
+<p>"Both images and text can be encoded into n-dimensional vectors called latents. The decoder for text has to be auto-regressive — so it's a hybrid model that uses both diffusion and AR."</p>
+
+<h3>Approach 2: Diffusion in Token Embedding Space</h3>
+<p>"Apply forward diffusion to each token embedding independently. The challenge: de-noised embeddings need to be mapped back to text tokens (rounding), which turns out to be non-trivial. The nearest neighbor could be a completely arbitrary token."</p>
+
+<h3>Approach 3: Diffusion in Token Space (Current Best)</h3>
+<p>Julia explains the winning approach: <strong>"State-of-the-art models converge to a solution that might sound unintuitive at first. They diffuse text tokens directly, circumventing any numerical representations."</strong> In this discrete landscape, there is no natural ordering among tokens, and the probability landscape is a spiky terrain rather than smooth hills.</p>
+
+<h3>Markov Chains</h3>
+<p>Julia explains the math: <strong>"The particle doesn't follow a smooth path. It's a chain of hops between discrete states. The framework is Markov chains — where each state depends only on the previous state."</strong></p>
+<p>The transition matrix problem: <strong>"The size of this transition matrix is effectively the number of all possible natural language texts squared — completely intractable."</strong> The simplifying assumption: tokens are corrupted independently.</p>
+<p>Julia explains two approaches from the <strong>D3PM paper</strong>:</p>
+<ul>
+<li><strong>Uniform corruption</strong>: "A token will remain unchanged with probability 1 minus beta and otherwise be replaced with a random token drawn uniformly from the vocabulary. In this formulation, pure noise looks like gibberish."</li>
+<li><strong>Mask-based corruption</strong> (used by modern models): "A token will either stay the same or get replaced by a [MASK]. There's no direct transition from 'dog' to 'cat', just from 'dog' to [MASK]. In this setup, pure noise is a fully masked out sequence."</li>
+</ul>
+
+<h3>LLaDA: A Case Study</h3>
+<p>Julia walks through the LLaDA paper:</p>
+<ul>
+<li><strong>Pre-training</strong>: "Start with text, mask part of it, predict the masks. Interestingly, we randomly choose a single noise level. This makes training inefficient — we're only predicting 2 out of 8 tokens, while AR would predict all 8."</li>
+<li><strong>Instruction fine-tuning</strong>: "Concatenate prompt and response. Only the response gets masked."</li>
+<li><strong>Sampling</strong>: "Fully masked initially. In each step, predict masks, then re-mask a subset (fewer than before) for the next iteration."</li>
+</ul>
+
+<div class="co co-info"><div class="co-i">🤔</div><div class="co-t"><strong>Julia's Connection to BERT</strong>"This pre-training strategy might remind you of BERT. Similarly, BERT masked and predicted part of its input tokens. The difference was it only used a single fixed noise level of 15%. In a way, BERT was a single-step diffusion model."</div></div>
+
+<h3>Current Performance</h3>
+<p>Julia shares results: <strong>"Mercury Coder performs on par with GPT-4o Mini at almost 10× the speed. On fill-in-the-middle tasks, it outperforms similarly sized AR models by a significant margin."</strong></p>
+<p>But she notes the trade-off: <strong>"Diffusion leads to faster inference but slower training. One paper shows diffusion models require 16× the training compute for the same validation loss."</strong></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SUMMARY -->
+<!-- ============================================================ -->
+<div class="sec" style="border:none;text-align:center;padding:40px 0">
+<h2 style="justify-content:center">🎓 Quantization Series Complete</h2>
+<p style="color:var(--text2);max-width:600px;margin:0 auto 20px">This covers Julia Turc's quantization playlist and text diffusion video. All content is extracted directly from her video transcripts. For the full experience, watch the <a href="https://www.youtube.com/playlist?list=PL4bm2lr9UVG0HvePBXvsceO4yuLC8HhUh" target="_blank">original playlist on YouTube</a>.</p>
+
+<div style="margin:24px 0;padding:20px;background:var(--bg2);border-radius:var(--rs);max-width:500px;margin:16px auto;text-align:left">
+<strong style="color:var(--text);font-size:.9rem">📺 Videos Covered</strong>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:.83rem;color:var(--text2)">
+<div>✅ <a href="https://www.youtube.com/watch?v=qoQJq5UwV1c" target="_blank">Quantization Fundamentals</a></div>
+<div>✅ <a href="https://www.youtube.com/watch?v=vW30o4U9BFE" target="_blank">Reverse-Engineering GGUF</a></div>
+<div>✅ <a href="https://www.youtube.com/watch?v=WBm0nyDkVYM" target="_blank">1-Bit LLMs (BitNet / QAT)</a></div>
+<div>✅ <a href="https://www.youtube.com/watch?v=-cRedoYETzQ" target="_blank">Fully-Quantized Training (FP4)</a></div>
+<div>✅ <a href="https://www.youtube.com/watch?v=bmr718eZYGU" target="_blank">Text Diffusion</a></div>
+</div>
+</div>
+
+<p style="color:var(--text3);font-size:.8rem">Content is based directly on video transcripts. All quotes are Julia Turc's actual words from the videos.</p>
+</div>
+</div>
+
+<script>
+// Back to top
+window.addEventListener('scroll',()=>{
+document.getElementById('btt').classList.toggle('visible',window.scrollY>500);
+});
+// Animate sections
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:0.05,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.sec,.info,.cd').forEach(el=>{
+el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+obs.observe(el);setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},2500);
+});
+</script>
+</body>
+</html>

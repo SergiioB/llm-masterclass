@@ -1,0 +1,23 @@
+# Source transcripts (not shipped)
+transcripts/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Build artifacts
+*.tmp
+*.bak
+extracted.js
+js_footer.html
+part1.css.html
+v2_remaining.html
+v3.html
