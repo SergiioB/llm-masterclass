@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:14.661 line:78% position:50% align:center
+Now we come back to Memory Wall Two from the very start of this course: shrinking the sixteen-gigabyte conversation notebook down to about three point five bits per note, a four-point-five-times compression.
+
+2
+00:00:15.081 --> 00:00:29.204 line:78% position:50% align:center
+Before we compare two ways to shrink those notes, pause and admire a single famous equation from statistics that quietly unites Trick Four and Trick Five: total squared error equals bias squared plus variance.
+
+3
+00:00:29.624 --> 00:00:35.619 line:78% position:50% align:center
+Bias is the steady lean we just met in Chapter Eight: how far off-center your average lands.
+
+4
+00:00:36.039 --> 00:00:39.025 line:78% position:50% align:center
+Trick Four fought bias by cancelling the steady lean.
+
+5
+00:00:39.445 --> 00:00:45.099 line:78% position:50% align:center
+Variance is the scatter: how wildly individual guesses jump around their own average.
+
+6
+00:00:45.519 --> 00:00:48.825 line:78% position:50% align:center
+Notice that both terms are positive and add together.
+
+7
+00:00:49.245 --> 00:00:53.064 line:78% position:50% align:center
+You cannot judge a compression trick by looking at only one of them!
+
+8
+00:00:53.484 --> 00:00:59.052 line:78% position:50% align:center
+A trick with zero bias can still have terrible total error if its variance is huge.
+
+9
+00:00:59.472 --> 00:01:05.189 line:78% position:50% align:center
+And a trick with a tiny bias can win by a mile if it crushes variance down to almost nothing.
+
+10
+00:01:05.609 --> 00:01:08.169 line:78% position:50% align:center
+Let's see that play out live on two dartboards.

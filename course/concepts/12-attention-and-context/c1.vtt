@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.720 line:78% position:50% align:center
+Attention sounds mysterious, but the idea is simple.
+
+2
+00:00:05.270 --> 00:00:08.043 line:78% position:50% align:center
+It is a system for looking up information.
+
+3
+00:00:09.043 --> 00:00:12.606 line:78% position:50% align:center
+For each token, the model prepares three lists of numbers.
+
+4
+00:00:13.606 --> 00:00:15.291 line:78% position:50% align:center
+The first is the query.
+
+5
+00:00:15.841 --> 00:00:20.641 line:78% position:50% align:center
+It is the question this token is asking, for example: who are we talking about?
+
+6
+00:00:21.641 --> 00:00:23.113 line:78% position:50% align:center
+The second is the key.
+
+7
+00:00:23.663 --> 00:00:28.250 line:78% position:50% align:center
+It is like the label on an index card, saying what each token can offer.
+
+8
+00:00:29.250 --> 00:00:30.935 line:78% position:50% align:center
+The third is the value.
+
+9
+00:00:31.485 --> 00:00:35.752 line:78% position:50% align:center
+It is the information handed over when the query and the key match.
+
+10
+00:00:36.752 --> 00:00:41.915 line:78% position:50% align:center
+Let's take an example with this sentence: the cat sat on the mat because it was soft.
+
+11
+00:00:42.915 --> 00:00:46.520 line:78% position:50% align:center
+When the model reaches the word it, it asks: what was soft?
+
+12
+00:00:47.070 --> 00:00:50.718 line:78% position:50% align:center
+Its query is compared with the keys of all the earlier words.
+
+13
+00:00:51.268 --> 00:00:52.249 line:78% position:50% align:center
+With cat.
+
+14
+00:00:52.799 --> 00:00:53.717 line:78% position:50% align:center
+With mat.
+
+15
+00:00:54.267 --> 00:00:55.504 line:78% position:50% align:center
+And with the others.
+
+16
+00:00:56.504 --> 00:01:04.035 line:78% position:50% align:center
+To compare, it multiplies the numbers of the query by those of the key, one by one, and adds up the results.
+
+17
+00:01:04.585 --> 00:01:07.379 line:78% position:50% align:center
+That calculation is called a dot product.
+
+18
+00:01:08.379 --> 00:01:11.729 line:78% position:50% align:center
+A high score means: pay more attention to that word.
+
+19
+00:01:12.729 --> 00:01:16.761 line:78% position:50% align:center
+The scores are turned into percentages that add up to one hundred.
+
+20
+00:01:17.311 --> 00:01:22.687 line:78% position:50% align:center
+And the final information is a blend of the values, mixed by those percentages.
+
+21
+00:01:23.687 --> 00:01:30.044 line:78% position:50% align:center
+In this sentence, it should look mostly at mat, because a mat can be soft, and a cat fits less well.
+
+22
+00:01:31.044 --> 00:01:34.372 line:78% position:50% align:center
+The model does not do one lookup, but several at once.
+
+23
+00:01:34.922 --> 00:01:36.501 line:78% position:50% align:center
+We call each one a head.
+
+24
+00:01:37.501 --> 00:01:39.527 line:78% position:50% align:center
+One head may focus on grammar.
+
+25
+00:01:40.077 --> 00:01:42.381 line:78% position:50% align:center
+Another, on who is being talked about.
+
+26
+00:01:42.931 --> 00:01:45.299 line:78% position:50% align:center
+Another, on position or formatting.
+
+27
+00:01:46.299 --> 00:01:49.009 line:78% position:50% align:center
+Attention is not magic understanding.
+
+28
+00:01:50.009 --> 00:01:55.705 line:78% position:50% align:center
+It is a learned way to move useful information from the earlier words to the current word.

@@ -1,0 +1,540 @@
+[
+  {
+    "k": 1,
+    "scene": 35,
+    "title": "Cloud vs local: concrete trade-offs",
+    "video": "concepts/16-local-ai-impact/c1.mp4",
+    "poster": "concepts/16-local-ai-impact/c1.jpg",
+    "vtt": "concepts/16-local-ai-impact/c1.vtt",
+    "duration": 86.218,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.875,
+        "text": "AI in the cloud and AI that runs on your own computer solve different problems."
+      },
+      {
+        "start": 7.875,
+        "end": 10.648,
+        "text": "The cloud gives quick access to huge models."
+      },
+      {
+        "start": 11.198,
+        "end": 14.633,
+        "text": "It grows without effort, and another team takes care of it."
+      },
+      {
+        "start": 15.633,
+        "end": 22.161,
+        "text": "In exchange, you need a connection, you pay every month, and you have to trust the company that provides it."
+      },
+      {
+        "start": 23.161,
+        "end": 26.382,
+        "text": "The local version runs on a machine you control."
+      },
+      {
+        "start": 27.382,
+        "end": 29.345,
+        "text": "What you type can stay on your machine."
+      },
+      {
+        "start": 30.345,
+        "end": 32.67,
+        "text": "And you can keep working without the internet."
+      },
+      {
+        "start": 33.67,
+        "end": 35.227,
+        "text": "The cost changes shape."
+      },
+      {
+        "start": 35.777,
+        "end": 37.484,
+        "text": "You no longer pay per word."
+      },
+      {
+        "start": 38.034,
+        "end": 42.194,
+        "text": "You pay for the machine, the electricity, and your time to look after it."
+      },
+      {
+        "start": 43.194,
+        "end": 49.146,
+        "text": "The wait can be shorter and steadier, but only if the model fits on your card and is well tuned."
+      },
+      {
+        "start": 50.146,
+        "end": 52.535,
+        "text": "Local does not mean private by itself."
+      },
+      {
+        "start": 53.535,
+        "end": 60.298,
+        "text": "Activity logs, browser extensions, sync tools, or a badly protected service can leak your data."
+      },
+      {
+        "start": 61.298,
+        "end": 63.965,
+        "text": "And the cloud is not unsafe by itself either."
+      },
+      {
+        "start": 64.965,
+        "end": 73.903,
+        "text": "An honest comparison looks at control, the shape of the cost, what each option can do, how reliable it is, and the work of looking after it."
+      },
+      {
+        "start": 74.903,
+        "end": 78.317,
+        "text": "Making local AI more efficient moves that line."
+      },
+      {
+        "start": 79.317,
+        "end": 83.818,
+        "text": "Models that once needed a server can run on a desktop graphics card."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Two ways to run a model",
+        "detail": "Rent someone's datacenter, or run it on hardware you own."
+      },
+      {
+        "t": 7.62,
+        "title": "Cloud",
+        "detail": "Huge models and easy scaling, with network, recurring cost and provider trust."
+      },
+      {
+        "t": 22.91,
+        "title": "Local",
+        "detail": "Prompts stay home and work offline; you pay in hardware, power and tuning."
+      },
+      {
+        "t": 49.9,
+        "title": "Local can still leak",
+        "detail": "Logs, extensions, sync tools and open APIs move data out."
+      },
+      {
+        "t": 61.05,
+        "title": "An honest comparison",
+        "detail": "Control, cost shape, capability, reliability and the work of running it."
+      },
+      {
+        "t": 74.65,
+        "title": "The boundary moves",
+        "detail": "Better inference turns server-only models into desktop tools."
+      }
+    ],
+    "es": {
+      "title": "Nube o local: compromisos concretos",
+      "video": "concepts/16-local-ai-impact/c1.es.mp4",
+      "poster": "concepts/16-local-ai-impact/c1.es.jpg",
+      "vtt": "concepts/16-local-ai-impact/c1.es.vtt",
+      "duration": 93.761,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 7.864,
+          "text": "La inteligencia artificial en la nube y la que funciona en tu ordenador resuelven problemas distintos."
+        },
+        {
+          "start": 8.864,
+          "end": 11.906,
+          "text": "La nube da acceso r\u00e1pido a modelos enormes."
+        },
+        {
+          "start": 12.456,
+          "end": 16.276,
+          "text": "Crece sin esfuerzo, y otro equipo se ocupa de mantenerla."
+        },
+        {
+          "start": 17.276,
+          "end": 23.173,
+          "text": "A cambio, necesitas conexi\u00f3n, pagas cada mes, y tienes que confiar en la empresa que la ofrece."
+        },
+        {
+          "start": 24.173,
+          "end": 27.587,
+          "text": "La versi\u00f3n local funciona en un equipo que t\u00fa controlas."
+        },
+        {
+          "start": 28.587,
+          "end": 31.164,
+          "text": "Lo que escribes puede quedarse en tu m\u00e1quina."
+        },
+        {
+          "start": 32.164,
+          "end": 34.753,
+          "text": "Y puedes seguir trabajando sin internet."
+        },
+        {
+          "start": 35.753,
+          "end": 36.891,
+          "text": "El gasto cambia."
+        },
+        {
+          "start": 37.441,
+          "end": 39.31,
+          "text": "Ya no pagas por cada palabra."
+        },
+        {
+          "start": 39.86,
+          "end": 43.668,
+          "text": "Pagas el equipo, la electricidad, y tu tiempo para mantenerlo."
+        },
+        {
+          "start": 44.668,
+          "end": 51.541,
+          "text": "La espera puede ser m\u00e1s corta y m\u00e1s estable, pero solo si el modelo cabe en tu tarjeta y est\u00e1 bien ajustado."
+        },
+        {
+          "start": 52.541,
+          "end": 55.096,
+          "text": "Local no significa privado por s\u00ed solo."
+        },
+        {
+          "start": 56.096,
+          "end": 65.326,
+          "text": "Los registros de actividad, las extensiones del navegador, las herramientas de sincronizaci\u00f3n, o un servicio mal protegido pueden sacar tus datos."
+        },
+        {
+          "start": 66.326,
+          "end": 69.333,
+          "text": "Y la nube tampoco es insegura por s\u00ed sola."
+        },
+        {
+          "start": 70.333,
+          "end": 78.785,
+          "text": "La comparaci\u00f3n honesta mira el control, la forma del gasto, lo que puede hacer cada opci\u00f3n, su fiabilidad, y el trabajo de mantenerla."
+        },
+        {
+          "start": 79.785,
+          "end": 84.963,
+          "text": "Hacer m\u00e1s eficiente la inteligencia artificial local mueve esa frontera."
+        },
+        {
+          "start": 85.963,
+          "end": 91.361,
+          "text": "Modelos que antes necesitaban un servidor pueden funcionar en una tarjeta de escritorio."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Dos formas de ejecutar un modelo",
+          "detail": "Alquilar un centro de datos ajeno o usar tu propio hardware."
+        },
+        {
+          "t": 8.61,
+          "title": "Nube",
+          "detail": "Modelos enormes y f\u00e1cil escalado, con red, coste recurrente y confianza en el proveedor."
+        },
+        {
+          "t": 23.92,
+          "title": "Local",
+          "detail": "Los prompts se quedan en casa y funciona sin conexi\u00f3n; pagas en hardware, energ\u00eda y ajustes."
+        },
+        {
+          "t": 52.29,
+          "title": "Lo local tambi\u00e9n puede filtrar",
+          "detail": "Logs, extensiones, sincronizaci\u00f3n y APIs abiertas sacan datos."
+        },
+        {
+          "t": 66.08,
+          "title": "Una comparaci\u00f3n honesta",
+          "detail": "Control, forma del coste, capacidad, fiabilidad y el trabajo de mantenerlo."
+        },
+        {
+          "t": 79.53,
+          "title": "La frontera se mueve",
+          "detail": "Una mejor inferencia convierte modelos de servidor en herramientas de escritorio."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 36,
+    "title": "What cheaper inference changes",
+    "video": "concepts/16-local-ai-impact/c2.mp4",
+    "poster": "concepts/16-local-ai-impact/c2.jpg",
+    "vtt": "concepts/16-local-ai-impact/c2.vtt",
+    "duration": 83.222,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.683,
+        "text": "The impact of this work is easy to underestimate, because each improvement looks small."
+      },
+      {
+        "start": 7.683,
+        "end": 14.296,
+        "text": "But the cost of running a model is the door between a model that exists and a model you can really use."
+      },
+      {
+        "start": 15.296,
+        "end": 18.347,
+        "text": "If it needs less memory, more people can run it."
+      },
+      {
+        "start": 19.347,
+        "end": 23.208,
+        "text": "If writing costs less, long answers become practical."
+      },
+      {
+        "start": 24.208,
+        "end": 28.901,
+        "text": "If it uses less energy per word, the same machine can serve more people."
+      },
+      {
+        "start": 29.901,
+        "end": 38.136,
+        "text": "And if the quality holds, local AI becomes useful for students, small teams, research, and work with sensitive data."
+      },
+      {
+        "start": 39.136,
+        "end": 41.291,
+        "text": "The impact is not only speed."
+      },
+      {
+        "start": 42.291,
+        "end": 46.024,
+        "text": "It is independence, freedom to experiment, and access."
+      },
+      {
+        "start": 47.024,
+        "end": 49.136,
+        "text": "The responsibility is honesty."
+      },
+      {
+        "start": 50.136,
+        "end": 53.315,
+        "text": "A fast model that gets things wrong is not a win."
+      },
+      {
+        "start": 54.315,
+        "end": 58.453,
+        "text": "A private system that leaks data into its logs is not private."
+      },
+      {
+        "start": 59.453,
+        "end": 62.547,
+        "text": "And a speed test without its shape helps nobody."
+      },
+      {
+        "start": 63.547,
+        "end": 66.768,
+        "text": "This complete picture leaves you with five questions."
+      },
+      {
+        "start": 67.318,
+        "end": 68.854,
+        "text": "Where does the data move?"
+      },
+      {
+        "start": 69.404,
+        "end": 70.897,
+        "text": "Where does the time go?"
+      },
+      {
+        "start": 71.447,
+        "end": 73.133,
+        "text": "What changed in the answers?"
+      },
+      {
+        "start": 73.683,
+        "end": 74.877,
+        "text": "Who benefits?"
+      },
+      {
+        "start": 75.427,
+        "end": 76.857,
+        "text": "And what was given up?"
+      },
+      {
+        "start": 77.857,
+        "end": 80.822,
+        "text": "That is what the second part of the course is about."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Inference cost is the gate",
+        "detail": "Between a model existing and a model being usable stands its running cost."
+      },
+      {
+        "t": 15.05,
+        "title": "Three cost dials",
+        "detail": "Cut memory, decode cost, or energy, and different people gain."
+      },
+      {
+        "t": 29.65,
+        "title": "Who gains",
+        "detail": "Students, small teams, researchers, privacy-sensitive work."
+      },
+      {
+        "t": 38.89,
+        "title": "More than speed",
+        "detail": "Independence, room to experiment, and access."
+      },
+      {
+        "t": 46.77,
+        "title": "Honesty gates",
+        "detail": "A result that fails any of these is not a win."
+      },
+      {
+        "t": 63.3,
+        "title": "Five questions",
+        "detail": "Ask these of every optimization you read about, including ours."
+      },
+      {
+        "t": 77.61,
+        "title": "On to the deep dive",
+        "detail": "Part II shows how a 27B model and long context fit one 32 GB card."
+      }
+    ],
+    "es": {
+      "title": "Qu\u00e9 cambia cuando la inferencia es m\u00e1s barata",
+      "video": "concepts/16-local-ai-impact/c2.es.mp4",
+      "poster": "concepts/16-local-ai-impact/c2.es.jpg",
+      "vtt": "concepts/16-local-ai-impact/c2.es.vtt",
+      "duration": 88.313,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 6.285,
+          "text": "El impacto de este trabajo es f\u00e1cil de subestimar, porque cada mejora parece peque\u00f1a."
+        },
+        {
+          "start": 7.285,
+          "end": 13.52,
+          "text": "Pero el coste de usar un modelo es la puerta que separa un modelo que existe de un modelo que puedes usar de verdad."
+        },
+        {
+          "start": 14.52,
+          "end": 18.258,
+          "text": "Si necesita menos memoria, m\u00e1s gente puede ejecutarlo."
+        },
+        {
+          "start": 19.258,
+          "end": 23.937,
+          "text": "Si escribir cuesta menos, las respuestas largas se vuelven pr\u00e1cticas."
+        },
+        {
+          "start": 24.937,
+          "end": 30.069,
+          "text": "Si gasta menos energ\u00eda por palabra, el mismo equipo puede atender a m\u00e1s personas."
+        },
+        {
+          "start": 31.069,
+          "end": 41.529,
+          "text": "Si adem\u00e1s se mantiene la calidad, la inteligencia artificial local se vuelve \u00fatil para estudiantes, equipos peque\u00f1os, investigaci\u00f3n, y trabajo con datos delicados."
+        },
+        {
+          "start": 42.529,
+          "end": 44.654,
+          "text": "El impacto no es solo velocidad."
+        },
+        {
+          "start": 45.654,
+          "end": 49.613,
+          "text": "Es independencia, libertad para experimentar, y acceso."
+        },
+        {
+          "start": 50.613,
+          "end": 52.842,
+          "text": "La responsabilidad es la honestidad."
+        },
+        {
+          "start": 53.842,
+          "end": 56.977,
+          "text": "Un modelo r\u00e1pido que se equivoca no es una victoria."
+        },
+        {
+          "start": 57.977,
+          "end": 62.342,
+          "text": "Un sistema privado que filtra datos en sus registros no es privado."
+        },
+        {
+          "start": 63.342,
+          "end": 67.011,
+          "text": "Y una prueba de velocidad sin su forma no le sirve a nadie."
+        },
+        {
+          "start": 68.011,
+          "end": 71.25,
+          "text": "Esta visi\u00f3n completa te deja cinco preguntas."
+        },
+        {
+          "start": 71.8,
+          "end": 73.53,
+          "text": "\u00bfD\u00f3nde se mueven los datos?"
+        },
+        {
+          "start": 74.08,
+          "end": 75.543,
+          "text": "\u00bfEn qu\u00e9 se va el tiempo?"
+        },
+        {
+          "start": 76.093,
+          "end": 77.997,
+          "text": "\u00bfQu\u00e9 cambi\u00f3 en las respuestas?"
+        },
+        {
+          "start": 78.547,
+          "end": 79.801,
+          "text": "\u00bfQui\u00e9n se beneficia?"
+        },
+        {
+          "start": 80.351,
+          "end": 81.651,
+          "text": "\u00bfY a qu\u00e9 se renunci\u00f3?"
+        },
+        {
+          "start": 82.651,
+          "end": 85.913,
+          "text": "Ese es el sentido de la segunda parte del curso."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "El coste de inferencia es la puerta",
+          "detail": "Entre que un modelo exista y que sea usable est\u00e1 su coste de ejecuci\u00f3n."
+        },
+        {
+          "t": 14.27,
+          "title": "Tres diales de coste",
+          "detail": "Baja memoria, coste de decodificaci\u00f3n o energ\u00eda, y gana gente distinta."
+        },
+        {
+          "t": 30.82,
+          "title": "Qui\u00e9n gana",
+          "detail": "Estudiantes, equipos peque\u00f1os, investigaci\u00f3n, trabajo con datos sensibles."
+        },
+        {
+          "t": 42.28,
+          "title": "M\u00e1s que velocidad",
+          "detail": "Independencia, margen para experimentar y acceso."
+        },
+        {
+          "t": 50.36,
+          "title": "Filtros de honestidad",
+          "detail": "Un resultado que falla cualquiera de estos no es una victoria."
+        },
+        {
+          "t": 67.76,
+          "title": "Cinco preguntas",
+          "detail": "H\u00e1zselas a cada optimizaci\u00f3n que leas, incluidas las nuestras."
+        },
+        {
+          "t": 82.4,
+          "title": "Vamos a la inmersi\u00f3n",
+          "detail": "La Parte II muestra c\u00f3mo un modelo de 27B y un contexto largo caben en una tarjeta de 32 GB."
+        }
+      ]
+    }
+  }
+]

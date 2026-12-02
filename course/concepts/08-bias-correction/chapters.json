@@ -1,0 +1,235 @@
+[
+  {
+    "k": 1,
+    "scene": 18,
+    "title": "Splitting rounding error into steady lean + random wiggle",
+    "video": "concepts/08-bias-correction/c1.mp4",
+    "poster": "concepts/08-bias-correction/c1.jpg",
+    "vtt": "concepts/08-bias-correction/c1.vtt",
+    "duration": 103.545,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 3.141,
+        "text": "Now let's return to accuracy."
+      },
+      {
+        "start": 3.561,
+        "end": 10.324,
+        "text": "Even after Hadamard mixing, four-bit or two-bit rounding still leaves tiny imperfections in the knobs."
+      },
+      {
+        "start": 10.744,
+        "end": 14.989,
+        "text": "Call the rounding error delta W: true knob minus rounded knob."
+      },
+      {
+        "start": 15.409,
+        "end": 20.231,
+        "text": "Most people assume small rounding errors cancel each other out automatically."
+      },
+      {
+        "start": 20.651,
+        "end": 21.952,
+        "text": "Often they do not!"
+      },
+      {
+        "start": 22.372,
+        "end": 25.273,
+        "text": "Let's prove why with a concrete worked example."
+      },
+      {
+        "start": 25.693,
+        "end": 31.496,
+        "text": "Suppose a knob's rounding error is delta W equals plus zero point one zero."
+      },
+      {
+        "start": 31.916,
+        "end": 42.049,
+        "text": "Now feed in four typical inputs bouncing around an average of three point zero: two point five, three point five, two point eight, and three point two."
+      },
+      {
+        "start": 42.469,
+        "end": 46.075,
+        "text": "Multiply each input by plus zero point one zero."
+      },
+      {
+        "start": 46.495,
+        "end": 54.708,
+        "text": "You get plus zero point two five, plus zero point three five, plus zero point two eight, and plus zero point three two."
+      },
+      {
+        "start": 55.128,
+        "end": 58.989,
+        "text": "Notice something alarming: every single output leans too high!"
+      },
+      {
+        "start": 59.409,
+        "end": 62.204,
+        "text": "Now split each output error into two parts."
+      },
+      {
+        "start": 62.624,
+        "end": 73.589,
+        "text": "Part one is the steady lean: delta W times the average input, plus zero point one zero times three point zero, which is plus zero point three zero."
+      },
+      {
+        "start": 74.009,
+        "end": 85.999,
+        "text": "Part two is the random wiggle around that average: minus zero point zero five, plus zero point zero five, minus zero point zero two, plus zero point zero two."
+      },
+      {
+        "start": 86.419,
+        "end": 88.339,
+        "text": "That wiggle averages to zero!"
+      },
+      {
+        "start": 88.759,
+        "end": 101.345,
+        "text": "So if we add one tiny opposite nudge, b equals minus zero point three zero, to the layer's output, the steady lean drops to zero point zero zero, while the knobs stay untouched."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 19,
+    "title": "Why steady lean beats wiggle over many steps (N vs sqrt N)",
+    "video": "concepts/08-bias-correction/c2.mp4",
+    "poster": "concepts/08-bias-correction/c2.jpg",
+    "vtt": "concepts/08-bias-correction/c2.vtt",
+    "duration": 95.196,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 7.941,
+        "text": "Wait: why is cancelling a tiny steady lean so much more important than the random wiggle left behind?"
+      },
+      {
+        "start": 8.361,
+        "end": 15.337,
+        "text": "Let's look at the graph on the left, because this is one of the most useful laws in all of statistics and engineering."
+      },
+      {
+        "start": 15.757,
+        "end": 25.869,
+        "text": "Suppose a single step has a tiny steady lean of plus zero point zero five, and a random wiggle of plus or minus zero point zero five."
+      },
+      {
+        "start": 26.289,
+        "end": 28.593,
+        "text": "After one step, they look identical."
+      },
+      {
+        "start": 29.013,
+        "end": 33.557,
+        "text": "Now run a hundred steps across dozens of layers and thousands of words."
+      },
+      {
+        "start": 33.977,
+        "end": 42.084,
+        "text": "Because the steady lean pushes in the exact same direction every single time, it adds up in a straight line: N times the lean."
+      },
+      {
+        "start": 42.504,
+        "end": 50.227,
+        "text": "After one hundred steps, a tiny zero point zero five lean grows into a massive drift of five point zero."
+      },
+      {
+        "start": 50.647,
+        "end": 55.425,
+        "text": "Random wiggle, on the other hand, bounces left and right like a drunkard's walk."
+      },
+      {
+        "start": 55.845,
+        "end": 61.563,
+        "text": "Its steps mostly cancel each other, so its typical size grows only like the square root of N."
+      },
+      {
+        "start": 61.983,
+        "end": 70.985,
+        "text": "After one hundred steps, the square root of one hundred is just ten, leaving a tiny zero point five wiggle, ten times smaller than the drift!"
+      },
+      {
+        "start": 71.405,
+        "end": 77.315,
+        "text": "And look at the right side for one critical pitfall: how do we measure the average input E of x?"
+      },
+      {
+        "start": 77.735,
+        "end": 80.956,
+        "text": "We must skip token zero, the start-of-text marker."
+      },
+      {
+        "start": 81.376,
+        "end": 87.627,
+        "text": "Just like Chapter Three's outlier spike, token zero has a giant artificial activation spike."
+      },
+      {
+        "start": 88.047,
+        "end": 92.996,
+        "text": "Include it, and your average gets dragged off course for every normal word that follows."
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "scene": 20,
+    "title": "When re-centering triples accuracy, and when to BLOCK it",
+    "video": "concepts/08-bias-correction/c3.mp4",
+    "poster": "concepts/08-bias-correction/c3.jpg",
+    "vtt": "concepts/08-bias-correction/c3.vtt",
+    "duration": 92.449,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 8.325,
+        "text": "Let's see how much that tiny re-centering nudge actually helps in real life, and when you must refuse to apply it."
+      },
+      {
+        "start": 8.745,
+        "end": 20.329,
+        "text": "At extreme two-bit compression, each knob only has four notches total, so the rounding error delta W is huge, and its steady lean drags the model's predictions off a cliff."
+      },
+      {
+        "start": 20.749,
+        "end": 27.832,
+        "text": "On our one-hundred-sixty-task test suite, a plain two-bit model scores just thirty-one out of one hundred sixty."
+      },
+      {
+        "start": 28.252,
+        "end": 44.999,
+        "text": "Add that single opposite nudge per layer, using under zero point one percent extra memory and less than zero point three percent slowdown, and the score triples to ninety-three out of one hundred sixty, with math jumping from eight to fifty out of sixty!"
+      },
+      {
+        "start": 45.419,
+        "end": 58.837,
+        "text": "At clean four-bit compression, the knobs are already much closer to the truth, moving gently from two hundred eighty-two to two hundred eighty-four out of three hundred twenty-nine tasks, because random wiggle dominates."
+      },
+      {
+        "start": 59.257,
+        "end": 68.729,
+        "text": "Now look at the right side: what if a model's layers are already nicely balanced around zero, or your calibration text does not match real usage?"
+      },
+      {
+        "start": 69.149,
+        "end": 74.525,
+        "text": "Pushing an already centered pendulum actually knocks it off center and makes answers worse!"
+      },
+      {
+        "start": 74.945,
+        "end": 78.188,
+        "text": "That is why our pipeline never trusts a nudge blindly."
+      },
+      {
+        "start": 78.608,
+        "end": 85.371,
+        "text": "Every candidate must pass a four-domain safety gate: prose, code, chat, and reverse-order prompts."
+      },
+      {
+        "start": 85.791,
+        "end": 90.249,
+        "text": "If even one domain regresses, the gate blocks the nudge automatically."
+      }
+    ]
+  }
+]

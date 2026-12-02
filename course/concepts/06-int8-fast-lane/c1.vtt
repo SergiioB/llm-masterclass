@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.088 line:78% position:50% align:center
+Now let's apply that kitchen model directly to our Intel Arc Pro B70 graphics card.
+
+2
+00:00:07.508 --> 00:00:11.988 line:78% position:50% align:center
+That brings us to trick number two: match your math to the chip's fastest lane.
+
+3
+00:00:12.408 --> 00:00:17.677 line:78% position:50% align:center
+First, a plain-English glossary for the short names you see on GPU spec sheets.
+
+4
+00:00:18.097 --> 00:00:24.647 line:78% position:50% align:center
+F-P stands for floating point, which means numbers with decimal points, like zero point three five.
+
+5
+00:00:25.067 --> 00:00:30.891 line:78% position:50% align:center
+I-N-T stands for integer, meaning plain whole numbers like minus five or plus twelve.
+
+6
+00:00:31.311 --> 00:00:37.604 line:78% position:50% align:center
+The number after the letters is simply how many bits each value uses: sixteen, eight, or four.
+
+7
+00:00:38.024 --> 00:00:42.909 line:78% position:50% align:center
+Now look at the actual math hardware built into the Intel B70 silicon.
+
+8
+00:00:43.329 --> 00:00:48.151 line:78% position:50% align:center
+It has no native hardware lane for four-bit decimals or eight-bit decimals.
+
+9
+00:00:48.571 --> 00:00:53.456 line:78% position:50% align:center
+If you feed it standard sixteen-bit decimals, that runs at one-x base speed.
+
+10
+00:00:53.876 --> 00:01:02.900 line:78% position:50% align:center
+But its eight-bit whole-number lane, called INT8, runs at two-x speed, twice as many multiply-adds every single clock tick!
+
+11
+00:01:03.320 --> 00:01:09.699 line:78% position:50% align:center
+So here is the puzzle: our model knobs are stored as four-bit whole numbers with tiny ruler scales.
+
+12
+00:01:10.119 --> 00:01:18.972 line:78% position:50% align:center
+Can we unpack them directly into that double-speed INT8 lane instead of unpacking all the way up to slower sixteen-bit decimals?

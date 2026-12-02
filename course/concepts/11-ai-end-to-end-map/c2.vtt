@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.829 line:78% position:50% align:center
+Now let's separate two words that often get mixed up: training and inference.
+
+2
+00:00:06.829 --> 00:00:09.453 line:78% position:50% align:center
+The model is made of billions of numbers.
+
+3
+00:00:10.003 --> 00:00:11.326 line:78% position:50% align:center
+We call them weights.
+
+4
+00:00:11.876 --> 00:00:13.561 line:78% position:50% align:center
+Think of them as knobs.
+
+5
+00:00:14.111 --> 00:00:17.055 line:78% position:50% align:center
+Training is the process that sets those knobs.
+
+6
+00:00:18.055 --> 00:00:20.487 line:78% position:50% align:center
+Inference is using the finished model.
+
+7
+00:00:21.037 --> 00:00:23.768 line:78% position:50% align:center
+It is what happens every time you chat with it.
+
+8
+00:00:24.768 --> 00:00:29.355 line:78% position:50% align:center
+During training, the model reads an example and tries to guess the next word.
+
+9
+00:00:29.905 --> 00:00:32.763 line:78% position:50% align:center
+Then its guess is compared with the correct word.
+
+10
+00:00:33.313 --> 00:00:35.041 line:78% position:50% align:center
+The difference is the error.
+
+11
+00:00:36.041 --> 00:00:38.879 line:78% position:50% align:center
+That error travels backward through the whole model.
+
+12
+00:00:39.429 --> 00:00:44.485 line:78% position:50% align:center
+And every knob turns a tiny bit, in the direction that makes the error smaller.
+
+13
+00:00:45.485 --> 00:00:48.002 line:78% position:50% align:center
+This repeats over billions of examples.
+
+14
+00:00:48.552 --> 00:00:52.285 line:78% position:50% align:center
+Little by little, the knobs settle into useful positions.
+
+15
+00:00:53.285 --> 00:00:56.891 line:78% position:50% align:center
+During inference, on the other hand, the knobs are frozen.
+
+16
+00:00:57.891 --> 00:01:00.280 line:78% position:50% align:center
+While you chat, the model learns nothing.
+
+17
+00:01:00.830 --> 00:01:02.537 line:78% position:50% align:center
+Its weights do not change.
+
+18
+00:01:03.537 --> 00:01:05.819 line:78% position:50% align:center
+What does change is temporary data.
+
+19
+00:01:06.369 --> 00:01:10.828 line:78% position:50% align:center
+For example, the numbers flowing through the model while it reads your sentence.
+
+20
+00:01:11.378 --> 00:01:13.085 line:78% position:50% align:center
+We call them activations.
+
+21
+00:01:13.635 --> 00:01:15.619 line:78% position:50% align:center
+A notebook also changes.
+
+22
+00:01:16.169 --> 00:01:21.225 line:78% position:50% align:center
+It is called the K V cache, and it is where the model keeps what it has already read.
+
+23
+00:01:22.225 --> 00:01:23.505 line:78% position:50% align:center
+A picture helps.
+
+24
+00:01:24.055 --> 00:01:25.569 line:78% position:50% align:center
+The weights are the machine.
+
+25
+00:01:26.119 --> 00:01:30.002 line:78% position:50% align:center
+The activations are the electricity running through it right now.
+
+26
+00:01:31.002 --> 00:01:34.970 line:78% position:50% align:center
+This difference matters a lot when you want to make a model faster.
+
+27
+00:01:35.970 --> 00:01:40.749 line:78% position:50% align:center
+Quantization stores each weight with fewer digits, like rounding a number.
+
+28
+00:01:41.299 --> 00:01:44.755 line:78% position:50% align:center
+The machine then takes less memory and is read faster.
+
+29
+00:01:45.755 --> 00:01:50.192 line:78% position:50% align:center
+Compressing the K V cache makes the conversation's notebook smaller.
+
+30
+00:01:51.192 --> 00:01:57.699 line:78% position:50% align:center
+And a faster kernel is a small graphics card program that does the same calculation, with less waste.
+
+31
+00:01:58.699 --> 00:02:00.555 line:78% position:50% align:center
+These are three different levers.
+
+32
+00:02:01.105 --> 00:02:06.075 line:78% position:50% align:center
+And each one needs its own test, to check that the model still answers correctly.

@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:03.141 line:78% position:50% align:center
+Now let's return to accuracy.
+
+2
+00:00:03.561 --> 00:00:10.324 line:78% position:50% align:center
+Even after Hadamard mixing, four-bit or two-bit rounding still leaves tiny imperfections in the knobs.
+
+3
+00:00:10.744 --> 00:00:14.989 line:78% position:50% align:center
+Call the rounding error delta W: true knob minus rounded knob.
+
+4
+00:00:15.409 --> 00:00:20.231 line:78% position:50% align:center
+Most people assume small rounding errors cancel each other out automatically.
+
+5
+00:00:20.651 --> 00:00:21.952 line:78% position:50% align:center
+Often they do not!
+
+6
+00:00:22.372 --> 00:00:25.273 line:78% position:50% align:center
+Let's prove why with a concrete worked example.
+
+7
+00:00:25.693 --> 00:00:31.496 line:78% position:50% align:center
+Suppose a knob's rounding error is delta W equals plus zero point one zero.
+
+8
+00:00:31.916 --> 00:00:42.049 line:78% position:50% align:center
+Now feed in four typical inputs bouncing around an average of three point zero: two point five, three point five, two point eight, and three point two.
+
+9
+00:00:42.469 --> 00:00:46.075 line:78% position:50% align:center
+Multiply each input by plus zero point one zero.
+
+10
+00:00:46.495 --> 00:00:54.708 line:78% position:50% align:center
+You get plus zero point two five, plus zero point three five, plus zero point two eight, and plus zero point three two.
+
+11
+00:00:55.128 --> 00:00:58.989 line:78% position:50% align:center
+Notice something alarming: every single output leans too high!
+
+12
+00:00:59.409 --> 00:01:02.204 line:78% position:50% align:center
+Now split each output error into two parts.
+
+13
+00:01:02.624 --> 00:01:13.589 line:78% position:50% align:center
+Part one is the steady lean: delta W times the average input, plus zero point one zero times three point zero, which is plus zero point three zero.
+
+14
+00:01:14.009 --> 00:01:25.999 line:78% position:50% align:center
+Part two is the random wiggle around that average: minus zero point zero five, plus zero point zero five, minus zero point zero two, plus zero point zero two.
+
+15
+00:01:26.419 --> 00:01:28.339 line:78% position:50% align:center
+That wiggle averages to zero!
+
+16
+00:01:28.759 --> 00:01:41.345 line:78% position:50% align:center
+So if we add one tiny opposite nudge, b equals minus zero point three zero, to the layer's output, the steady lean drops to zero point zero zero, while the knobs stay untouched.

@@ -1,0 +1,1070 @@
+[
+  {
+    "k": 1,
+    "scene": 37,
+    "title": "Embeddings: words become points in space",
+    "video": "concepts/17-inside-the-model/c1.mp4",
+    "poster": "concepts/17-inside-the-model/c1.jpg",
+    "vtt": "concepts/17-inside-the-model/c1.vtt",
+    "duration": 196.124,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 2.843,
+        "text": "Let's go very slowly."
+      },
+      {
+        "start": 3.393,
+        "end": 7.041,
+        "text": "Step by step, we are going to build the space where meaning lives."
+      },
+      {
+        "start": 8.041,
+        "end": 10.153,
+        "text": "A token has an ID number."
+      },
+      {
+        "start": 10.703,
+        "end": 13.433,
+        "text": "For example, twelve oh eight for the word cat."
+      },
+      {
+        "start": 13.983,
+        "end": 17.631,
+        "text": "But that number is only a label, like a membership number."
+      },
+      {
+        "start": 18.631,
+        "end": 21.917,
+        "text": "A table swaps that label for a list of learned numbers."
+      },
+      {
+        "start": 22.467,
+        "end": 24.152,
+        "text": "We call that list a vector."
+      },
+      {
+        "start": 25.152,
+        "end": 27.477,
+        "text": "To see a vector, imagine a room."
+      },
+      {
+        "start": 28.027,
+        "end": 32.251,
+        "text": "We will use its numbers as directions for moving around inside it."
+      },
+      {
+        "start": 33.251,
+        "end": 36.046,
+        "text": "The first number says how far to walk to the right."
+      },
+      {
+        "start": 37.046,
+        "end": 39.414,
+        "text": "The second number says how far to go up."
+      },
+      {
+        "start": 40.414,
+        "end": 43.23,
+        "text": "The third number says how far to come toward you."
+      },
+      {
+        "start": 44.23,
+        "end": 48.71,
+        "text": "Follow all three directions and you reach one exact point in the room."
+      },
+      {
+        "start": 49.26,
+        "end": 51.009,
+        "text": "That point is the word cat."
+      },
+      {
+        "start": 52.009,
+        "end": 55.423,
+        "text": "Now draw an arrow from the center of the room to that point."
+      },
+      {
+        "start": 55.973,
+        "end": 57.893,
+        "text": "That arrow is the same vector."
+      },
+      {
+        "start": 58.443,
+        "end": 61.6,
+        "text": "Point and arrow are two ways of seeing the same thing."
+      },
+      {
+        "start": 62.6,
+        "end": 64.989,
+        "text": "Let's place a second word: dog."
+      },
+      {
+        "start": 65.539,
+        "end": 67.331,
+        "text": "It has its own three numbers."
+      },
+      {
+        "start": 68.331,
+        "end": 70.486,
+        "text": "Cat and dog end up very close."
+      },
+      {
+        "start": 71.036,
+        "end": 71.804,
+        "text": "Why?"
+      },
+      {
+        "start": 72.354,
+        "end": 75.853,
+        "text": "Because during training they appeared in similar sentences."
+      },
+      {
+        "start": 76.853,
+        "end": 79.605,
+        "text": "If we add more words, neighborhoods appear."
+      },
+      {
+        "start": 80.155,
+        "end": 81.584,
+        "text": "Animals over here."
+      },
+      {
+        "start": 82.134,
+        "end": 83.457,
+        "text": "Cities over there."
+      },
+      {
+        "start": 84.007,
+        "end": 85.841,
+        "text": "Actions in another corner."
+      },
+      {
+        "start": 86.841,
+        "end": 90.276,
+        "text": "At the start of training, all the points are placed at random."
+      },
+      {
+        "start": 91.276,
+        "end": 94.177,
+        "text": "Every training step nudges them a tiny bit."
+      },
+      {
+        "start": 94.727,
+        "end": 97.287,
+        "text": "And little by little, the neighborhoods form."
+      },
+      {
+        "start": 98.287,
+        "end": 100.015,
+        "text": "Directions have meaning too."
+      },
+      {
+        "start": 100.565,
+        "end": 105.984,
+        "text": "The arrow from man to woman points almost the same way as the arrow from king to queen."
+      },
+      {
+        "start": 106.984,
+        "end": 110.717,
+        "text": "But how does the model know whether two arrows point the same way?"
+      },
+      {
+        "start": 111.717,
+        "end": 114.043,
+        "text": "It does a very simple calculation."
+      },
+      {
+        "start": 114.593,
+        "end": 119.222,
+        "text": "It multiplies the matching numbers, one by one, and then adds them up."
+      },
+      {
+        "start": 119.772,
+        "end": 122.567,
+        "text": "That calculation is called a dot product."
+      },
+      {
+        "start": 123.567,
+        "end": 127.62,
+        "text": "In the room, it measures how far one arrow reaches along the other."
+      },
+      {
+        "start": 128.17,
+        "end": 130.858,
+        "text": "It is like the shadow of one arrow on the other."
+      },
+      {
+        "start": 131.858,
+        "end": 135.229,
+        "text": "If the arrows point the same way, the result is large."
+      },
+      {
+        "start": 135.779,
+        "end": 138.467,
+        "text": "If they form a right angle, it is zero."
+      },
+      {
+        "start": 139.017,
+        "end": 142.643,
+        "text": "And if they point in opposite directions, it is negative."
+      },
+      {
+        "start": 143.643,
+        "end": 149.659,
+        "text": "If we also remove the effect of how long the arrows are, we are left with a pure measure of direction."
+      },
+      {
+        "start": 150.209,
+        "end": 152.492,
+        "text": "It goes from minus one to plus one."
+      },
+      {
+        "start": 153.042,
+        "end": 155.154,
+        "text": "It is called cosine similarity."
+      },
+      {
+        "start": 156.154,
+        "end": 157.882,
+        "text": "Now, an honest warning."
+      },
+      {
+        "start": 158.432,
+        "end": 161.504,
+        "text": "Real models do not use three numbers per word."
+      },
+      {
+        "start": 162.054,
+        "end": 163.974,
+        "text": "They use about four thousand."
+      },
+      {
+        "start": 164.974,
+        "end": 167.406,
+        "text": "We cannot draw four thousand directions."
+      },
+      {
+        "start": 167.956,
+        "end": 170.964,
+        "text": "So this room is like a shadow of the real space."
+      },
+      {
+        "start": 171.514,
+        "end": 174.522,
+        "text": "It keeps part of the shape, and loses another part."
+      },
+      {
+        "start": 175.522,
+        "end": 177.869,
+        "text": "Even so, the idea is the same."
+      },
+      {
+        "start": 178.419,
+        "end": 181.384,
+        "text": "From here on, the model never sees words again."
+      },
+      {
+        "start": 181.934,
+        "end": 184.323,
+        "text": "It only moves points inside this space."
+      },
+      {
+        "start": 185.323,
+        "end": 189.398,
+        "text": "Every layer of the model reads these points and pushes them a little."
+      },
+      {
+        "start": 189.948,
+        "end": 193.724,
+        "text": "That way, each word moves closer to what it means in its sentence."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "A name tag",
+        "detail": "ID 1208 points to the word cat, but the number itself means nothing."
+      },
+      {
+        "t": 18.38,
+        "title": "From a tag to numbers",
+        "detail": "The embedding table swaps the ID for a learned list of numbers: a vector."
+      },
+      {
+        "t": 24.9,
+        "title": "Three numbers, one point",
+        "detail": "Right, up, toward you: follow the numbers and you land on the word."
+      },
+      {
+        "t": 51.76,
+        "title": "A point is also an arrow",
+        "detail": "The arrow from the center to the point is the same vector."
+      },
+      {
+        "t": 62.35,
+        "title": "A second word",
+        "detail": "Dog has its own numbers, and it lands close to cat."
+      },
+      {
+        "t": 76.6,
+        "title": "Neighborhoods form",
+        "detail": "Training moves random points until words used alike sit together."
+      },
+      {
+        "t": 98.04,
+        "title": "Directions carry meaning",
+        "detail": "man to woman runs roughly parallel to king to queen."
+      },
+      {
+        "t": 106.73,
+        "title": "The dot product",
+        "detail": "Multiply matching numbers and add. In the room: how far one arrow reaches along the other."
+      },
+      {
+        "t": 131.61,
+        "title": "Angle is similarity",
+        "detail": "Same direction +1, right angle 0, opposite \u22121. That is cosine similarity."
+      },
+      {
+        "t": 155.9,
+        "title": "An honest caveat",
+        "detail": "Real vectors have about 4,096 numbers. This room is a shadow of that space."
+      },
+      {
+        "t": 175.27,
+        "title": "Only points move",
+        "detail": "From here on, layers nudge each token's point toward its meaning in context."
+      }
+    ],
+    "es": {
+      "title": "Embeddings: las palabras se vuelven puntos en el espacio",
+      "video": "concepts/17-inside-the-model/c1.es.mp4",
+      "poster": "concepts/17-inside-the-model/c1.es.jpg",
+      "vtt": "concepts/17-inside-the-model/c1.es.vtt",
+      "duration": 206.301,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 2.605,
+          "text": "Vamos muy despacio."
+        },
+        {
+          "start": 3.155,
+          "end": 7.601,
+          "text": "Vamos a construir, paso a paso, el espacio donde vive el significado."
+        },
+        {
+          "start": 8.601,
+          "end": 11.237,
+          "text": "Un token tiene un n\u00famero de identificaci\u00f3n."
+        },
+        {
+          "start": 11.787,
+          "end": 15.316,
+          "text": "Por ejemplo, el mil doscientos ocho para la palabra gato."
+        },
+        {
+          "start": 15.866,
+          "end": 19.454,
+          "text": "Pero ese n\u00famero es solo una etiqueta, como un n\u00famero de socio."
+        },
+        {
+          "start": 20.454,
+          "end": 24.866,
+          "text": "Una tabla cambia esa etiqueta por una lista de n\u00fameros aprendidos."
+        },
+        {
+          "start": 25.416,
+          "end": 27.471,
+          "text": "A esa lista la llamamos vector."
+        },
+        {
+          "start": 28.471,
+          "end": 31.292,
+          "text": "Para ver un vector, imagina una habitaci\u00f3n."
+        },
+        {
+          "start": 31.842,
+          "end": 35.87,
+          "text": "Usaremos sus n\u00fameros como indicaciones para moverte dentro de ella."
+        },
+        {
+          "start": 36.87,
+          "end": 40.005,
+          "text": "El primer n\u00famero dice cu\u00e1nto caminar hacia la derecha."
+        },
+        {
+          "start": 41.005,
+          "end": 43.362,
+          "text": "El segundo n\u00famero dice cu\u00e1nto subir."
+        },
+        {
+          "start": 44.362,
+          "end": 47.508,
+          "text": "El tercer n\u00famero dice cu\u00e1nto acercarte hacia ti."
+        },
+        {
+          "start": 48.508,
+          "end": 53.466,
+          "text": "Sigue las tres indicaciones y llegas a un punto concreto de la habitaci\u00f3n."
+        },
+        {
+          "start": 54.016,
+          "end": 55.955,
+          "text": "Ese punto es la palabra gato."
+        },
+        {
+          "start": 56.955,
+          "end": 61.227,
+          "text": "Ahora dibuja una flecha desde el centro de la habitaci\u00f3n hasta ese punto."
+        },
+        {
+          "start": 61.777,
+          "end": 64.006,
+          "text": "Esa flecha es el mismo vector."
+        },
+        {
+          "start": 64.556,
+          "end": 67.552,
+          "text": "Punto y flecha son dos formas de ver lo mismo."
+        },
+        {
+          "start": 68.552,
+          "end": 70.862,
+          "text": "Coloquemos una segunda palabra: perro."
+        },
+        {
+          "start": 71.412,
+          "end": 73.479,
+          "text": "Tiene sus propios tres n\u00fameros."
+        },
+        {
+          "start": 74.479,
+          "end": 76.603,
+          "text": "Gato y perro quedan muy cerca."
+        },
+        {
+          "start": 77.153,
+          "end": 77.699,
+          "text": "\u00bfPor qu\u00e9?"
+        },
+        {
+          "start": 78.249,
+          "end": 82.127,
+          "text": "Porque durante el entrenamiento aparecieron en frases parecidas."
+        },
+        {
+          "start": 83.127,
+          "end": 86.319,
+          "text": "Si a\u00f1adimos m\u00e1s palabras, aparecen barrios."
+        },
+        {
+          "start": 86.869,
+          "end": 88.228,
+          "text": "Los animales por aqu\u00ed."
+        },
+        {
+          "start": 88.778,
+          "end": 90.136,
+          "text": "Las ciudades por all\u00e1."
+        },
+        {
+          "start": 90.686,
+          "end": 92.776,
+          "text": "Las acciones en otro rinc\u00f3n."
+        },
+        {
+          "start": 93.776,
+          "end": 98.455,
+          "text": "Al principio del entrenamiento, todos los puntos est\u00e1n colocados al azar."
+        },
+        {
+          "start": 99.455,
+          "end": 102.253,
+          "text": "Cada paso de entrenamiento los empuja un poquito."
+        },
+        {
+          "start": 102.803,
+          "end": 105.159,
+          "text": "Y poco a poco se forman los barrios."
+        },
+        {
+          "start": 106.159,
+          "end": 108.923,
+          "text": "Las direcciones tambi\u00e9n tienen significado."
+        },
+        {
+          "start": 109.473,
+          "end": 115.057,
+          "text": "La flecha que va de hombre a mujer apunta casi igual que la flecha que va de rey a reina."
+        },
+        {
+          "start": 116.057,
+          "end": 120.202,
+          "text": "Pero, \u00bfc\u00f3mo sabe el modelo si dos flechas apuntan hacia el mismo sitio?"
+        },
+        {
+          "start": 121.202,
+          "end": 123.071,
+          "text": "Hace una cuenta muy sencilla."
+        },
+        {
+          "start": 123.621,
+          "end": 128.091,
+          "text": "Multiplica los n\u00fameros que se corresponden, uno a uno, y luego los suma."
+        },
+        {
+          "start": 128.641,
+          "end": 131.543,
+          "text": "A esa cuenta se la llama producto escalar."
+        },
+        {
+          "start": 132.543,
+          "end": 137.199,
+          "text": "En la habitaci\u00f3n, esa cuenta mide cu\u00e1nto llega una flecha a lo largo de la otra."
+        },
+        {
+          "start": 137.749,
+          "end": 140.617,
+          "text": "Es como la sombra de una flecha sobre la otra."
+        },
+        {
+          "start": 141.617,
+          "end": 145.518,
+          "text": "Si las flechas apuntan igual, el resultado es grande."
+        },
+        {
+          "start": 146.068,
+          "end": 148.564,
+          "text": "Si forman un \u00e1ngulo recto, es cero."
+        },
+        {
+          "start": 149.114,
+          "end": 152.341,
+          "text": "Y si apuntan en sentidos opuestos, es negativo."
+        },
+        {
+          "start": 153.341,
+          "end": 158.949,
+          "text": "Si adem\u00e1s quitamos el efecto de lo largas que son las flechas, queda una medida pura de direcci\u00f3n."
+        },
+        {
+          "start": 159.499,
+          "end": 161.345,
+          "text": "Va de menos uno a m\u00e1s uno."
+        },
+        {
+          "start": 161.895,
+          "end": 163.729,
+          "text": "Se llama similitud coseno."
+        },
+        {
+          "start": 164.729,
+          "end": 166.877,
+          "text": "Ahora, una advertencia honesta."
+        },
+        {
+          "start": 167.427,
+          "end": 170.388,
+          "text": "Los modelos reales no usan tres n\u00fameros por palabra."
+        },
+        {
+          "start": 170.938,
+          "end": 172.319,
+          "text": "Usan unos cuatro mil."
+        },
+        {
+          "start": 173.319,
+          "end": 176.175,
+          "text": "No podemos dibujar cuatro mil direcciones."
+        },
+        {
+          "start": 176.725,
+          "end": 180.568,
+          "text": "As\u00ed que esta habitaci\u00f3n es como una sombra del espacio real."
+        },
+        {
+          "start": 181.118,
+          "end": 184.311,
+          "text": "Conserva parte de la forma, y pierde otra parte."
+        },
+        {
+          "start": 185.311,
+          "end": 187.412,
+          "text": "Aun as\u00ed, la idea es la misma."
+        },
+        {
+          "start": 187.962,
+          "end": 191.341,
+          "text": "A partir de aqu\u00ed, el modelo ya nunca ve palabras."
+        },
+        {
+          "start": 191.891,
+          "end": 194.515,
+          "text": "Solo mueve puntos dentro de este espacio."
+        },
+        {
+          "start": 195.515,
+          "end": 199.265,
+          "text": "Cada capa del modelo lee estos puntos y los empuja un poco."
+        },
+        {
+          "start": 199.815,
+          "end": 203.901,
+          "text": "As\u00ed, cada palabra se va acercando a lo que significa en su frase."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Una etiqueta con nombre",
+          "detail": "El ID 1208 apunta a la palabra gato, pero el n\u00famero en s\u00ed no significa nada."
+        },
+        {
+          "t": 20.2,
+          "title": "De una etiqueta a n\u00fameros",
+          "detail": "La tabla de embeddings cambia el ID por una lista aprendida de n\u00fameros: un vector."
+        },
+        {
+          "t": 28.22,
+          "title": "Tres n\u00fameros, un punto",
+          "detail": "Derecha, arriba, hacia ti: sigue los n\u00fameros y llegas a la palabra."
+        },
+        {
+          "t": 56.7,
+          "title": "Un punto tambi\u00e9n es una flecha",
+          "detail": "La flecha del centro al punto es el mismo vector."
+        },
+        {
+          "t": 68.3,
+          "title": "Una segunda palabra",
+          "detail": "Perro tiene sus propios n\u00fameros y cae cerca de gato."
+        },
+        {
+          "t": 82.88,
+          "title": "Se forman vecindarios",
+          "detail": "El entrenamiento mueve puntos aleatorios hasta que las palabras de uso parecido quedan juntas."
+        },
+        {
+          "t": 105.91,
+          "title": "Las direcciones tienen significado",
+          "detail": "hombre a mujer va casi en paralelo a rey a reina."
+        },
+        {
+          "t": 115.81,
+          "title": "El producto escalar",
+          "detail": "Multiplica n\u00fameros a pares y suma. En la sala: cu\u00e1nto llega una flecha a lo largo de la otra."
+        },
+        {
+          "t": 141.37,
+          "title": "El \u00e1ngulo es similitud",
+          "detail": "Misma direcci\u00f3n +1, \u00e1ngulo recto 0, opuesta \u22121. Eso es la similitud coseno."
+        },
+        {
+          "t": 164.48,
+          "title": "Una advertencia honesta",
+          "detail": "Los vectores reales tienen unos 4.096 n\u00fameros. Esta sala es una sombra de ese espacio."
+        },
+        {
+          "t": 185.06,
+          "title": "Solo se mueven puntos",
+          "detail": "Desde aqu\u00ed, las capas empujan el punto de cada token hacia su significado en contexto."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 38,
+    "title": "Inside one transformer layer",
+    "video": "concepts/17-inside-the-model/c2.mp4",
+    "poster": "concepts/17-inside-the-model/c2.jpg",
+    "vtt": "concepts/17-inside-the-model/c2.vtt",
+    "duration": 130.007,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.704,
+        "text": "Now let's open a single layer of the model and follow one token as it passes through."
+      },
+      {
+        "start": 7.704,
+        "end": 13.379,
+        "text": "Imagine that each token travels in its own lane, from the bottom of the model to the top."
+      },
+      {
+        "start": 13.929,
+        "end": 16.382,
+        "text": "That lane is called the residual stream."
+      },
+      {
+        "start": 17.382,
+        "end": 24.422,
+        "text": "Each block of the model reads what is in the lane, calculates something, and adds its result back into the lane."
+      },
+      {
+        "start": 25.422,
+        "end": 27.513,
+        "text": "Nothing earlier is ever erased."
+      },
+      {
+        "start": 28.063,
+        "end": 29.897,
+        "text": "The small changes pile up."
+      },
+      {
+        "start": 30.897,
+        "end": 38.449,
+        "text": "First, a normalization step adjusts the size of the numbers, so they do not grow too big or shrink too small."
+      },
+      {
+        "start": 39.449,
+        "end": 45.06,
+        "text": "Then attention lets this token collect information from the lanes of the earlier words."
+      },
+      {
+        "start": 45.61,
+        "end": 47.786,
+        "text": "That result is added to its lane."
+      },
+      {
+        "start": 48.786,
+        "end": 51.666,
+        "text": "Next comes a small calculator for each token."
+      },
+      {
+        "start": 52.216,
+        "end": 54.392,
+        "text": "It is called the feed-forward network."
+      },
+      {
+        "start": 55.392,
+        "end": 59.509,
+        "text": "First it widens the list of numbers, about three or four times."
+      },
+      {
+        "start": 60.059,
+        "end": 65.179,
+        "text": "Then it goes through a filter that lets some signals pass and switches others off."
+      },
+      {
+        "start": 65.729,
+        "end": 68.353,
+        "text": "And at the end it narrows the list again."
+      },
+      {
+        "start": 69.353,
+        "end": 73.428,
+        "text": "You can picture that wide part as thousands of small detectors."
+      },
+      {
+        "start": 73.978,
+        "end": 78.373,
+        "text": "Each one switches on when it recognizes something it learned during training."
+      },
+      {
+        "start": 79.373,
+        "end": 80.951,
+        "text": "That is one full layer."
+      },
+      {
+        "start": 81.501,
+        "end": 83.464,
+        "text": "Normalize, look back, add."
+      },
+      {
+        "start": 84.014,
+        "end": 86.361,
+        "text": "Then normalize, transform, add."
+      },
+      {
+        "start": 87.361,
+        "end": 90.369,
+        "text": "A large model stacks dozens of these layers."
+      },
+      {
+        "start": 90.919,
+        "end": 93.159,
+        "text": "And each layer has its own weights."
+      },
+      {
+        "start": 94.159,
+        "end": 98.127,
+        "text": "The first layers usually handle spelling and nearby grammar."
+      },
+      {
+        "start": 98.677,
+        "end": 102.965,
+        "text": "The last ones build more abstract ideas and prepare the next word."
+      },
+      {
+        "start": 103.965,
+        "end": 111.367,
+        "text": "At the very top, the final list of the last token is compared with one row for every word in the vocabulary."
+      },
+      {
+        "start": 111.917,
+        "end": 114.499,
+        "text": "That gives a score for every possible word."
+      },
+      {
+        "start": 115.499,
+        "end": 117.376,
+        "text": "And here is the key to speed."
+      },
+      {
+        "start": 117.926,
+        "end": 122.385,
+        "text": "To write each new word, the model has to read all its weights from memory."
+      },
+      {
+        "start": 122.935,
+        "end": 127.607,
+        "text": "That is why the size of the weights and the speed of the memory matter so much."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "The residual stream",
+        "detail": "Each token rides its own lane from the bottom of the model to the top."
+      },
+      {
+        "t": 17.13,
+        "title": "Read, compute, add",
+        "detail": "Blocks never overwrite the lane. They add a change: x becomes x + \u0394."
+      },
+      {
+        "t": 30.65,
+        "title": "Normalize",
+        "detail": "Divide by the vector's typical size so values stay in a stable range."
+      },
+      {
+        "t": 39.2,
+        "title": "Attention writes back",
+        "detail": "The token pulls weighted information from earlier lanes and adds it in."
+      },
+      {
+        "t": 48.54,
+        "title": "Feed-forward network",
+        "detail": "Widen, gate, squeeze back. The wide middle acts like many small pattern detectors."
+      },
+      {
+        "t": 79.12,
+        "title": "One full layer",
+        "detail": "Normalize, attend, add. Normalize, transform, add."
+      },
+      {
+        "t": 87.11,
+        "title": "Dozens of layers",
+        "detail": "Same recipe stacked many times, each layer with its own weights."
+      },
+      {
+        "t": 103.72,
+        "title": "Scores at the top",
+        "detail": "The final vector is dotted with every output row: one score per vocabulary piece."
+      },
+      {
+        "t": 115.25,
+        "title": "Why memory speed matters",
+        "detail": "Every new token reads every weight. Bandwidth sets a hard ceiling on decode speed."
+      }
+    ],
+    "es": {
+      "title": "Dentro de una capa transformer",
+      "video": "concepts/17-inside-the-model/c2.es.mp4",
+      "poster": "concepts/17-inside-the-model/c2.es.jpg",
+      "vtt": "concepts/17-inside-the-model/c2.es.vtt",
+      "duration": 133.19,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 6.494,
+          "text": "Ahora abramos una sola capa del modelo y sigamos a un \u00fanico token mientras la atraviesa."
+        },
+        {
+          "start": 7.494,
+          "end": 12.51,
+          "text": "Imagina que cada token viaja por su propio carril, de abajo hacia arriba del modelo."
+        },
+        {
+          "start": 13.06,
+          "end": 15.753,
+          "text": "Ese carril se llama flujo residual."
+        },
+        {
+          "start": 16.753,
+          "end": 23.092,
+          "text": "Cada bloque del modelo lee lo que hay en el carril, calcula algo, y suma su resultado de vuelta al carril."
+        },
+        {
+          "start": 24.092,
+          "end": 25.822,
+          "text": "Nunca se borra lo anterior."
+        },
+        {
+          "start": 26.372,
+          "end": 28.694,
+          "text": "Los peque\u00f1os cambios se van acumulando."
+        },
+        {
+          "start": 29.694,
+          "end": 37.333,
+          "text": "Primero, un paso de normalizaci\u00f3n ajusta el tama\u00f1o de los n\u00fameros, para que no crezcan demasiado ni se queden demasiado peque\u00f1os."
+        },
+        {
+          "start": 38.333,
+          "end": 44.951,
+          "text": "Despu\u00e9s, la atenci\u00f3n deja que este token recoja informaci\u00f3n de los carriles de las palabras anteriores."
+        },
+        {
+          "start": 45.501,
+          "end": 47.881,
+          "text": "Ese resultado se suma a su carril."
+        },
+        {
+          "start": 48.881,
+          "end": 52.004,
+          "text": "Luego viene una peque\u00f1a calculadora para cada token."
+        },
+        {
+          "start": 52.554,
+          "end": 54.215,
+          "text": "Se llama red de avance."
+        },
+        {
+          "start": 55.215,
+          "end": 59.034,
+          "text": "Primero ensancha la lista de n\u00fameros, unas tres o cuatro veces."
+        },
+        {
+          "start": 59.584,
+          "end": 64.205,
+          "text": "Luego pasa por un filtro que deja pasar unas se\u00f1ales y apaga otras."
+        },
+        {
+          "start": 64.755,
+          "end": 67.147,
+          "text": "Y al final la vuelve a estrechar."
+        },
+        {
+          "start": 68.147,
+          "end": 72.419,
+          "text": "Puedes imaginar esa parte ancha como miles de peque\u00f1os detectores."
+        },
+        {
+          "start": 72.969,
+          "end": 77.427,
+          "text": "Cada uno se enciende cuando reconoce algo que aprendi\u00f3 durante el entrenamiento."
+        },
+        {
+          "start": 78.427,
+          "end": 80.146,
+          "text": "Esa es una capa completa."
+        },
+        {
+          "start": 80.696,
+          "end": 83.029,
+          "text": "Normalizar, mirar atr\u00e1s, sumar."
+        },
+        {
+          "start": 83.579,
+          "end": 86.47,
+          "text": "Y despu\u00e9s normalizar, transformar, sumar."
+        },
+        {
+          "start": 87.47,
+          "end": 90.361,
+          "text": "Un modelo grande apila decenas de estas capas."
+        },
+        {
+          "start": 90.911,
+          "end": 93.384,
+          "text": "Y cada capa tiene sus propios pesos."
+        },
+        {
+          "start": 94.384,
+          "end": 99.214,
+          "text": "Las primeras capas suelen ocuparse de la ortograf\u00eda y de la gram\u00e1tica cercana."
+        },
+        {
+          "start": 99.764,
+          "end": 104.605,
+          "text": "Las \u00faltimas construyen ideas m\u00e1s abstractas y preparan la siguiente palabra."
+        },
+        {
+          "start": 105.605,
+          "end": 112.234,
+          "text": "Arriba del todo, la lista final del \u00faltimo token se compara con una fila por cada palabra del vocabulario."
+        },
+        {
+          "start": 112.784,
+          "end": 115.954,
+          "text": "As\u00ed sale una puntuaci\u00f3n para cada palabra posible."
+        },
+        {
+          "start": 116.954,
+          "end": 119.496,
+          "text": "Y aqu\u00ed est\u00e1 la clave de la velocidad."
+        },
+        {
+          "start": 120.046,
+          "end": 125.364,
+          "text": "Para escribir cada palabra nueva, el modelo tiene que leer todos sus pesos desde la memoria."
+        },
+        {
+          "start": 125.914,
+          "end": 130.79,
+          "text": "Por eso, el tama\u00f1o de los pesos y la velocidad de la memoria importan tanto."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "El flujo residual",
+          "detail": "Cada token viaja por su propio carril, desde la base del modelo hasta arriba."
+        },
+        {
+          "t": 16.5,
+          "title": "Leer, calcular, sumar",
+          "detail": "Los bloques nunca sobrescriben el carril. Suman un cambio: x pasa a x + \u0394."
+        },
+        {
+          "t": 29.44,
+          "title": "Normalizar",
+          "detail": "Divide por el tama\u00f1o t\u00edpico del vector para que los valores queden en un rango estable."
+        },
+        {
+          "t": 38.08,
+          "title": "La atenci\u00f3n escribe de vuelta",
+          "detail": "El token toma informaci\u00f3n ponderada de carriles anteriores y la suma."
+        },
+        {
+          "t": 48.63,
+          "title": "Red feed-forward",
+          "detail": "Ensanchar, filtrar, volver a estrechar. La parte ancha act\u00faa como muchos detectores de patrones."
+        },
+        {
+          "t": 78.18,
+          "title": "Una capa completa",
+          "detail": "Normalizar, atender, sumar. Normalizar, transformar, sumar."
+        },
+        {
+          "t": 87.22,
+          "title": "Decenas de capas",
+          "detail": "La misma receta apilada muchas veces, cada capa con sus pesos."
+        },
+        {
+          "t": 105.36,
+          "title": "Puntuaciones arriba del todo",
+          "detail": "El vector final se multiplica con cada fila de salida: una puntuaci\u00f3n por pieza del vocabulario."
+        },
+        {
+          "t": 116.7,
+          "title": "Por qu\u00e9 importa la velocidad de memoria",
+          "detail": "Cada token nuevo lee todos los pesos. El ancho de banda pone un techo a la decodificaci\u00f3n."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.571 line:78% position:50% align:center
+Everything worked beautifully on those sixteen smooth knobs.
+
+2
+00:00:04.991 --> 00:00:07.828 line:78% position:50% align:center
+Now watch how fragile that simple ruler is.
+
+3
+00:00:08.248 --> 00:00:17.037 line:78% position:50% align:center
+Keep fifteen of those knobs completely untouched, still sitting politely between minus zero point five and plus zero point five.
+
+4
+00:00:17.457 --> 00:00:21.489 line:78% position:50% align:center
+Change just one single knob into a giant spike at plus ten.
+
+5
+00:00:21.909 --> 00:00:28.181 line:78% position:50% align:center
+In real language models, spikes like this happen all the time on special features and control signals.
+
+6
+00:00:28.601 --> 00:00:40.356 line:78% position:50% align:center
+Remember our rule: all sixteen knobs in the group share the exact same four-bit ruler, because storing a separate ruler for every single knob would waste all the memory we are trying to save.
+
+7
+00:00:40.776 --> 00:00:44.019 line:78% position:50% align:center
+So the ruler has to stretch wide enough to reach plus ten.
+
+8
+00:00:44.439 --> 00:00:51.351 line:78% position:50% align:center
+Look at step one now: biggest magnitude ten divided by seven equals one point four three per notch.
+
+9
+00:00:51.771 --> 00:00:55.845 line:78% position:50% align:center
+Just moments ago, one notch was zero point zero seven one.
+
+10
+00:00:56.265 --> 00:00:58.633 line:78% position:50% align:center
+Now one notch is twenty times wider.
+
+11
+00:00:59.053 --> 00:01:10.317 line:78% position:50% align:center
+Look at where those fifteen small knobs live on this stretched ruler: every single one of them is now trapped in the tiny gap right around zero, halfway to the very first notch.

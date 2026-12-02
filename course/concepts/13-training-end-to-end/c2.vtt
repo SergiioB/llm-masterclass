@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.531 line:78% position:50% align:center
+A useful assistant usually goes through several stages of training.
+
+2
+00:00:06.531 --> 00:00:09.069 line:78% position:50% align:center
+The first, and the biggest, is pretraining.
+
+3
+00:00:09.619 --> 00:00:14.185 line:78% position:50% align:center
+The model learns to guess the next word in books, code, and web pages.
+
+4
+00:00:15.185 --> 00:00:19.558 line:78% position:50% align:center
+That is how it learns grammar, facts, ways of reasoning, and formats.
+
+5
+00:00:20.108 --> 00:00:22.476 line:78% position:50% align:center
+But it is not yet a careful assistant.
+
+6
+00:00:23.476 --> 00:00:25.460 line:78% position:50% align:center
+Next comes instruction tuning.
+
+7
+00:00:26.010 --> 00:00:31.642 line:78% position:50% align:center
+It is shown examples of questions with good answers, so it learns to follow directions.
+
+8
+00:00:32.642 --> 00:00:34.327 line:78% position:50% align:center
+Then, preference tuning.
+
+9
+00:00:34.877 --> 00:00:39.848 line:78% position:50% align:center
+People, or sometimes other models, rank several answers from best to worst.
+
+10
+00:00:40.398 --> 00:00:42.723 line:78% position:50% align:center
+The model learns to prefer the best ones.
+
+11
+00:00:43.723 --> 00:00:46.091 line:78% position:50% align:center
+Every stage includes evaluation.
+
+12
+00:00:46.641 --> 00:00:52.188 line:78% position:50% align:center
+It measures how often the model is right, when it refuses to answer, and where it fails.
+
+13
+00:00:53.188 --> 00:00:56.900 line:78% position:50% align:center
+All of this matters when you run a model on your own computer.
+
+14
+00:00:57.900 --> 00:01:01.377 line:78% position:50% align:center
+Its behavior does not depend only on how it is built.
+
+15
+00:01:02.377 --> 00:01:07.817 line:78% position:50% align:center
+It depends on the data, on the training recipe, and on the choices made at each stage.
+
+16
+00:01:08.367 --> 00:01:10.885 line:78% position:50% align:center
+All of that is frozen inside the weights.
+
+17
+00:01:11.885 --> 00:01:15.575 line:78% position:50% align:center
+When you speed up a model, you can make it cheaper or faster.
+
+18
+00:01:16.575 --> 00:01:19.605 line:78% position:50% align:center
+But you should not quietly turn it into a different model.

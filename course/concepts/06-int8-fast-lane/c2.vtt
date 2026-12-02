@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.643 line:78% position:50% align:center
+Let's check the arithmetic by hand, because there is a gorgeous zero-overflow fact hiding right here.
+
+2
+00:00:08.063 --> 00:00:13.247 line:78% position:50% align:center
+Every four-bit knob notch q is a whole number from minus eight up to plus seven.
+
+3
+00:00:13.667 --> 00:00:22.264 line:78% position:50% align:center
+Now suppose we store each block's tiny ruler scale s as a four-bit whole number representing the integers from one up to sixteen.
+
+4
+00:00:22.684 --> 00:00:31.367 line:78% position:50% align:center
+To feed the GPU's double-speed eight-bit whole-number lane, we multiply each knob notch q by its ruler scale s on the fly.
+
+5
+00:00:31.787 --> 00:00:42.496 line:78% position:50% align:center
+Let's check whether the result can ever spill outside the INT8 lane, which holds every whole number from minus one hundred twenty-eight up to plus one hundred twenty-seven.
+
+6
+00:00:42.916 --> 00:00:48.676 line:78% position:50% align:center
+First test a typical knob: notch plus five times scale sixteen equals plus eighty.
+
+7
+00:00:49.096 --> 00:00:50.483 line:78% position:50% align:center
+Safely inside.
+
+8
+00:00:50.903 --> 00:00:58.156 line:78% position:50% align:center
+Now test the lowest possible extreme corner: minus eight times sixteen equals minus one hundred twenty-eight.
+
+9
+00:00:58.576 --> 00:01:03.141 line:78% position:50% align:center
+It kisses the exact left wall of INT8 with zero overflow!
+
+10
+00:01:03.561 --> 00:01:14.527 line:78% position:50% align:center
+Now test the highest possible extreme corner: plus seven times sixteen equals plus one hundred twelve, leaving fifteen spare slots below plus one hundred twenty-seven.
+
+11
+00:01:14.947 --> 00:01:22.349 line:78% position:50% align:center
+Every single possible combination fits inside the double-speed INT8 lane without clipping a single bit.

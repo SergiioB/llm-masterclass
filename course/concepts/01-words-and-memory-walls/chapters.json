@@ -1,0 +1,144 @@
+[
+  {
+    "k": 1,
+    "scene": 1,
+    "title": "How an AI turns words into numbers",
+    "video": "concepts/01-words-and-memory-walls/c1.mp4",
+    "poster": "concepts/01-words-and-memory-walls/c1.jpg",
+    "vtt": "concepts/01-words-and-memory-walls/c1.vtt",
+    "duration": 90.651,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 11.824,
+        "text": "How do you squeeze a massive AI model and three full novels of conversation onto a single thirty-two-gigabyte desktop graphics card, without making it dumb?"
+      },
+      {
+        "start": 12.244,
+        "end": 15.337,
+        "text": "Let's start from absolute zero, and take our time."
+      },
+      {
+        "start": 15.757,
+        "end": 18.275,
+        "text": "Think of the autocomplete bar on your phone."
+      },
+      {
+        "start": 18.695,
+        "end": 23.153,
+        "text": "You type the words, The cat sat on the, and it guesses the next word: mat."
+      },
+      {
+        "start": 23.573,
+        "end": 30.485,
+        "text": "A modern language model does that exact same job, only with billions of numbers instead of a tiny list."
+      },
+      {
+        "start": 30.905,
+        "end": 42.959,
+        "text": "First, a lookup table converts each word into a list of meaning scores, like furry zero point nine, tiny zero point four, and night-active zero point eight for the word cat."
+      },
+      {
+        "start": 43.379,
+        "end": 49.544,
+        "text": "Then those input numbers flow through dozens of layers filled with tiny volume knobs called weights."
+      },
+      {
+        "start": 49.964,
+        "end": 58.711,
+        "text": "Inside every single layer, the core operation is dead simple: multiply each input by its knob, and add the results together."
+      },
+      {
+        "start": 59.131,
+        "end": 74.789,
+        "text": "Look at the small example on screen: zero point nine times plus two equals plus one point eight, zero point four times minus one equals minus zero point four, and zero point eight times plus three equals plus two point four."
+      },
+      {
+        "start": 75.209,
+        "end": 81.268,
+        "text": "Add them up: one point eight minus zero point four plus two point four equals three point eight."
+      },
+      {
+        "start": 81.688,
+        "end": 88.451,
+        "text": "Repeat that simple multiply-and-add across billions of knobs, and the highest final score picks the next word."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 2,
+    "title": "Two memory walls on one 32 GB GPU",
+    "video": "concepts/01-words-and-memory-walls/c2.mp4",
+    "poster": "concepts/01-words-and-memory-walls/c2.jpg",
+    "vtt": "concepts/01-words-and-memory-walls/c2.vtt",
+    "duration": 82.573,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 8.219,
+        "text": "That simple idea immediately runs into two huge memory walls on a thirty-two-gigabyte graphics card."
+      },
+      {
+        "start": 8.639,
+        "end": 11.753,
+        "text": "Memory Wall One is the model's knobs themselves."
+      },
+      {
+        "start": 12.173,
+        "end": 14.499,
+        "text": "Take a twenty-seven-billion-knob model."
+      },
+      {
+        "start": 14.919,
+        "end": 19.719,
+        "text": "Normally each knob is stored in sixteen-bit precision, which takes two bytes."
+      },
+      {
+        "start": 20.139,
+        "end": 25.728,
+        "text": "Multiply twenty-seven billion knobs by two bytes each, and you get fifty-four gigabytes."
+      },
+      {
+        "start": 26.148,
+        "end": 33.06,
+        "text": "That overflows a thirty-two-gigabyte card by twenty-two gigabytes before you even type a single word."
+      },
+      {
+        "start": 33.48,
+        "end": 45.725,
+        "text": "Shrink each knob to four bits, half a byte, and the raw knobs drop to thirteen point five gigabytes, or about seventeen gigabytes once you add the extra lookup tables and ruler scales."
+      },
+      {
+        "start": 46.145,
+        "end": 50.796,
+        "text": "Now look at Memory Wall Two: the conversation notebook, called the K-V cache."
+      },
+      {
+        "start": 51.216,
+        "end": 60.581,
+        "text": "As you chat, the AI writes down short memory notes for every word you sent so future words can look back without re-reading the entire history."
+      },
+      {
+        "start": 61.001,
+        "end": 69.855,
+        "text": "At full sixteen-bit precision, a long two-hundred-fifty-six-thousand-token chat eats sixteen gigabytes of notes all by itself."
+      },
+      {
+        "start": 70.275,
+        "end": 76.333,
+        "text": "Add seventeen gigabytes of model plus sixteen gigabytes of notes, and you hit thirty-three gigabytes."
+      },
+      {
+        "start": 76.753,
+        "end": 78.14,
+        "text": "It still overflows."
+      },
+      {
+        "start": 78.56,
+        "end": 80.373,
+        "text": "Both walls have to come down."
+      }
+    ]
+  }
+]

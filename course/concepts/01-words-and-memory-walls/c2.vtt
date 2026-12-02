@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:08.219 line:78% position:50% align:center
+That simple idea immediately runs into two huge memory walls on a thirty-two-gigabyte graphics card.
+
+2
+00:00:08.639 --> 00:00:11.753 line:78% position:50% align:center
+Memory Wall One is the model's knobs themselves.
+
+3
+00:00:12.173 --> 00:00:14.499 line:78% position:50% align:center
+Take a twenty-seven-billion-knob model.
+
+4
+00:00:14.919 --> 00:00:19.719 line:78% position:50% align:center
+Normally each knob is stored in sixteen-bit precision, which takes two bytes.
+
+5
+00:00:20.139 --> 00:00:25.728 line:78% position:50% align:center
+Multiply twenty-seven billion knobs by two bytes each, and you get fifty-four gigabytes.
+
+6
+00:00:26.148 --> 00:00:33.060 line:78% position:50% align:center
+That overflows a thirty-two-gigabyte card by twenty-two gigabytes before you even type a single word.
+
+7
+00:00:33.480 --> 00:00:45.725 line:78% position:50% align:center
+Shrink each knob to four bits, half a byte, and the raw knobs drop to thirteen point five gigabytes, or about seventeen gigabytes once you add the extra lookup tables and ruler scales.
+
+8
+00:00:46.145 --> 00:00:50.796 line:78% position:50% align:center
+Now look at Memory Wall Two: the conversation notebook, called the K-V cache.
+
+9
+00:00:51.216 --> 00:01:00.581 line:78% position:50% align:center
+As you chat, the AI writes down short memory notes for every word you sent so future words can look back without re-reading the entire history.
+
+10
+00:01:01.001 --> 00:01:09.855 line:78% position:50% align:center
+At full sixteen-bit precision, a long two-hundred-fifty-six-thousand-token chat eats sixteen gigabytes of notes all by itself.
+
+11
+00:01:10.275 --> 00:01:16.333 line:78% position:50% align:center
+Add seventeen gigabytes of model plus sixteen gigabytes of notes, and you hit thirty-three gigabytes.
+
+12
+00:01:16.753 --> 00:01:18.140 line:78% position:50% align:center
+It still overflows.
+
+13
+00:01:18.560 --> 00:01:20.373 line:78% position:50% align:center
+Both walls have to come down.

@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:11.824 line:78% position:50% align:center
+How do you squeeze a massive AI model and three full novels of conversation onto a single thirty-two-gigabyte desktop graphics card, without making it dumb?
+
+2
+00:00:12.244 --> 00:00:15.337 line:78% position:50% align:center
+Let's start from absolute zero, and take our time.
+
+3
+00:00:15.757 --> 00:00:18.275 line:78% position:50% align:center
+Think of the autocomplete bar on your phone.
+
+4
+00:00:18.695 --> 00:00:23.153 line:78% position:50% align:center
+You type the words, The cat sat on the, and it guesses the next word: mat.
+
+5
+00:00:23.573 --> 00:00:30.485 line:78% position:50% align:center
+A modern language model does that exact same job, only with billions of numbers instead of a tiny list.
+
+6
+00:00:30.905 --> 00:00:42.959 line:78% position:50% align:center
+First, a lookup table converts each word into a list of meaning scores, like furry zero point nine, tiny zero point four, and night-active zero point eight for the word cat.
+
+7
+00:00:43.379 --> 00:00:49.544 line:78% position:50% align:center
+Then those input numbers flow through dozens of layers filled with tiny volume knobs called weights.
+
+8
+00:00:49.964 --> 00:00:58.711 line:78% position:50% align:center
+Inside every single layer, the core operation is dead simple: multiply each input by its knob, and add the results together.
+
+9
+00:00:59.131 --> 00:01:14.789 line:78% position:50% align:center
+Look at the small example on screen: zero point nine times plus two equals plus one point eight, zero point four times minus one equals minus zero point four, and zero point eight times plus three equals plus two point four.
+
+10
+00:01:15.209 --> 00:01:21.268 line:78% position:50% align:center
+Add them up: one point eight minus zero point four plus two point four equals three point eight.
+
+11
+00:01:21.688 --> 00:01:28.451 line:78% position:50% align:center
+Repeat that simple multiply-and-add across billions of knobs, and the highest final score picks the next word.

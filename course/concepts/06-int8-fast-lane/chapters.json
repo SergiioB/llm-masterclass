@@ -1,0 +1,220 @@
+[
+  {
+    "k": 1,
+    "scene": 12,
+    "title": "Decimals vs whole numbers inside the Intel B70",
+    "video": "concepts/06-int8-fast-lane/c1.mp4",
+    "poster": "concepts/06-int8-fast-lane/c1.jpg",
+    "vtt": "concepts/06-int8-fast-lane/c1.vtt",
+    "duration": 81.172,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 7.088,
+        "text": "Now let's apply that kitchen model directly to our Intel Arc Pro B70 graphics card."
+      },
+      {
+        "start": 7.508,
+        "end": 11.988,
+        "text": "That brings us to trick number two: match your math to the chip's fastest lane."
+      },
+      {
+        "start": 12.408,
+        "end": 17.677,
+        "text": "First, a plain-English glossary for the short names you see on GPU spec sheets."
+      },
+      {
+        "start": 18.097,
+        "end": 24.647,
+        "text": "F-P stands for floating point, which means numbers with decimal points, like zero point three five."
+      },
+      {
+        "start": 25.067,
+        "end": 30.891,
+        "text": "I-N-T stands for integer, meaning plain whole numbers like minus five or plus twelve."
+      },
+      {
+        "start": 31.311,
+        "end": 37.604,
+        "text": "The number after the letters is simply how many bits each value uses: sixteen, eight, or four."
+      },
+      {
+        "start": 38.024,
+        "end": 42.909,
+        "text": "Now look at the actual math hardware built into the Intel B70 silicon."
+      },
+      {
+        "start": 43.329,
+        "end": 48.151,
+        "text": "It has no native hardware lane for four-bit decimals or eight-bit decimals."
+      },
+      {
+        "start": 48.571,
+        "end": 53.456,
+        "text": "If you feed it standard sixteen-bit decimals, that runs at one-x base speed."
+      },
+      {
+        "start": 53.876,
+        "end": 62.9,
+        "text": "But its eight-bit whole-number lane, called INT8, runs at two-x speed, twice as many multiply-adds every single clock tick!"
+      },
+      {
+        "start": 63.32,
+        "end": 69.699,
+        "text": "So here is the puzzle: our model knobs are stored as four-bit whole numbers with tiny ruler scales."
+      },
+      {
+        "start": 70.119,
+        "end": 78.972,
+        "text": "Can we unpack them directly into that double-speed INT8 lane instead of unpacking all the way up to slower sixteen-bit decimals?"
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 13,
+    "title": "Why two 4-bit numbers always fit an 8-bit lane",
+    "video": "concepts/06-int8-fast-lane/c2.mp4",
+    "poster": "concepts/06-int8-fast-lane/c2.jpg",
+    "vtt": "concepts/06-int8-fast-lane/c2.vtt",
+    "duration": 84.549,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 7.643,
+        "text": "Let's check the arithmetic by hand, because there is a gorgeous zero-overflow fact hiding right here."
+      },
+      {
+        "start": 8.063,
+        "end": 13.247,
+        "text": "Every four-bit knob notch q is a whole number from minus eight up to plus seven."
+      },
+      {
+        "start": 13.667,
+        "end": 22.264,
+        "text": "Now suppose we store each block's tiny ruler scale s as a four-bit whole number representing the integers from one up to sixteen."
+      },
+      {
+        "start": 22.684,
+        "end": 31.367,
+        "text": "To feed the GPU's double-speed eight-bit whole-number lane, we multiply each knob notch q by its ruler scale s on the fly."
+      },
+      {
+        "start": 31.787,
+        "end": 42.496,
+        "text": "Let's check whether the result can ever spill outside the INT8 lane, which holds every whole number from minus one hundred twenty-eight up to plus one hundred twenty-seven."
+      },
+      {
+        "start": 42.916,
+        "end": 48.676,
+        "text": "First test a typical knob: notch plus five times scale sixteen equals plus eighty."
+      },
+      {
+        "start": 49.096,
+        "end": 50.483,
+        "text": "Safely inside."
+      },
+      {
+        "start": 50.903,
+        "end": 58.156,
+        "text": "Now test the lowest possible extreme corner: minus eight times sixteen equals minus one hundred twenty-eight."
+      },
+      {
+        "start": 58.576,
+        "end": 63.141,
+        "text": "It kisses the exact left wall of INT8 with zero overflow!"
+      },
+      {
+        "start": 63.561,
+        "end": 74.527,
+        "text": "Now test the highest possible extreme corner: plus seven times sixteen equals plus one hundred twelve, leaving fifteen spare slots below plus one hundred twenty-seven."
+      },
+      {
+        "start": 74.947,
+        "end": 82.349,
+        "text": "Every single possible combination fits inside the double-speed INT8 lane without clipping a single bit."
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "scene": 14,
+    "title": "Measured results on B70: reading vs writing vs huge prompts",
+    "video": "concepts/06-int8-fast-lane/c3.mp4",
+    "poster": "concepts/06-int8-fast-lane/c3.jpg",
+    "vtt": "concepts/06-int8-fast-lane/c3.vtt",
+    "duration": 93.041,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 12.464,
+        "text": "Now let's look at the real benchmark numbers measured on the Intel Arc Pro B70, and watch how Chapter Five's two speed limits explain all three outcomes immediately."
+      },
+      {
+        "start": 12.884,
+        "end": 16.852,
+        "text": "First, reading a prompt of one thousand to four thousand tokens."
+      },
+      {
+        "start": 17.272,
+        "end": 20.941,
+        "text": "Remember: prompt reading is math-limited, our packed kitchen."
+      },
+      {
+        "start": 21.361,
+        "end": 33.521,
+        "text": "Switching the math engine from sixteen-bit decimals to the double-speed INT8 lane gives the chefs faster stoves, delivering roughly a twenty-five percent real-world speedup."
+      },
+      {
+        "start": 33.941,
+        "end": 36.757,
+        "text": "Second, writing an answer one word at a time."
+      },
+      {
+        "start": 37.177,
+        "end": 40.335,
+        "text": "Remember: single-word decode is memory-limited."
+      },
+      {
+        "start": 40.755,
+        "end": 43.101,
+        "text": "The chefs are already waiting on delivery!"
+      },
+      {
+        "start": 43.521,
+        "end": 51.927,
+        "text": "Adding a small extra step to pack inputs into INT8 actually costs about ten percent on single-word generation."
+      },
+      {
+        "start": 52.347,
+        "end": 61.328,
+        "text": "So a smart server switches lanes automatically: INT8 for prompt reading, standard sixteen-bit unpack for one-word writing."
+      },
+      {
+        "start": 61.748,
+        "end": 65.183,
+        "text": "Third, what about giant thirty-two-thousand-token prompts?"
+      },
+      {
+        "start": 65.603,
+        "end": 69.827,
+        "text": "There, attention has to compare every word against every earlier word."
+      },
+      {
+        "start": 70.247,
+        "end": 81.767,
+        "text": "The number of pairs grows like length squared: one thousand tokens is one million pairs, while thirty-two thousand tokens is one billion pairs, a thousand times more work!"
+      },
+      {
+        "start": 82.187,
+        "end": 86.944,
+        "text": "As attention dominates the clock, the linear-layer speedup naturally shrinks."
+      },
+      {
+        "start": 87.364,
+        "end": 90.841,
+        "text": "Honest engineering shows both the win and where it fades."
+      }
+    ]
+  }
+]

@@ -1,0 +1,159 @@
+[
+  {
+    "k": 1,
+    "scene": 23,
+    "title": "Adding up every gigabyte on one 32 GB GPU",
+    "video": "concepts/10-fitting-32gb-budget/c1.mp4",
+    "poster": "concepts/10-fitting-32gb-budget/c1.jpg",
+    "vtt": "concepts/10-fitting-32gb-budget/c1.vtt",
+    "duration": 96.041,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 10.651,
+        "text": "Let's put every single piece together and audit the real gigabytes on our thirty-two-gigabyte Intel Arc Pro B70, with zero hand-waving."
+      },
+      {
+        "start": 11.071,
+        "end": 15.273,
+        "text": "First, put two hundred fifty-six thousand tokens into human scale."
+      },
+      {
+        "start": 15.693,
+        "end": 24.44,
+        "text": "That is roughly three full-length novels, around six hundred book pages of code, logs, or chat held in active memory at once."
+      },
+      {
+        "start": 24.86,
+        "end": 26.332,
+        "text": "Look at the three bars."
+      },
+      {
+        "start": 26.752,
+        "end": 32.96,
+        "text": "On top, a full sixteen-bit model needs fifty-four gigabytes before you even open a chat."
+      },
+      {
+        "start": 33.38,
+        "end": 34.553,
+        "text": "It never fits."
+      },
+      {
+        "start": 34.973,
+        "end": 50.909,
+        "text": "In the middle, four-bit mixed knobs shrink the model to roughly seventeen gigabytes, specifically sixteen point eight two gigabytes for the four-bit knobs, lookup tables, and ruler scales, plus zero point one four gigabytes for small runtime buffers."
+      },
+      {
+        "start": 51.329,
+        "end": 57.729,
+        "text": "Add sixteen gigabytes of uncompressed sixteen-bit conversation notes, and you hit thirty-three gigabytes."
+      },
+      {
+        "start": 58.149,
+        "end": 61.456,
+        "text": "Still one gigabyte over the thirty-two-gigabyte wall!"
+      },
+      {
+        "start": 61.876,
+        "end": 78.068,
+        "text": "Now look at the bottom bar: keep those exact same sixteen point eight two gigabytes of knobs and zero point one four gigabytes of buffers, and add compact three-point-five-bit mixed conversation notes at just three point five six gigabytes."
+      },
+      {
+        "start": 78.488,
+        "end": 87.384,
+        "text": "Add them up: sixteen point eight two plus zero point one four plus three point five six equals twenty point five two gigabytes!"
+      },
+      {
+        "start": 87.804,
+        "end": 93.841,
+        "text": "The whole model plus three full novels fits comfortably with roughly eleven gigabytes to spare."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 24,
+    "title": "Your 5-tool playbook: why each works, and its honest limit",
+    "video": "concepts/10-fitting-32gb-budget/c2.mp4",
+    "poster": "concepts/10-fitting-32gb-budget/c2.jpg",
+    "vtt": "concepts/10-fitting-32gb-budget/c2.vtt",
+    "duration": 95.424,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.619,
+        "text": "Take a moment to look back at how far we climbed from that simple phone-autocomplete example."
+      },
+      {
+        "start": 7.039,
+        "end": 14.868,
+        "text": "You now hold a complete five-tool engineering playbook, and even better, you know both why each tool works and its honest limit."
+      },
+      {
+        "start": 15.288,
+        "end": 17.997,
+        "text": "Tool one: Hadamard mix before rounding."
+      },
+      {
+        "start": 18.417,
+        "end": 22.599,
+        "text": "It spreads outlier spikes so small knobs survive four-bit rounding."
+      },
+      {
+        "start": 23.019,
+        "end": 26.859,
+        "text": "Limit: pick a block size that divides your layer width cleanly."
+      },
+      {
+        "start": 27.279,
+        "end": 33.465,
+        "text": "Tool two: pack four-bit weights into the GPU's double-speed INT8 whole-number lane."
+      },
+      {
+        "start": 33.885,
+        "end": 38.301,
+        "text": "It speeds up math-limited prompt reading by about twenty-five percent."
+      },
+      {
+        "start": 38.721,
+        "end": 47.212,
+        "text": "Limit: skip it on memory-limited single-word writing, and expect attention's length-squared growth to dominate giant prompts."
+      },
+      {
+        "start": 47.632,
+        "end": 54.267,
+        "text": "Tool three: group Mixture-of-Experts words by team on the GPU so each specialist loads once."
+      },
+      {
+        "start": 54.687,
+        "end": 59.764,
+        "text": "Limit: huge batches flip math-limited, where uncompressed weights win back the lead."
+      },
+      {
+        "start": 60.184,
+        "end": 68.056,
+        "text": "Tool four: cancel the steady lean with one opposite nudge per layer to stop linear drift, tripling broken two-bit scores."
+      },
+      {
+        "start": 68.476,
+        "end": 74.727,
+        "text": "Limit: skip token zero and always gate across domains so you never overshoot a balanced model."
+      },
+      {
+        "start": 75.147,
+        "end": 79.179,
+        "text": "Tool five: mix and round conversation notes to crush variance."
+      },
+      {
+        "start": 79.599,
+        "end": 83.951,
+        "text": "Limit: tiny non-zero bias, yet three times less total error."
+      },
+      {
+        "start": 84.371,
+        "end": 93.224,
+        "text": "That is how twenty-seven billion knobs and three novels of memory fit cleanly onto one thirty-two-gigabyte desktop graphics card."
+      }
+    ]
+  }
+]

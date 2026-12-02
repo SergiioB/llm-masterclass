@@ -1,0 +1,580 @@
+[
+  {
+    "k": 1,
+    "scene": 29,
+    "title": "How training nudges billions of knobs",
+    "video": "concepts/13-training-end-to-end/c1.mp4",
+    "poster": "concepts/13-training-end-to-end/c1.jpg",
+    "vtt": "concepts/13-training-end-to-end/c1.vtt",
+    "duration": 89.041,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 3.504,
+        "text": "Training starts with a very simple loop."
+      },
+      {
+        "start": 4.504,
+        "end": 6.573,
+        "text": "The model is shown a real text."
+      },
+      {
+        "start": 7.123,
+        "end": 8.638,
+        "text": "The next word is hidden."
+      },
+      {
+        "start": 9.188,
+        "end": 11.129,
+        "text": "And the model is asked to guess it."
+      },
+      {
+        "start": 12.129,
+        "end": 17.292,
+        "text": "Imagine the correct word is mat, but the model gives it only a twenty percent chance."
+      },
+      {
+        "start": 18.292,
+        "end": 22.644,
+        "text": "To measure how badly it did, a number called the loss is calculated."
+      },
+      {
+        "start": 23.194,
+        "end": 25.349,
+        "text": "It is like a grade for the mistake."
+      },
+      {
+        "start": 26.349,
+        "end": 30.487,
+        "text": "If the model gives the correct word a high chance, the loss is small."
+      },
+      {
+        "start": 31.487,
+        "end": 34.517,
+        "text": "If it gives it a low chance, the loss is large."
+      },
+      {
+        "start": 35.517,
+        "end": 44.071,
+        "text": "Then comes the key question, for every knob in the model: if I turn it a tiny bit, does the error go up or down, and by how much?"
+      },
+      {
+        "start": 45.071,
+        "end": 47.141,
+        "text": "The answer is called the gradient."
+      },
+      {
+        "start": 47.691,
+        "end": 49.696,
+        "text": "It is one slope for each knob."
+      },
+      {
+        "start": 50.246,
+        "end": 52.891,
+        "text": "It tells you which way to turn, and how hard."
+      },
+      {
+        "start": 53.891,
+        "end": 59.054,
+        "text": "With those slopes, the program turns billions of knobs, each one a tiny bit."
+      },
+      {
+        "start": 60.054,
+        "end": 62.87,
+        "text": "A single adjustment teaches almost nothing."
+      },
+      {
+        "start": 63.87,
+        "end": 67.859,
+        "text": "The power comes from repeating it over enormous amounts of text."
+      },
+      {
+        "start": 68.859,
+        "end": 72.763,
+        "text": "Over time, the adjustments that help the model guess right stay."
+      },
+      {
+        "start": 73.313,
+        "end": 75.703,
+        "text": "The ones that get in the way are corrected."
+      },
+      {
+        "start": 76.703,
+        "end": 80.351,
+        "text": "The final model is not a list of rules written by hand."
+      },
+      {
+        "start": 81.351,
+        "end": 86.641,
+        "text": "It is a compressed statistical machine, shaped by millions of corrected mistakes."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Hide and predict",
+        "detail": "Take real text, hide the next token, and ask the model to guess it."
+      },
+      {
+        "t": 11.88,
+        "title": "The guess",
+        "detail": "The model spreads probability over candidates. The right one gets only 20%."
+      },
+      {
+        "t": 18.04,
+        "title": "Loss measures the miss",
+        "detail": "loss = \u2212log(p): high probability on the right token gives a small loss."
+      },
+      {
+        "t": 35.27,
+        "title": "Gradients",
+        "detail": "For every weight: which way, and how steeply, does the loss change?"
+      },
+      {
+        "t": 53.64,
+        "title": "A tiny step downhill",
+        "detail": "The optimizer moves each weight a little against its slope."
+      },
+      {
+        "t": 59.8,
+        "title": "Repetition does the work",
+        "detail": "Each update is tiny; millions of them shape the model."
+      },
+      {
+        "t": 68.61,
+        "title": "Useful settings survive",
+        "detail": "Weights that help prediction stay; the rest get pulled elsewhere."
+      },
+      {
+        "t": 76.45,
+        "title": "What the weights are",
+        "detail": "Text compressed into numbers by prediction errors, not handwritten rules."
+      }
+    ],
+    "es": {
+      "title": "C\u00f3mo el entrenamiento ajusta miles de millones de perillas",
+      "video": "concepts/13-training-end-to-end/c1.es.mp4",
+      "poster": "concepts/13-training-end-to-end/c1.es.jpg",
+      "vtt": "concepts/13-training-end-to-end/c1.es.vtt",
+      "duration": 88.898,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 4.114,
+          "text": "El entrenamiento empieza con un bucle muy sencillo."
+        },
+        {
+          "start": 5.114,
+          "end": 7.39,
+          "text": "Se muestra al modelo un texto real."
+        },
+        {
+          "start": 7.94,
+          "end": 9.913,
+          "text": "Se tapa la siguiente palabra."
+        },
+        {
+          "start": 10.463,
+          "end": 12.019,
+          "text": "Y se le pide que la adivine."
+        },
+        {
+          "start": 13.019,
+          "end": 19.532,
+          "text": "Imagina que la palabra correcta es alfombra, pero el modelo solo le da un veinte por ciento de probabilidad."
+        },
+        {
+          "start": 20.532,
+          "end": 24.561,
+          "text": "Para medir lo mal que lo hizo, se calcula un n\u00famero llamado p\u00e9rdida."
+        },
+        {
+          "start": 25.111,
+          "end": 26.643,
+          "text": "Es como la nota del error."
+        },
+        {
+          "start": 27.643,
+          "end": 32.496,
+          "text": "Si el modelo da mucha probabilidad a la palabra correcta, la p\u00e9rdida es peque\u00f1a."
+        },
+        {
+          "start": 33.496,
+          "end": 36.062,
+          "text": "Si le da poca, la p\u00e9rdida es grande."
+        },
+        {
+          "start": 37.062,
+          "end": 44.156,
+          "text": "Luego viene la pregunta clave, para cada perilla del modelo: si la giro un poquito, \u00bfel error sube o baja, y cu\u00e1nto?"
+        },
+        {
+          "start": 45.156,
+          "end": 47.176,
+          "text": "La respuesta se llama gradiente."
+        },
+        {
+          "start": 47.726,
+          "end": 49.967,
+          "text": "Es una pendiente para cada perilla."
+        },
+        {
+          "start": 50.517,
+          "end": 53.512,
+          "text": "Te dice hacia d\u00f3nde girar y con cu\u00e1nta fuerza."
+        },
+        {
+          "start": 54.512,
+          "end": 59.644,
+          "text": "Con esas pendientes, el programa gira miles de millones de perillas, cada una un poquito."
+        },
+        {
+          "start": 60.644,
+          "end": 62.989,
+          "text": "Un solo ajuste casi no ense\u00f1a nada."
+        },
+        {
+          "start": 63.989,
+          "end": 67.855,
+          "text": "La fuerza est\u00e1 en repetirlo con cantidades enormes de texto."
+        },
+        {
+          "start": 68.855,
+          "end": 72.501,
+          "text": "Con el tiempo, los ajustes que ayudan a acertar se quedan."
+        },
+        {
+          "start": 73.051,
+          "end": 75.106,
+          "text": "Los que estorban se van corrigiendo."
+        },
+        {
+          "start": 76.106,
+          "end": 79.995,
+          "text": "El modelo final no es una lista de reglas escritas a mano."
+        },
+        {
+          "start": 80.995,
+          "end": 86.498,
+          "text": "Es una m\u00e1quina estad\u00edstica comprimida, moldeada por millones de errores corregidos."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Ocultar y predecir",
+          "detail": "Toma texto real, oculta el siguiente token y pide al modelo que lo adivine."
+        },
+        {
+          "t": 12.77,
+          "title": "La apuesta",
+          "detail": "El modelo reparte probabilidad entre candidatos. El correcto recibe solo un 20%."
+        },
+        {
+          "t": 20.28,
+          "title": "La p\u00e9rdida mide el fallo",
+          "detail": "p\u00e9rdida = \u2212log(p): mucha probabilidad en el token correcto da poca p\u00e9rdida."
+        },
+        {
+          "t": 36.81,
+          "title": "Gradientes",
+          "detail": "Para cada peso: \u00bfhacia d\u00f3nde y con qu\u00e9 pendiente cambia la p\u00e9rdida?"
+        },
+        {
+          "t": 54.26,
+          "title": "Un pasito cuesta abajo",
+          "detail": "El optimizador mueve cada peso un poco en contra de su pendiente."
+        },
+        {
+          "t": 60.39,
+          "title": "La repetici\u00f3n hace el trabajo",
+          "detail": "Cada actualizaci\u00f3n es m\u00ednima; millones de ellas dan forma al modelo."
+        },
+        {
+          "t": 68.61,
+          "title": "Los ajustes \u00fatiles sobreviven",
+          "detail": "Los pesos que ayudan a predecir se quedan; el resto se mueve a otro sitio."
+        },
+        {
+          "t": 75.86,
+          "title": "Qu\u00e9 son los pesos",
+          "detail": "Texto comprimido en n\u00fameros por errores de predicci\u00f3n, no reglas escritas a mano."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 30,
+    "title": "From raw text prediction to a useful assistant",
+    "video": "concepts/13-training-end-to-end/c2.mp4",
+    "poster": "concepts/13-training-end-to-end/c2.jpg",
+    "vtt": "concepts/13-training-end-to-end/c2.vtt",
+    "duration": 82.005,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.531,
+        "text": "A useful assistant usually goes through several stages of training."
+      },
+      {
+        "start": 6.531,
+        "end": 9.069,
+        "text": "The first, and the biggest, is pretraining."
+      },
+      {
+        "start": 9.619,
+        "end": 14.185,
+        "text": "The model learns to guess the next word in books, code, and web pages."
+      },
+      {
+        "start": 15.185,
+        "end": 19.558,
+        "text": "That is how it learns grammar, facts, ways of reasoning, and formats."
+      },
+      {
+        "start": 20.108,
+        "end": 22.476,
+        "text": "But it is not yet a careful assistant."
+      },
+      {
+        "start": 23.476,
+        "end": 25.46,
+        "text": "Next comes instruction tuning."
+      },
+      {
+        "start": 26.01,
+        "end": 31.642,
+        "text": "It is shown examples of questions with good answers, so it learns to follow directions."
+      },
+      {
+        "start": 32.642,
+        "end": 34.327,
+        "text": "Then, preference tuning."
+      },
+      {
+        "start": 34.877,
+        "end": 39.848,
+        "text": "People, or sometimes other models, rank several answers from best to worst."
+      },
+      {
+        "start": 40.398,
+        "end": 42.723,
+        "text": "The model learns to prefer the best ones."
+      },
+      {
+        "start": 43.723,
+        "end": 46.091,
+        "text": "Every stage includes evaluation."
+      },
+      {
+        "start": 46.641,
+        "end": 52.188,
+        "text": "It measures how often the model is right, when it refuses to answer, and where it fails."
+      },
+      {
+        "start": 53.188,
+        "end": 56.9,
+        "text": "All of this matters when you run a model on your own computer."
+      },
+      {
+        "start": 57.9,
+        "end": 61.377,
+        "text": "Its behavior does not depend only on how it is built."
+      },
+      {
+        "start": 62.377,
+        "end": 67.817,
+        "text": "It depends on the data, on the training recipe, and on the choices made at each stage."
+      },
+      {
+        "start": 68.367,
+        "end": 70.885,
+        "text": "All of that is frozen inside the weights."
+      },
+      {
+        "start": 71.885,
+        "end": 75.575,
+        "text": "When you speed up a model, you can make it cheaper or faster."
+      },
+      {
+        "start": 76.575,
+        "end": 79.605,
+        "text": "But you should not quietly turn it into a different model."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Several training stages",
+        "detail": "Each stage shapes a different part of the behavior you see."
+      },
+      {
+        "t": 6.28,
+        "title": "Pretraining",
+        "detail": "Predict the next token across huge text collections: grammar, facts, formats."
+      },
+      {
+        "t": 23.23,
+        "title": "Instruction tuning",
+        "detail": "Prompt and answer pairs teach the shape of following directions."
+      },
+      {
+        "t": 32.39,
+        "title": "Preference tuning",
+        "detail": "Ranked answers push the model toward responses people judge better."
+      },
+      {
+        "t": 43.47,
+        "title": "Evaluation",
+        "detail": "Measure accuracy, refusals, tool use and regressions at every stage."
+      },
+      {
+        "t": 52.94,
+        "title": "Frozen into the weights",
+        "detail": "Data, recipe, alignment and evaluation all end up in one file."
+      },
+      {
+        "t": 71.64,
+        "title": "Optimize cost, keep behavior",
+        "detail": "A faster version must give the same answers, or it is a different model."
+      }
+    ],
+    "es": {
+      "title": "De predecir texto a un asistente \u00fatil",
+      "video": "concepts/13-training-end-to-end/c2.es.mp4",
+      "poster": "concepts/13-training-end-to-end/c2.es.jpg",
+      "vtt": "concepts/13-training-end-to-end/c2.es.vtt",
+      "duration": 86.053,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 5.38,
+          "text": "Un asistente \u00fatil suele pasar por varias etapas de entrenamiento."
+        },
+        {
+          "start": 6.38,
+          "end": 9.746,
+          "text": "La primera, y la m\u00e1s grande, es el preentrenamiento."
+        },
+        {
+          "start": 10.296,
+          "end": 15.208,
+          "text": "El modelo aprende a adivinar la siguiente palabra en libros, c\u00f3digo y p\u00e1ginas web."
+        },
+        {
+          "start": 16.208,
+          "end": 20.457,
+          "text": "As\u00ed aprende gram\u00e1tica, datos, formas de razonar y formatos."
+        },
+        {
+          "start": 21.007,
+          "end": 23.816,
+          "text": "Pero todav\u00eda no es un asistente cuidadoso."
+        },
+        {
+          "start": 24.816,
+          "end": 27.87,
+          "text": "Despu\u00e9s viene el ajuste por instrucciones."
+        },
+        {
+          "start": 28.42,
+          "end": 34.503,
+          "text": "Se le ense\u00f1an ejemplos de preguntas con buenas respuestas, para que aprenda a seguir indicaciones."
+        },
+        {
+          "start": 35.503,
+          "end": 38.139,
+          "text": "Luego, el ajuste por preferencias."
+        },
+        {
+          "start": 38.689,
+          "end": 43.275,
+          "text": "Personas, o a veces otros modelos, ordenan varias respuestas de mejor a peor."
+        },
+        {
+          "start": 43.825,
+          "end": 46.402,
+          "text": "El modelo aprende a preferir las mejores."
+        },
+        {
+          "start": 47.402,
+          "end": 49.759,
+          "text": "En todas las etapas hay evaluaci\u00f3n."
+        },
+        {
+          "start": 50.309,
+          "end": 54.64,
+          "text": "Se mide cu\u00e1nto acierta, cu\u00e1ndo se niega a responder, y d\u00f3nde falla."
+        },
+        {
+          "start": 55.64,
+          "end": 59.482,
+          "text": "Todo esto importa cuando usas un modelo en tu propio ordenador."
+        },
+        {
+          "start": 60.482,
+          "end": 64.244,
+          "text": "Su comportamiento no depende solo de c\u00f3mo est\u00e1 construido."
+        },
+        {
+          "start": 65.244,
+          "end": 70.387,
+          "text": "Depende de los datos, de la receta de entrenamiento y de las decisiones de cada etapa."
+        },
+        {
+          "start": 70.937,
+          "end": 73.91,
+          "text": "Todo eso queda congelado dentro de los pesos."
+        },
+        {
+          "start": 74.91,
+          "end": 78.648,
+          "text": "Al acelerar un modelo, se puede hacer m\u00e1s barato o m\u00e1s r\u00e1pido."
+        },
+        {
+          "start": 79.648,
+          "end": 83.653,
+          "text": "Pero no deber\u00eda convertirlo, sin avisar, en un modelo distinto."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Varias etapas de entrenamiento",
+          "detail": "Cada etapa moldea una parte distinta del comportamiento que ves."
+        },
+        {
+          "t": 6.13,
+          "title": "Preentrenamiento",
+          "detail": "Predecir el siguiente token en enormes colecciones de texto: gram\u00e1tica, hechos, formatos."
+        },
+        {
+          "t": 24.57,
+          "title": "Ajuste por instrucciones",
+          "detail": "Pares de pregunta y respuesta ense\u00f1an a seguir indicaciones."
+        },
+        {
+          "t": 35.25,
+          "title": "Ajuste por preferencias",
+          "detail": "Respuestas ordenadas empujan al modelo hacia lo que la gente juzga mejor."
+        },
+        {
+          "t": 47.15,
+          "title": "Evaluaci\u00f3n",
+          "detail": "Medir acierto, negativas, uso de herramientas y regresiones en cada etapa."
+        },
+        {
+          "t": 55.39,
+          "title": "Congelado en los pesos",
+          "detail": "Datos, receta, alineaci\u00f3n y evaluaci\u00f3n acaban en un solo archivo."
+        },
+        {
+          "t": 74.66,
+          "title": "Optimizar el coste, mantener el comportamiento",
+          "detail": "Una versi\u00f3n m\u00e1s r\u00e1pida debe dar las mismas respuestas, o es otro modelo."
+        }
+      ]
+    }
+  }
+]

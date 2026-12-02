@@ -1,0 +1,244 @@
+{
+  "11": {
+    "takeaways": [
+      "A chat request moves through a fixed pipeline: text -> tokens -> embeddings -> transformer layers -> logits -> probabilities -> sampled token -> text.",
+      "Tokens are integer IDs. Embeddings turn each ID into a vector of learned meaning scores.",
+      "Logits are raw next-token scores. Softmax normalizes them into probabilities that sum to 1.",
+      "Training adjusts weights with prediction error. Inference freezes weights and only temporary state changes: activations, attention scores, and KV cache."
+    ],
+    "formula": "text -> token IDs -> vectors -> transformer(x) -> logits -> softmax -> sample -> append token -> repeat",
+    "limit": "The pipeline is simple at a high level, but each stage has different memory, compute, and correctness constraints. Do not optimize them as if they were one uniform blob.",
+    "lab": null,
+    "quiz": [
+      {
+        "q": "What is the difference between training and inference?",
+        "opts": [
+          "Training adjusts weights using prediction error; inference freezes weights and uses temporary activations plus KV cache.",
+          "Training happens every time a user presses Enter.",
+          "Inference permanently rewrites the model after every answer."
+        ],
+        "ans": 0,
+        "exp": "Training updates weights through loss and gradients. Inference reuses those frozen weights; only per-request state changes."
+      },
+      {
+        "q": "What does softmax do in the pipeline?",
+        "opts": [
+          "It turns raw next-token logits into probabilities that sum to 1.",
+          "It compresses model weights to 4 bits.",
+          "It tokenizes punctuation into word pieces."
+        ],
+        "ans": 0,
+        "exp": "Softmax normalizes raw scores. Sampling then chooses one token from that probability distribution."
+      }
+    ]
+  },
+  "17": {
+    "takeaways": [
+      "A token ID is only a name. The embedding table maps each ID to a learned vector of a few thousand numbers.",
+      "A vector is a point or an arrow in a high-dimensional space. Words used in similar ways end up near each other, and some directions carry meaning.",
+      "The dot product (multiply matching coordinates, then add) measures alignment. Divided by both lengths it becomes cosine similarity, from -1 to +1.",
+      "Each token rides a residual stream. Every block reads it, computes a change, and adds that change back: x + attention(norm(x)), then + feed-forward(norm(h)).",
+      "Decode reads every weight for every new token, so bytes per weight and memory bandwidth set a hard speed ceiling."
+    ],
+    "formula": "cos(a, b) = (a . b) / (|a| |b|)\nh = x + Attention(Norm(x));  x' = h + FFN(Norm(h))\nceiling tok/s <= bandwidth / bytes read per token",
+    "limit": "The 3D pictures are projections of a space with thousands of dimensions, and real embeddings overlap and mix meanings. Layer roles (spelling early, abstract features late) are tendencies observed in research, not fixed rules.",
+    "lab": "lab-embed",
+    "quiz": [
+      {
+        "q": "Two token vectors point in almost the same direction. What is their cosine similarity close to?",
+        "opts": [
+          "+1",
+          "0",
+          "-1"
+        ],
+        "ans": 0,
+        "exp": "Same direction gives cosine near +1. Perpendicular gives 0. Opposite gives -1."
+      },
+      {
+        "q": "What does a transformer block do to the residual stream?",
+        "opts": [
+          "It reads the vector, computes a change, and adds the change back.",
+          "It deletes the vector and writes a new one from scratch.",
+          "It converts the vector back into text."
+        ],
+        "ans": 0,
+        "exp": "Blocks are additive: x becomes x + delta. Small changes accumulate layer by layer."
+      },
+      {
+        "q": "A dense 27B model is stored at 4 bits per weight on a 608 GB/s card. What is the bandwidth-only decode ceiling?",
+        "opts": [
+          "About 45 tokens per second",
+          "About 450 tokens per second",
+          "About 4.5 tokens per second"
+        ],
+        "ans": 0,
+        "exp": "27B x 0.5 byte = 13.5 GB read per token. 608 / 13.5 = about 45. Real speed is lower once KV reads and overheads count."
+      }
+    ]
+  },
+  "12": {
+    "takeaways": [
+      "Attention uses three learned vectors per token: query (the question), key (the index card), and value (the information copied forward).",
+      "A query-key dot product produces attention scores; normalized scores blend value vectors.",
+      "The KV cache stores earlier keys and values so the engine does not recompute the whole conversation for every new token.",
+      "KV memory grows roughly linearly with context length, while naive full-attention comparisons grow quadratically."
+    ],
+    "formula": "attention(Q,K,V) = softmax(Q K^T / sqrt(d)) V    |    KV memory ~ tokens x layers x heads x dims",
+    "limit": "Long context is a budget choice. Flash, sliding-window, sparse, and hybrid attention reduce cost, but they do not make memory or compute free.",
+    "lab": "lab-context",
+    "quiz": [
+      {
+        "q": "Why does the KV cache exist?",
+        "opts": [
+          "It stores earlier key/value vectors so each new token can look back without recomputing the whole prompt.",
+          "It stores the model's training dataset on disk.",
+          "It replaces attention with a lookup table."
+        ],
+        "ans": 0,
+        "exp": "The cache is a per-request notebook of attention keys and values. It speeds decode but consumes VRAM."
+      },
+      {
+        "q": "If you double naive full-attention context length, what happens to possible token comparisons?",
+        "opts": [
+          "They stay flat.",
+          "They roughly double.",
+          "They roughly quadruple because every token can compare with every earlier token."
+        ],
+        "ans": 2,
+        "exp": "Naive full attention scales as O(N^2): 2N tokens create about 4x as many pair comparisons as N tokens."
+      }
+    ]
+  },
+  "13": {
+    "takeaways": [
+      "Training repeatedly predicts hidden tokens, measures loss, computes gradients, and nudges weights downhill.",
+      "One update teaches almost nothing; the behavior comes from enormous repeated batches of prediction errors.",
+      "Pretraining teaches language, facts, code, and patterns. Instruction tuning teaches prompt-following shape. Preference tuning shifts answer style and safety behavior.",
+      "The released weights freeze architecture, data mixture, training recipe, alignment choices, and evaluation pressure into one artifact."
+    ],
+    "formula": "loss = -log P(correct token)    |    weight_new = weight_old - learning_rate x gradient",
+    "limit": "Inference optimization can change cost and speed, but it should not silently change the trained behavior frozen into the weights.",
+    "lab": null,
+    "quiz": [
+      {
+        "q": "What does a gradient tell the trainer?",
+        "opts": [
+          "How a tiny change to each weight would increase or decrease the loss.",
+          "Which token the user typed first.",
+          "How many tokens fit in the KV cache."
+        ],
+        "ans": 0,
+        "exp": "A gradient is a slope for each weight. The optimizer uses those slopes to reduce future prediction error."
+      },
+      {
+        "q": "What does instruction tuning add after pretraining?",
+        "opts": [
+          "Examples of prompts paired with helpful answers, teaching the shape of following directions.",
+          "A new GPU memory format.",
+          "A tokenizer that removes all punctuation."
+        ],
+        "ans": 0,
+        "exp": "Pretraining teaches broad prediction skill. Instruction tuning makes the model behave more like a useful assistant."
+      }
+    ]
+  },
+  "14": {
+    "takeaways": [
+      "Serving starts before the GPU: client request -> API validation -> chat template -> tokenizer -> scheduler queue.",
+      "Prefill processes the prompt and builds the initial KV cache. TTFT measures the wait for the first visible token.",
+      "Decode generates one token at a time, streams it back, and appends it to the KV cache. Tokens/sec measures this phase separately.",
+      "Batching shares weight fetches across users, raising throughput but adding scheduling and memory trade-offs."
+    ],
+    "formula": "user wait = queue time + prefill/TTFT + generated_tokens / decode_tokens_per_sec",
+    "limit": "Maximum throughput and minimum single-user latency are different targets. Tune and report them separately.",
+    "lab": "lab-batch",
+    "quiz": [
+      {
+        "q": "What does TTFT measure?",
+        "opts": [
+          "The waiting time until the first visible answer token after the request starts.",
+          "The total number of tokens in the model.",
+          "The time needed to download the model weights."
+        ],
+        "ans": 0,
+        "exp": "TTFT is first-token latency. Decode tokens/sec starts after that first token."
+      },
+      {
+        "q": "Why can batching increase throughput?",
+        "opts": [
+          "The same weight fetch can feed arithmetic for several users instead of one.",
+          "It removes the need for a KV cache.",
+          "It makes every prompt shorter."
+        ],
+        "ans": 0,
+        "exp": "Decode is often memory-limited for one user. Sharing weight bytes across rows uses the GPU math units more fully."
+      }
+    ]
+  },
+  "15": {
+    "takeaways": [
+      "A benchmark number needs its shape: model revision, quantization, engine, patch stack, context, concurrency, power cap, and cache state.",
+      "Controlled comparisons change one variable at a time and repeat measurements to separate signal from noise.",
+      "Optimization levers attack different bottlenecks: weight bytes, kernel efficiency, KV memory, batching, speculation, and expert grouping.",
+      "Speed is not a win until correctness evidence shows the output still matches the reference closely enough for the workload."
+    ],
+    "formula": "result = number + shape + correctness evidence    |    one variable per A/B arm",
+    "limit": "No single lever is universally best. The right choice depends on the bottleneck, the workload, the hardware, and the cost of changed output.",
+    "lab": null,
+    "quiz": [
+      {
+        "q": "Why is '40 tokens/sec' incomplete as a benchmark result?",
+        "opts": [
+          "It lacks the shape: model, quant, engine, context, concurrency, cache state, and hardware conditions.",
+          "Because tokens/sec can never be measured.",
+          "Because all models generate exactly 40 tokens/sec."
+        ],
+        "ans": 0,
+        "exp": "Without the shape, nobody can reproduce the measurement or know whether it applies to their workload."
+      },
+      {
+        "q": "Which lever mainly reduces repeated expert weight loads in MoE models?",
+        "opts": [
+          "Grouping tokens by expert inside GPU memory.",
+          "Raising sampling temperature.",
+          "Increasing the chat font size."
+        ],
+        "ans": 0,
+        "exp": "MoE grouping sorts independent tokens by expert so each expert's weights can be loaded fewer times."
+      }
+    ]
+  },
+  "16": {
+    "takeaways": [
+      "Cloud AI offers easy access and scale. Local AI offers control, offline use, predictable cost shape, and data custody on hardware you operate.",
+      "Local does not automatically mean private: logs, sync tools, browser extensions, and open APIs can still leak data.",
+      "Cheaper inference moves the boundary of what can run outside a datacenter: more memory headroom, longer context, lower latency, and lower energy per token.",
+      "The impact is access and independence, but only when speed gains preserve quality and deployment hygiene stays honest."
+    ],
+    "formula": "impact = capability x affordability x control x correctness    |    fast + wrong = no win",
+    "limit": "The right deployment depends on control, cost, capability, reliability, and operational burden. Local and cloud are both legitimate tools.",
+    "lab": null,
+    "quiz": [
+      {
+        "q": "Why does inference optimization matter beyond a benchmark?",
+        "opts": [
+          "It can move models from datacenter-only hardware to machines people control, while lowering cost and energy per token.",
+          "It makes benchmark charts look nicer.",
+          "It removes the need to check output quality."
+        ],
+        "ans": 0,
+        "exp": "Inference cost is the gate between a model existing and being practical to use. Lower cost expands access when quality is preserved."
+      },
+      {
+        "q": "Does running a model locally automatically make the system private?",
+        "opts": [
+          "No. Logs, sync tools, extensions, and exposed APIs can still leak prompts or answers.",
+          "Yes. Local hardware cannot leak data.",
+          "Only if the model has more than 20B parameters."
+        ],
+        "ans": 0,
+        "exp": "Model location is only one part of privacy. The whole application and operations path matters."
+      }
+    ]
+  }
+}

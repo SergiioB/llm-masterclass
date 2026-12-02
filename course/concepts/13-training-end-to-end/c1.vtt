@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:03.504 line:78% position:50% align:center
+Training starts with a very simple loop.
+
+2
+00:00:04.504 --> 00:00:06.573 line:78% position:50% align:center
+The model is shown a real text.
+
+3
+00:00:07.123 --> 00:00:08.638 line:78% position:50% align:center
+The next word is hidden.
+
+4
+00:00:09.188 --> 00:00:11.129 line:78% position:50% align:center
+And the model is asked to guess it.
+
+5
+00:00:12.129 --> 00:00:17.292 line:78% position:50% align:center
+Imagine the correct word is mat, but the model gives it only a twenty percent chance.
+
+6
+00:00:18.292 --> 00:00:22.644 line:78% position:50% align:center
+To measure how badly it did, a number called the loss is calculated.
+
+7
+00:00:23.194 --> 00:00:25.349 line:78% position:50% align:center
+It is like a grade for the mistake.
+
+8
+00:00:26.349 --> 00:00:30.487 line:78% position:50% align:center
+If the model gives the correct word a high chance, the loss is small.
+
+9
+00:00:31.487 --> 00:00:34.517 line:78% position:50% align:center
+If it gives it a low chance, the loss is large.
+
+10
+00:00:35.517 --> 00:00:44.071 line:78% position:50% align:center
+Then comes the key question, for every knob in the model: if I turn it a tiny bit, does the error go up or down, and by how much?
+
+11
+00:00:45.071 --> 00:00:47.141 line:78% position:50% align:center
+The answer is called the gradient.
+
+12
+00:00:47.691 --> 00:00:49.696 line:78% position:50% align:center
+It is one slope for each knob.
+
+13
+00:00:50.246 --> 00:00:52.891 line:78% position:50% align:center
+It tells you which way to turn, and how hard.
+
+14
+00:00:53.891 --> 00:00:59.054 line:78% position:50% align:center
+With those slopes, the program turns billions of knobs, each one a tiny bit.
+
+15
+00:01:00.054 --> 00:01:02.870 line:78% position:50% align:center
+A single adjustment teaches almost nothing.
+
+16
+00:01:03.870 --> 00:01:07.859 line:78% position:50% align:center
+The power comes from repeating it over enormous amounts of text.
+
+17
+00:01:08.859 --> 00:01:12.763 line:78% position:50% align:center
+Over time, the adjustments that help the model guess right stay.
+
+18
+00:01:13.313 --> 00:01:15.703 line:78% position:50% align:center
+The ones that get in the way are corrected.
+
+19
+00:01:16.703 --> 00:01:20.351 line:78% position:50% align:center
+The final model is not a list of rules written by hand.
+
+20
+00:01:21.351 --> 00:01:26.641 line:78% position:50% align:center
+It is a compressed statistical machine, shaped by millions of corrected mistakes.

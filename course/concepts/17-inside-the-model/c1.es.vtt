@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:02.605 line:78% position:50% align:center
+Vamos muy despacio.
+
+2
+00:00:03.155 --> 00:00:07.601 line:78% position:50% align:center
+Vamos a construir, paso a paso, el espacio donde vive el significado.
+
+3
+00:00:08.601 --> 00:00:11.237 line:78% position:50% align:center
+Un token tiene un número de identificación.
+
+4
+00:00:11.787 --> 00:00:15.316 line:78% position:50% align:center
+Por ejemplo, el mil doscientos ocho para la palabra gato.
+
+5
+00:00:15.866 --> 00:00:19.454 line:78% position:50% align:center
+Pero ese número es solo una etiqueta, como un número de socio.
+
+6
+00:00:20.454 --> 00:00:24.866 line:78% position:50% align:center
+Una tabla cambia esa etiqueta por una lista de números aprendidos.
+
+7
+00:00:25.416 --> 00:00:27.471 line:78% position:50% align:center
+A esa lista la llamamos vector.
+
+8
+00:00:28.471 --> 00:00:31.292 line:78% position:50% align:center
+Para ver un vector, imagina una habitación.
+
+9
+00:00:31.842 --> 00:00:35.870 line:78% position:50% align:center
+Usaremos sus números como indicaciones para moverte dentro de ella.
+
+10
+00:00:36.870 --> 00:00:40.005 line:78% position:50% align:center
+El primer número dice cuánto caminar hacia la derecha.
+
+11
+00:00:41.005 --> 00:00:43.362 line:78% position:50% align:center
+El segundo número dice cuánto subir.
+
+12
+00:00:44.362 --> 00:00:47.508 line:78% position:50% align:center
+El tercer número dice cuánto acercarte hacia ti.
+
+13
+00:00:48.508 --> 00:00:53.466 line:78% position:50% align:center
+Sigue las tres indicaciones y llegas a un punto concreto de la habitación.
+
+14
+00:00:54.016 --> 00:00:55.955 line:78% position:50% align:center
+Ese punto es la palabra gato.
+
+15
+00:00:56.955 --> 00:01:01.227 line:78% position:50% align:center
+Ahora dibuja una flecha desde el centro de la habitación hasta ese punto.
+
+16
+00:01:01.777 --> 00:01:04.006 line:78% position:50% align:center
+Esa flecha es el mismo vector.
+
+17
+00:01:04.556 --> 00:01:07.552 line:78% position:50% align:center
+Punto y flecha son dos formas de ver lo mismo.
+
+18
+00:01:08.552 --> 00:01:10.862 line:78% position:50% align:center
+Coloquemos una segunda palabra: perro.
+
+19
+00:01:11.412 --> 00:01:13.479 line:78% position:50% align:center
+Tiene sus propios tres números.
+
+20
+00:01:14.479 --> 00:01:16.603 line:78% position:50% align:center
+Gato y perro quedan muy cerca.
+
+21
+00:01:17.153 --> 00:01:17.699 line:78% position:50% align:center
+¿Por qué?
+
+22
+00:01:18.249 --> 00:01:22.127 line:78% position:50% align:center
+Porque durante el entrenamiento aparecieron en frases parecidas.
+
+23
+00:01:23.127 --> 00:01:26.319 line:78% position:50% align:center
+Si añadimos más palabras, aparecen barrios.
+
+24
+00:01:26.869 --> 00:01:28.228 line:78% position:50% align:center
+Los animales por aquí.
+
+25
+00:01:28.778 --> 00:01:30.136 line:78% position:50% align:center
+Las ciudades por allá.
+
+26
+00:01:30.686 --> 00:01:32.776 line:78% position:50% align:center
+Las acciones en otro rincón.
+
+27
+00:01:33.776 --> 00:01:38.455 line:78% position:50% align:center
+Al principio del entrenamiento, todos los puntos están colocados al azar.
+
+28
+00:01:39.455 --> 00:01:42.253 line:78% position:50% align:center
+Cada paso de entrenamiento los empuja un poquito.
+
+29
+00:01:42.803 --> 00:01:45.159 line:78% position:50% align:center
+Y poco a poco se forman los barrios.
+
+30
+00:01:46.159 --> 00:01:48.923 line:78% position:50% align:center
+Las direcciones también tienen significado.
+
+31
+00:01:49.473 --> 00:01:55.057 line:78% position:50% align:center
+La flecha que va de hombre a mujer apunta casi igual que la flecha que va de rey a reina.
+
+32
+00:01:56.057 --> 00:02:00.202 line:78% position:50% align:center
+Pero, ¿cómo sabe el modelo si dos flechas apuntan hacia el mismo sitio?
+
+33
+00:02:01.202 --> 00:02:03.071 line:78% position:50% align:center
+Hace una cuenta muy sencilla.
+
+34
+00:02:03.621 --> 00:02:08.091 line:78% position:50% align:center
+Multiplica los números que se corresponden, uno a uno, y luego los suma.
+
+35
+00:02:08.641 --> 00:02:11.543 line:78% position:50% align:center
+A esa cuenta se la llama producto escalar.
+
+36
+00:02:12.543 --> 00:02:17.199 line:78% position:50% align:center
+En la habitación, esa cuenta mide cuánto llega una flecha a lo largo de la otra.
+
+37
+00:02:17.749 --> 00:02:20.617 line:78% position:50% align:center
+Es como la sombra de una flecha sobre la otra.
+
+38
+00:02:21.617 --> 00:02:25.518 line:78% position:50% align:center
+Si las flechas apuntan igual, el resultado es grande.
+
+39
+00:02:26.068 --> 00:02:28.564 line:78% position:50% align:center
+Si forman un ángulo recto, es cero.
+
+40
+00:02:29.114 --> 00:02:32.341 line:78% position:50% align:center
+Y si apuntan en sentidos opuestos, es negativo.
+
+41
+00:02:33.341 --> 00:02:38.949 line:78% position:50% align:center
+Si además quitamos el efecto de lo largas que son las flechas, queda una medida pura de dirección.
+
+42
+00:02:39.499 --> 00:02:41.345 line:78% position:50% align:center
+Va de menos uno a más uno.
+
+43
+00:02:41.895 --> 00:02:43.729 line:78% position:50% align:center
+Se llama similitud coseno.
+
+44
+00:02:44.729 --> 00:02:46.877 line:78% position:50% align:center
+Ahora, una advertencia honesta.
+
+45
+00:02:47.427 --> 00:02:50.388 line:78% position:50% align:center
+Los modelos reales no usan tres números por palabra.
+
+46
+00:02:50.938 --> 00:02:52.319 line:78% position:50% align:center
+Usan unos cuatro mil.
+
+47
+00:02:53.319 --> 00:02:56.175 line:78% position:50% align:center
+No podemos dibujar cuatro mil direcciones.
+
+48
+00:02:56.725 --> 00:03:00.568 line:78% position:50% align:center
+Así que esta habitación es como una sombra del espacio real.
+
+49
+00:03:01.118 --> 00:03:04.311 line:78% position:50% align:center
+Conserva parte de la forma, y pierde otra parte.
+
+50
+00:03:05.311 --> 00:03:07.412 line:78% position:50% align:center
+Aun así, la idea es la misma.
+
+51
+00:03:07.962 --> 00:03:11.341 line:78% position:50% align:center
+A partir de aquí, el modelo ya nunca ve palabras.
+
+52
+00:03:11.891 --> 00:03:14.515 line:78% position:50% align:center
+Solo mueve puntos dentro de este espacio.
+
+53
+00:03:15.515 --> 00:03:19.265 line:78% position:50% align:center
+Cada capa del modelo lee estos puntos y los empuja un poco.
+
+54
+00:03:19.815 --> 00:03:23.901 line:78% position:50% align:center
+Así, cada palabra se va acercando a lo que significa en su frase.

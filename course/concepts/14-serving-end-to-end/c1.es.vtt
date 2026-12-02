@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.323 line:78% position:50% align:center
+Ahora pulsa Enter en una aplicación de chat real.
+
+2
+00:00:05.323 --> 00:00:12.440 line:78% position:50% align:center
+Primero, la aplicación empaqueta tu mensaje, la conversación anterior, el modelo elegido y algunos ajustes.
+
+3
+00:00:12.990 --> 00:00:15.718 line:78% position:50% align:center
+Todo eso viaja junto en una petición.
+
+4
+00:00:16.718 --> 00:00:24.567 line:78% position:50% align:center
+Un programa en el servidor la revisa, le da el formato que espera el modelo, la corta en tokens, y la pone en una cola de espera.
+
+5
+00:00:25.567 --> 00:00:29.212 line:78% position:50% align:center
+Después, la tarjeta gráfica lee todo tu mensaje de golpe.
+
+6
+00:00:29.762 --> 00:00:32.270 line:78% position:50% align:center
+Esta fase de lectura se llama prefill.
+
+7
+00:00:32.820 --> 00:00:38.056 line:78% position:50% align:center
+Al terminarla, llena el cuaderno de notas y produce la primera palabra de la respuesta.
+
+8
+00:00:39.056 --> 00:00:44.362 line:78% position:50% align:center
+El tiempo que esperas hasta ver esa primera palabra tiene nombre: tiempo hasta el primer token.
+
+9
+00:00:45.362 --> 00:00:48.369 line:78% position:50% align:center
+Tras la lectura, empieza la fase de escritura.
+
+10
+00:00:48.919 --> 00:00:50.684 line:78% position:50% align:center
+Se llama decodificación.
+
+11
+00:00:51.684 --> 00:00:59.451 line:78% position:50% align:center
+En cada paso, el modelo lee sus pesos, consulta el cuaderno, elige una palabra, te la envía, y la apunta en el cuaderno.
+
+12
+00:01:00.001 --> 00:01:01.173 line:78% position:50% align:center
+Y vuelta a empezar.
+
+13
+00:01:02.173 --> 00:01:05.505 line:78% position:50% align:center
+La velocidad de escritura se mide en tokens por segundo.
+
+14
+00:01:06.505 --> 00:01:09.837 line:78% position:50% align:center
+Leer y escribir son dos velocidades distintas.
+
+15
+00:01:10.837 --> 00:01:14.889 line:78% position:50% align:center
+Un sistema puede leer rápido y escribir lento, o al revés.
+
+16
+00:01:15.889 --> 00:01:18.467 line:78% position:50% align:center
+Servir bien significa vigilar las dos.
+
+17
+00:01:19.017 --> 00:01:23.754 line:78% position:50% align:center
+Y también la memoria, la estabilidad y la longitud de conversación que se admite.

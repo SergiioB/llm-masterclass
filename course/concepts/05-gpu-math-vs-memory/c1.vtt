@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.765 line:78% position:50% align:center
+We now know how to shrink the knobs cleanly without destroying small values.
+
+2
+00:00:06.185 --> 00:00:13.097 line:78% position:50% align:center
+Before we jump to our next speed tricks, we need a clear mental model of how a graphics card actually spends its time.
+
+3
+00:00:13.517 --> 00:00:20.387 line:78% position:50% align:center
+Every GPU has two completely different speed limits, and the best way to picture them is a restaurant kitchen.
+
+4
+00:00:20.807 --> 00:00:25.756 line:78% position:50% align:center
+Speed limit one happens when the AI reads your prompt, a phase called prefill.
+
+5
+00:00:26.176 --> 00:00:29.696 line:78% position:50% align:center
+Suppose you paste a long document of four thousand words.
+
+6
+00:00:30.116 --> 00:00:34.767 line:78% position:50% align:center
+All four thousand words arrive at the kitchen door at the exact same moment.
+
+7
+00:00:35.187 --> 00:00:47.155 line:78% position:50% align:center
+The GPU brings one tray of knobs from main video memory into the kitchen, and then reuses that exact same tray across all four thousand words before asking for the next tray.
+
+8
+00:00:47.575 --> 00:00:49.964 line:78% position:50% align:center
+The delivery truck barely breaks a sweat.
+
+9
+00:00:50.384 --> 00:00:54.011 line:78% position:50% align:center
+Every chef at the stove is cooking flat out at one hundred percent.
+
+10
+00:00:54.431 --> 00:00:57.588 line:78% position:50% align:center
+Engineers call this math-limited, or compute-bound.
+
+11
+00:00:58.008 --> 00:01:02.104 line:78% position:50% align:center
+How do you speed up a packed kitchen where every chef is already maxed out?
+
+12
+00:01:02.524 --> 00:01:06.663 line:78% position:50% align:center
+Give the chefs faster stoves, meaning faster math lanes on the chip.

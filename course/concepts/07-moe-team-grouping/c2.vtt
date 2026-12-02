@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.955 line:78% position:50% align:center
+How do you stop reloading the same specialist team over and over?
+
+2
+00:00:05.375 --> 00:00:08.041 line:78% position:50% align:center
+Group the words by team before you touch the weights!
+
+3
+00:00:08.461 --> 00:00:16.291 line:78% position:50% align:center
+And crucially, do that grouping directly inside GPU memory so you never waste time copying data back to the CPU.
+
+4
+00:00:16.711 --> 00:00:18.844 line:78% position:50% align:center
+It takes three crystal-clear steps.
+
+5
+00:00:19.264 --> 00:00:22.763 line:78% position:50% align:center
+Step one: count how many words want each specialist team.
+
+6
+00:00:23.183 --> 00:00:31.631 line:78% position:50% align:center
+Look at our twenty-four-word batch: seven words want Team One, five want Team Two, eight want Team Three, and four want Team Four.
+
+7
+00:00:32.051 --> 00:00:36.787 line:78% position:50% align:center
+Check the sum: seven plus five plus eight plus four equals twenty-four.
+
+8
+00:00:37.207 --> 00:00:44.716 line:78% position:50% align:center
+Step two: add those counts up to assign each team its starting parking slot, an operation engineers call a prefix sum.
+
+9
+00:00:45.136 --> 00:00:49.211 line:78% position:50% align:center
+Team One starts at slot zero and gets slots zero through six.
+
+10
+00:00:49.631 --> 00:00:51.359 line:78% position:50% align:center
+Team Two starts at seven.
+
+11
+00:00:51.779 --> 00:00:55.085 line:78% position:50% align:center
+Team Three starts at seven plus five, which is twelve.
+
+12
+00:00:55.505 --> 00:00:58.727 line:78% position:50% align:center
+Team Four starts at twelve plus eight, which is twenty.
+
+13
+00:00:59.147 --> 00:01:03.477 line:78% position:50% align:center
+Step three: scatter every word directly into its team's reserved block.
+
+14
+00:01:03.897 --> 00:01:07.396 line:78% position:50% align:center
+Now all seven Team One words sit side by side.
+
+15
+00:01:07.816 --> 00:01:16.840 line:78% position:50% align:center
+The GPU loads Team One's knobs once, finishes all seven words, then loads Team Two once, Team Three once, and Team Four once.
+
+16
+00:01:17.260 --> 00:01:20.289 line:78% position:50% align:center
+Twenty-four memory loads drop straight down to four.

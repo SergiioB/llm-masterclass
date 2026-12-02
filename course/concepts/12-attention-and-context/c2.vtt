@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.744 line:78% position:50% align:center
+Attention also explains why long conversations are expensive.
+
+2
+00:00:06.744 --> 00:00:15.171 line:78% position:50% align:center
+Without any trick, every new word would force the model to recompute the keys and values of the whole conversation, from the beginning.
+
+3
+00:00:16.171 --> 00:00:22.251 line:78% position:50% align:center
+To avoid that, the model stores the keys and values of every word in the graphics card's memory.
+
+4
+00:00:22.801 --> 00:00:24.955 line:78% position:50% align:center
+That store is called the K V cache.
+
+5
+00:00:25.505 --> 00:00:27.105 line:78% position:50% align:center
+It is like a notebook.
+
+6
+00:00:28.105 --> 00:00:30.687 line:78% position:50% align:center
+Thanks to the notebook, writing is fast.
+
+7
+00:00:31.237 --> 00:00:33.477 line:78% position:50% align:center
+But the notebook grows with every word.
+
+8
+00:00:34.477 --> 00:00:38.018 line:78% position:50% align:center
+Ten thousand tokens need ten thousand sets of notes.
+
+9
+00:00:39.018 --> 00:00:44.970 line:78% position:50% align:center
+Two hundred fifty-six thousand tokens need two hundred fifty-six thousand sets of notes.
+
+10
+00:00:45.520 --> 00:00:48.827 line:78% position:50% align:center
+And that is in every layer and in every attention head.
+
+11
+00:00:49.827 --> 00:00:53.837 line:78% position:50% align:center
+Memory grows at roughly the same pace as the conversation.
+
+12
+00:00:54.387 --> 00:00:56.649 line:78% position:50% align:center
+Twice the text, twice the notebook.
+
+13
+00:00:57.649 --> 00:01:00.209 line:78% position:50% align:center
+The calculation tells a different story.
+
+14
+00:01:01.209 --> 00:01:06.670 line:78% position:50% align:center
+In the simplest version of attention, every word is compared with all the words before it.
+
+15
+00:01:07.670 --> 00:01:11.489 line:78% position:50% align:center
+If you double the conversation, the comparisons do not double.
+
+16
+00:01:12.039 --> 00:01:13.724 line:78% position:50% align:center
+They multiply by four.
+
+17
+00:01:14.724 --> 00:01:17.561 line:78% position:50% align:center
+Real programs use tricks to cut that cost.
+
+18
+00:01:18.111 --> 00:01:23.210 line:78% position:50% align:center
+For example, looking only at a window of recent words, or only at some of them.
+
+19
+00:01:23.760 --> 00:01:26.853 line:78% position:50% align:center
+They help a lot, but something is always given up.
+
+20
+00:01:27.853 --> 00:01:30.179 line:78% position:50% align:center
+A long conversation is not free.
+
+21
+00:01:31.179 --> 00:01:33.013 line:78% position:50% align:center
+It is a budget decision.
+
+22
+00:01:34.013 --> 00:01:39.197 line:78% position:50% align:center
+That is why, in the second part of the course, the notebook is the second memory wall.
+
+23
+00:01:39.747 --> 00:01:41.945 line:78% position:50% align:center
+The first one is the model's weights.

@@ -1,0 +1,174 @@
+[
+  {
+    "k": 1,
+    "scene": 5,
+    "title": "One giant spike stretches the ruler",
+    "video": "concepts/03-the-outlier-trap/c1.mp4",
+    "poster": "concepts/03-the-outlier-trap/c1.jpg",
+    "vtt": "concepts/03-the-outlier-trap/c1.vtt",
+    "duration": 72.517,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 4.571,
+        "text": "Everything worked beautifully on those sixteen smooth knobs."
+      },
+      {
+        "start": 4.991,
+        "end": 7.828,
+        "text": "Now watch how fragile that simple ruler is."
+      },
+      {
+        "start": 8.248,
+        "end": 17.037,
+        "text": "Keep fifteen of those knobs completely untouched, still sitting politely between minus zero point five and plus zero point five."
+      },
+      {
+        "start": 17.457,
+        "end": 21.489,
+        "text": "Change just one single knob into a giant spike at plus ten."
+      },
+      {
+        "start": 21.909,
+        "end": 28.181,
+        "text": "In real language models, spikes like this happen all the time on special features and control signals."
+      },
+      {
+        "start": 28.601,
+        "end": 40.356,
+        "text": "Remember our rule: all sixteen knobs in the group share the exact same four-bit ruler, because storing a separate ruler for every single knob would waste all the memory we are trying to save."
+      },
+      {
+        "start": 40.776,
+        "end": 44.019,
+        "text": "So the ruler has to stretch wide enough to reach plus ten."
+      },
+      {
+        "start": 44.439,
+        "end": 51.351,
+        "text": "Look at step one now: biggest magnitude ten divided by seven equals one point four three per notch."
+      },
+      {
+        "start": 51.771,
+        "end": 55.845,
+        "text": "Just moments ago, one notch was zero point zero seven one."
+      },
+      {
+        "start": 56.265,
+        "end": 58.633,
+        "text": "Now one notch is twenty times wider."
+      },
+      {
+        "start": 59.053,
+        "end": 70.317,
+        "text": "Look at where those fifteen small knobs live on this stretched ruler: every single one of them is now trapped in the tiny gap right around zero, halfway to the very first notch."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 6,
+    "title": "Kill-shot arithmetic: 15 knobs vanish to zero",
+    "video": "concepts/03-the-outlier-trap/c2.mp4",
+    "poster": "concepts/03-the-outlier-trap/c2.jpg",
+    "vtt": "concepts/03-the-outlier-trap/c2.vtt",
+    "duration": 88.827,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 12.677,
+        "text": "Let's run the exact same three-step rounding recipe with our new stretched step of one point four three, and watch what happens to those same three small knobs from two minutes ago."
+      },
+      {
+        "start": 13.097,
+        "end": 15.636,
+        "text": "First, take plus zero point three five."
+      },
+      {
+        "start": 16.056,
+        "end": 19.597,
+        "text": "Divide zero point three five by one point four three."
+      },
+      {
+        "start": 20.017,
+        "end": 21.831,
+        "text": "You get zero point two four."
+      },
+      {
+        "start": 22.251,
+        "end": 26.624,
+        "text": "Round zero point two four to the nearest whole number, and you get zero."
+      },
+      {
+        "start": 27.044,
+        "end": 30.521,
+        "text": "Multiply back by one point four three: still zero."
+      },
+      {
+        "start": 30.941,
+        "end": 33.928,
+        "text": "One hundred percent of that knob's value is gone."
+      },
+      {
+        "start": 34.348,
+        "end": 37.036,
+        "text": "Next, take minus zero point two two."
+      },
+      {
+        "start": 37.456,
+        "end": 41.659,
+        "text": "Divide by one point four three: minus zero point one five."
+      },
+      {
+        "start": 42.079,
+        "end": 43.316,
+        "text": "Rounds to zero."
+      },
+      {
+        "start": 43.736,
+        "end": 48.579,
+        "text": "Take plus zero point four eight, almost the largest normal knob in the group."
+      },
+      {
+        "start": 48.999,
+        "end": 52.86,
+        "text": "Divide by one point four three: plus zero point three four."
+      },
+      {
+        "start": 53.28,
+        "end": 54.944,
+        "text": "Still less than half a notch."
+      },
+      {
+        "start": 55.364,
+        "end": 56.857,
+        "text": "Still rounds to zero."
+      },
+      {
+        "start": 57.277,
+        "end": 67.411,
+        "text": "In fact, any knob between minus zero point seven one and plus zero point seven one falls inside the dead zone and gets erased completely."
+      },
+      {
+        "start": 67.831,
+        "end": 71.393,
+        "text": "Out of sixteen notches on our ruler, fourteen sit empty."
+      },
+      {
+        "start": 71.813,
+        "end": 74.992,
+        "text": "Only notch plus seven and notch zero get used."
+      },
+      {
+        "start": 75.412,
+        "end": 80.084,
+        "text": "And remember our plain definition of error: true knob minus rounded knob."
+      },
+      {
+        "start": 80.504,
+        "end": 86.627,
+        "text": "When fifteen knobs round to zero, all the subtle grammar and facts stored in them become pure error."
+      }
+    ]
+  }
+]

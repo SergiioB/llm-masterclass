@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.555 line:78% position:50% align:center
+There is one very practical engineering detail to get right with Hadamard mixing.
+
+2
+00:00:06.975 --> 00:00:10.900 line:78% position:50% align:center
+A real neural network layer can be thousands of knobs wide.
+
+3
+00:00:11.320 --> 00:00:13.859 line:78% position:50% align:center
+You do not mix all of them in one giant lump.
+
+4
+00:00:14.279 --> 00:00:25.500 line:78% position:50% align:center
+Instead, you slice the layer into fixed power-of-two blocks, like sixty-four or one hundred twenty-eight knobs at a time, and run one fast butterfly mix inside each block.
+
+5
+00:00:25.920 --> 00:00:31.381 line:78% position:50% align:center
+Look at what happens on a real layer from our model whose width is seven hundred four knobs.
+
+6
+00:00:31.801 --> 00:00:34.681 line:78% position:50% align:center
+Try block size one hundred twenty-eight first.
+
+7
+00:00:35.101 --> 00:00:38.344 line:78% position:50% align:center
+Five full blocks take you to six hundred forty knobs.
+
+8
+00:00:38.764 --> 00:00:42.263 line:78% position:50% align:center
+That leaves a sixty-four-knob tail hanging off the right edge.
+
+9
+00:00:42.683 --> 00:00:51.259 line:78% position:50% align:center
+Because it is only half a block, the mixing code has to pad it with zeros or fall back to an unmixed slow path, breaking uniformity.
+
+10
+00:00:51.679 --> 00:00:53.791 line:78% position:50% align:center
+Now try block size sixty-four.
+
+11
+00:00:54.211 --> 00:00:59.288 line:78% position:50% align:center
+Eleven blocks times sixty-four equals seven hundred four, with zero remainder.
+
+12
+00:00:59.708 --> 00:01:06.513 line:78% position:50% align:center
+Every single knob sits inside an exact full block, and every block gets the same clean butterfly mix.
+
+13
+00:01:06.933 --> 00:01:16.960 line:78% position:50% align:center
+Notice the trade-off: bigger blocks spread spikes across more neighbors, while smaller blocks fit more layer widths cleanly and stay faster in tiny on-chip memory.
+
+14
+00:01:17.380 --> 00:01:20.921 line:78% position:50% align:center
+Always check that your block size divides the layer width.

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.363 line:78% position:50% align:center
+When it writes for a single person, the graphics card spends almost all its time waiting.
+
+2
+00:00:06.913 --> 00:00:09.409 line:78% position:50% align:center
+It waits for the weights to arrive from memory.
+
+3
+00:00:09.959 --> 00:00:12.711 line:78% position:50% align:center
+Its calculation units sit nearly idle.
+
+4
+00:00:13.711 --> 00:00:16.335 line:78% position:50% align:center
+Grouping several users attacks that waste.
+
+5
+00:00:17.335 --> 00:00:24.353 line:78% position:50% align:center
+If eight people need a word at the same time, the server reads the weights only once, and uses them for all eight.
+
+6
+00:00:25.353 --> 00:00:31.220 line:78% position:50% align:center
+That gets more total work done per second, because the same data feeds more calculation.
+
+7
+00:00:32.220 --> 00:00:33.884 line:78% position:50% align:center
+But grouping is not free.
+
+8
+00:00:34.884 --> 00:00:37.039 line:78% position:50% align:center
+Requests arrive at different times.
+
+9
+00:00:37.589 --> 00:00:39.402 line:78% position:50% align:center
+Some are long, others short.
+
+10
+00:00:39.952 --> 00:00:42.043 line:78% position:50% align:center
+And they finish at different times.
+
+11
+00:00:43.043 --> 00:00:48.163 line:78% position:50% align:center
+The server has to decide: do I wait to gather more people, or do I start now?
+
+12
+00:00:49.163 --> 00:00:53.173 line:78% position:50% align:center
+Waiting improves the total work, but each person waits longer.
+
+13
+00:00:54.173 --> 00:00:57.032 line:78% position:50% align:center
+Also, every user needs their own notebook.
+
+14
+00:00:57.582 --> 00:01:01.465 line:78% position:50% align:center
+More users means less free memory for long conversations.
+
+15
+00:01:02.465 --> 00:01:10.614 line:78% position:50% align:center
+One technique helps a lot: let whoever finishes leave, and let new people join, at every step, without stopping the others.
+
+16
+00:01:11.614 --> 00:01:14.131 line:78% position:50% align:center
+The right group size depends on the goal.
+
+17
+00:01:14.681 --> 00:01:17.177 line:78% position:50% align:center
+Do you want the most total work for many people?
+
+18
+00:01:17.727 --> 00:01:19.797 line:78% position:50% align:center
+Or the shortest wait for just one?
+
+19
+00:01:20.797 --> 00:01:23.762 line:78% position:50% align:center
+Those are two different goals, with different settings.

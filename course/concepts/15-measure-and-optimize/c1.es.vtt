@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.787 line:78% position:50% align:center
+Una cifra de velocidad, sola, casi no significa nada.
+
+2
+00:00:05.787 --> 00:00:08.191 line:78% position:50% align:center
+Cuarenta tokens por segundo suena bien.
+
+3
+00:00:08.741 --> 00:00:10.645 line:78% position:50% align:center
+Pero hay que preguntar: ¿qué modelo?
+
+4
+00:00:11.195 --> 00:00:12.936 line:78% position:50% align:center
+¿Con qué redondeo de los pesos?
+
+5
+00:00:13.486 --> 00:00:14.520 line:78% position:50% align:center
+¿Con qué programa?
+
+6
+00:00:15.070 --> 00:00:17.020 line:78% position:50% align:center
+¿Con qué longitud de conversación?
+
+7
+00:00:17.570 --> 00:00:19.335 line:78% position:50% align:center
+¿Cuántos usuarios a la vez?
+
+8
+00:00:19.885 --> 00:00:21.464 line:78% position:50% align:center
+¿Con qué límite de potencia?
+
+9
+00:00:22.464 --> 00:00:25.807 line:78% position:50% align:center
+Esa descripción completa es la forma de la medición.
+
+10
+00:00:26.807 --> 00:00:31.556 line:78% position:50% align:center
+Si cambias una sola parte, puede que estés midiendo otro sistema distinto.
+
+11
+00:00:32.556 --> 00:00:36.155 line:78% position:50% align:center
+Un mensaje corto puede esconder lo que tarda la fase de lectura.
+
+12
+00:00:37.155 --> 00:00:41.718 line:78% position:50% align:center
+Una prueba con un solo usuario puede esconder lo que pasa cuando hay muchos.
+
+13
+00:00:42.718 --> 00:00:46.340 line:78% position:50% align:center
+Un modelo ya cargado puede esconder lo que tarda en arrancar.
+
+14
+00:00:47.340 --> 00:00:52.263 line:78% position:50% align:center
+Y un programa más rápido puede estar cambiando las respuestas sin que nadie lo note.
+
+15
+00:00:53.263 --> 00:00:56.897 line:78% position:50% align:center
+Para medir con honestidad, se compara de forma controlada.
+
+16
+00:00:57.897 --> 00:01:01.774 line:78% position:50% align:center
+Se deja todo igual, excepto la única cosa que quieres probar.
+
+17
+00:01:02.774 --> 00:01:08.347 line:78% position:50% align:center
+Se mide varias veces, porque el calor, los relojes del chip y otros programas meten ruido.
+
+18
+00:01:09.347 --> 00:01:14.212 line:78% position:50% align:center
+Y se comprueba que las respuestas siguen siendo correctas, no solo que van más rápido.
+
+19
+00:01:15.212 --> 00:01:19.554 line:78% position:50% align:center
+Por eso, en este proyecto, cada cifra va acompañada de su forma.
+
+20
+00:01:20.554 --> 00:01:22.551 line:78% position:50% align:center
+La forma no es burocracia.
+
+21
+00:01:23.551 --> 00:01:26.860 line:78% position:50% align:center
+Es lo que permite que otra persona repita la medición.

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:10.160 line:78% position:50% align:center
+Picture throwing thirty darts at a bullseye, where each dart represents one compressed conversation note stored at roughly three point five bits.
+
+2
+00:00:10.580 --> 00:00:12.735 line:78% position:50% align:center
+Look at the dartboard on the right first.
+
+3
+00:00:13.155 --> 00:00:22.349 line:78% position:50% align:center
+This represents a clever randomized one-bit coin-flip correction trick often praised in papers because it is mathematically unbiased.
+
+4
+00:00:22.769 --> 00:00:30.492 line:78% position:50% align:center
+Compute the average position of all thirty darts, and that cross lands dead center on the bullseye: bias equals zero.
+
+5
+00:00:30.912 --> 00:00:33.664 line:78% position:50% align:center
+Yet look where the individual darts actually hit!
+
+6
+00:00:34.084 --> 00:00:40.527 line:78% position:50% align:center
+Because each note uses a noisy coin flip, individual darts scatter wildly across the whole board.
+
+7
+00:00:40.947 --> 00:00:48.221 line:78% position:50% align:center
+When the AI looks up a specific fact from ten pages ago, it gets one noisy dart, not the average of thirty.
+
+8
+00:00:48.641 --> 00:00:50.689 line:78% position:50% align:center
+Now look at the dartboard on the left.
+
+9
+00:00:51.109 --> 00:00:56.997 line:78% position:50% align:center
+This uses the exact same Hadamard mix-and-round recipe we already learned in Chapter Four!
+
+10
+00:00:57.417 --> 00:01:01.556 line:78% position:50% align:center
+Its average sits a hair off center, a tiny non-zero bias.
+
+11
+00:01:01.976 --> 00:01:07.139 line:78% position:50% align:center
+Yet every single dart lands in a razor-tight cluster right on top of the bullseye.
+
+12
+00:01:07.559 --> 00:01:15.132 line:78% position:50% align:center
+Plug both into our law, bias squared plus variance, and the tight cluster delivers about three times lower total error.
+
+13
+00:01:15.552 --> 00:01:20.224 line:78% position:50% align:center
+At three to four bits per note, crushing scatter beats chasing a centered average.

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.114 line:78% position:50% align:center
+El entrenamiento empieza con un bucle muy sencillo.
+
+2
+00:00:05.114 --> 00:00:07.390 line:78% position:50% align:center
+Se muestra al modelo un texto real.
+
+3
+00:00:07.940 --> 00:00:09.913 line:78% position:50% align:center
+Se tapa la siguiente palabra.
+
+4
+00:00:10.463 --> 00:00:12.019 line:78% position:50% align:center
+Y se le pide que la adivine.
+
+5
+00:00:13.019 --> 00:00:19.532 line:78% position:50% align:center
+Imagina que la palabra correcta es alfombra, pero el modelo solo le da un veinte por ciento de probabilidad.
+
+6
+00:00:20.532 --> 00:00:24.561 line:78% position:50% align:center
+Para medir lo mal que lo hizo, se calcula un número llamado pérdida.
+
+7
+00:00:25.111 --> 00:00:26.643 line:78% position:50% align:center
+Es como la nota del error.
+
+8
+00:00:27.643 --> 00:00:32.496 line:78% position:50% align:center
+Si el modelo da mucha probabilidad a la palabra correcta, la pérdida es pequeña.
+
+9
+00:00:33.496 --> 00:00:36.062 line:78% position:50% align:center
+Si le da poca, la pérdida es grande.
+
+10
+00:00:37.062 --> 00:00:44.156 line:78% position:50% align:center
+Luego viene la pregunta clave, para cada perilla del modelo: si la giro un poquito, ¿el error sube o baja, y cuánto?
+
+11
+00:00:45.156 --> 00:00:47.176 line:78% position:50% align:center
+La respuesta se llama gradiente.
+
+12
+00:00:47.726 --> 00:00:49.967 line:78% position:50% align:center
+Es una pendiente para cada perilla.
+
+13
+00:00:50.517 --> 00:00:53.512 line:78% position:50% align:center
+Te dice hacia dónde girar y con cuánta fuerza.
+
+14
+00:00:54.512 --> 00:00:59.644 line:78% position:50% align:center
+Con esas pendientes, el programa gira miles de millones de perillas, cada una un poquito.
+
+15
+00:01:00.644 --> 00:01:02.989 line:78% position:50% align:center
+Un solo ajuste casi no enseña nada.
+
+16
+00:01:03.989 --> 00:01:07.855 line:78% position:50% align:center
+La fuerza está en repetirlo con cantidades enormes de texto.
+
+17
+00:01:08.855 --> 00:01:12.501 line:78% position:50% align:center
+Con el tiempo, los ajustes que ayudan a acertar se quedan.
+
+18
+00:01:13.051 --> 00:01:15.106 line:78% position:50% align:center
+Los que estorban se van corrigiendo.
+
+19
+00:01:16.106 --> 00:01:19.995 line:78% position:50% align:center
+El modelo final no es una lista de reglas escritas a mano.
+
+20
+00:01:20.995 --> 00:01:26.498 line:78% position:50% align:center
+Es una máquina estadística comprimida, moldeada por millones de errores corregidos.

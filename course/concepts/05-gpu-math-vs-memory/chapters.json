@@ -1,0 +1,139 @@
+[
+  {
+    "k": 1,
+    "scene": 10,
+    "title": "Speed limit 1: Math-limited (reading your prompt)",
+    "video": "concepts/05-gpu-math-vs-memory/c1.mp4",
+    "poster": "concepts/05-gpu-math-vs-memory/c1.jpg",
+    "vtt": "concepts/05-gpu-math-vs-memory/c1.vtt",
+    "duration": 68.863,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.765,
+        "text": "We now know how to shrink the knobs cleanly without destroying small values."
+      },
+      {
+        "start": 6.185,
+        "end": 13.097,
+        "text": "Before we jump to our next speed tricks, we need a clear mental model of how a graphics card actually spends its time."
+      },
+      {
+        "start": 13.517,
+        "end": 20.387,
+        "text": "Every GPU has two completely different speed limits, and the best way to picture them is a restaurant kitchen."
+      },
+      {
+        "start": 20.807,
+        "end": 25.756,
+        "text": "Speed limit one happens when the AI reads your prompt, a phase called prefill."
+      },
+      {
+        "start": 26.176,
+        "end": 29.696,
+        "text": "Suppose you paste a long document of four thousand words."
+      },
+      {
+        "start": 30.116,
+        "end": 34.767,
+        "text": "All four thousand words arrive at the kitchen door at the exact same moment."
+      },
+      {
+        "start": 35.187,
+        "end": 47.155,
+        "text": "The GPU brings one tray of knobs from main video memory into the kitchen, and then reuses that exact same tray across all four thousand words before asking for the next tray."
+      },
+      {
+        "start": 47.575,
+        "end": 49.964,
+        "text": "The delivery truck barely breaks a sweat."
+      },
+      {
+        "start": 50.384,
+        "end": 54.011,
+        "text": "Every chef at the stove is cooking flat out at one hundred percent."
+      },
+      {
+        "start": 54.431,
+        "end": 57.588,
+        "text": "Engineers call this math-limited, or compute-bound."
+      },
+      {
+        "start": 58.008,
+        "end": 62.104,
+        "text": "How do you speed up a packed kitchen where every chef is already maxed out?"
+      },
+      {
+        "start": 62.524,
+        "end": 66.663,
+        "text": "Give the chefs faster stoves, meaning faster math lanes on the chip."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 11,
+    "title": "Speed limit 2: Memory-limited (writing 1 word at a time)",
+    "video": "concepts/05-gpu-math-vs-memory/c2.mp4",
+    "poster": "concepts/05-gpu-math-vs-memory/c2.jpg",
+    "vtt": "concepts/05-gpu-math-vs-memory/c2.vtt",
+    "duration": 72.773,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 7.536,
+        "text": "Now flip the camera to what happens one second later, when the AI starts writing its answer back to you."
+      },
+      {
+        "start": 7.956,
+        "end": 15.977,
+        "text": "Language models generate replies one single word at a time, because word two depends on whatever word one turned out to be."
+      },
+      {
+        "start": 16.397,
+        "end": 18.467,
+        "text": "Engineers call this phase decode."
+      },
+      {
+        "start": 18.887,
+        "end": 25.457,
+        "text": "Picture that exact same restaurant kitchen, except now only one single diner sits in the dining room."
+      },
+      {
+        "start": 25.877,
+        "end": 41.088,
+        "text": "To cook that one word, the GPU still has to haul the entire seventeen-gigabyte model across the memory pipe from video RAM into the chip, multiply by just one word, and throw the weights away until the very next word."
+      },
+      {
+        "start": 41.508,
+        "end": 48.612,
+        "text": "Now the chefs are standing around bored at only five to ten percent of their math power, waiting on the delivery truck."
+      },
+      {
+        "start": 49.032,
+        "end": 52.488,
+        "text": "Engineers call this memory-limited, or bandwidth-bound."
+      },
+      {
+        "start": 52.908,
+        "end": 57.516,
+        "text": "Keep these two speed limits pinned to the top of your mind for the rest of this course."
+      },
+      {
+        "start": 57.936,
+        "end": 60.219,
+        "text": "Faster math speeds up prompt reading."
+      },
+      {
+        "start": 60.639,
+        "end": 65.076,
+        "text": "Fewer bytes over the memory pipe speeds up writing one word at a time."
+      },
+      {
+        "start": 65.496,
+        "end": 70.573,
+        "text": "That single split explains almost every benchmark surprise in AI serving."
+      }
+    ]
+  }
+]

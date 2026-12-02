@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.763 line:78% position:50% align:center
+So how do you shrink a number from sixteen bits down to four bits?
+
+2
+00:00:05.183 --> 00:00:08.063 line:78% position:50% align:center
+Let's make sure the word bit feels completely concrete.
+
+3
+00:00:08.483 --> 00:00:13.283 line:78% position:50% align:center
+One bit is just a single light switch: zero or one, giving two choices.
+
+4
+00:00:13.703 --> 00:00:16.519 line:78% position:50% align:center
+Two bits give two times two, four choices.
+
+5
+00:00:16.939 --> 00:00:18.965 line:78% position:50% align:center
+Four bits give sixteen choices.
+
+6
+00:00:19.385 --> 00:00:21.604 line:78% position:50% align:center
+Eight bits give two hundred fifty-six.
+
+7
+00:00:22.024 --> 00:00:27.208 line:78% position:50% align:center
+And sixteen bits give sixty-five thousand five hundred thirty-six distinct patterns.
+
+8
+00:00:27.628 --> 00:00:31.681 line:78% position:50% align:center
+Every extra bit simply doubles the number of choices on your ruler.
+
+9
+00:00:32.101 --> 00:00:35.280 line:78% position:50% align:center
+Now here is an honest detail many explainers skip.
+
+10
+00:00:35.700 --> 00:00:40.201 line:78% position:50% align:center
+A sixteen-bit floating-point ruler does not space its notches evenly.
+
+11
+00:00:40.621 --> 00:00:48.365 line:78% position:50% align:center
+It packs millions of ultra-fine notches near zero and spreads them wider for large values, like a logarithmic ruler.
+
+12
+00:00:48.785 --> 00:00:56.721 line:78% position:50% align:center
+A four-bit integer ruler is much simpler: just sixteen evenly spaced notches, labeled minus eight through plus seven.
+
+13
+00:00:57.141 --> 00:01:00.192 line:78% position:50% align:center
+Why sixteen instead of minus eight to plus eight?
+
+14
+00:01:00.612 --> 00:01:06.948 line:78% position:50% align:center
+Because zero takes one of the sixteen slots, leaving eight negative slots and seven positive ones.
+
+15
+00:01:07.368 --> 00:01:13.427 line:78% position:50% align:center
+Trading sixty-five thousand patterns for sixteen notches shrinks the file four times smaller.
+
+16
+00:01:13.847 --> 00:01:15.959 line:78% position:50% align:center
+Now let's test that ruler by hand.

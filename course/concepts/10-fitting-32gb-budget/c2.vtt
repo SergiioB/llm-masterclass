@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.619 line:78% position:50% align:center
+Take a moment to look back at how far we climbed from that simple phone-autocomplete example.
+
+2
+00:00:07.039 --> 00:00:14.868 line:78% position:50% align:center
+You now hold a complete five-tool engineering playbook, and even better, you know both why each tool works and its honest limit.
+
+3
+00:00:15.288 --> 00:00:17.997 line:78% position:50% align:center
+Tool one: Hadamard mix before rounding.
+
+4
+00:00:18.417 --> 00:00:22.599 line:78% position:50% align:center
+It spreads outlier spikes so small knobs survive four-bit rounding.
+
+5
+00:00:23.019 --> 00:00:26.859 line:78% position:50% align:center
+Limit: pick a block size that divides your layer width cleanly.
+
+6
+00:00:27.279 --> 00:00:33.465 line:78% position:50% align:center
+Tool two: pack four-bit weights into the GPU's double-speed INT8 whole-number lane.
+
+7
+00:00:33.885 --> 00:00:38.301 line:78% position:50% align:center
+It speeds up math-limited prompt reading by about twenty-five percent.
+
+8
+00:00:38.721 --> 00:00:47.212 line:78% position:50% align:center
+Limit: skip it on memory-limited single-word writing, and expect attention's length-squared growth to dominate giant prompts.
+
+9
+00:00:47.632 --> 00:00:54.267 line:78% position:50% align:center
+Tool three: group Mixture-of-Experts words by team on the GPU so each specialist loads once.
+
+10
+00:00:54.687 --> 00:00:59.764 line:78% position:50% align:center
+Limit: huge batches flip math-limited, where uncompressed weights win back the lead.
+
+11
+00:01:00.184 --> 00:01:08.056 line:78% position:50% align:center
+Tool four: cancel the steady lean with one opposite nudge per layer to stop linear drift, tripling broken two-bit scores.
+
+12
+00:01:08.476 --> 00:01:14.727 line:78% position:50% align:center
+Limit: skip token zero and always gate across domains so you never overshoot a balanced model.
+
+13
+00:01:15.147 --> 00:01:19.179 line:78% position:50% align:center
+Tool five: mix and round conversation notes to crush variance.
+
+14
+00:01:19.599 --> 00:01:23.951 line:78% position:50% align:center
+Limit: tiny non-zero bias, yet three times less total error.
+
+15
+00:01:24.371 --> 00:01:33.224 line:78% position:50% align:center
+That is how twenty-seven billion knobs and three novels of memory fit cleanly onto one thirty-two-gigabyte desktop graphics card.

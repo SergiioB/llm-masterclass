@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:02.843 line:78% position:50% align:center
+Let's go very slowly.
+
+2
+00:00:03.393 --> 00:00:07.041 line:78% position:50% align:center
+Step by step, we are going to build the space where meaning lives.
+
+3
+00:00:08.041 --> 00:00:10.153 line:78% position:50% align:center
+A token has an ID number.
+
+4
+00:00:10.703 --> 00:00:13.433 line:78% position:50% align:center
+For example, twelve oh eight for the word cat.
+
+5
+00:00:13.983 --> 00:00:17.631 line:78% position:50% align:center
+But that number is only a label, like a membership number.
+
+6
+00:00:18.631 --> 00:00:21.917 line:78% position:50% align:center
+A table swaps that label for a list of learned numbers.
+
+7
+00:00:22.467 --> 00:00:24.152 line:78% position:50% align:center
+We call that list a vector.
+
+8
+00:00:25.152 --> 00:00:27.477 line:78% position:50% align:center
+To see a vector, imagine a room.
+
+9
+00:00:28.027 --> 00:00:32.251 line:78% position:50% align:center
+We will use its numbers as directions for moving around inside it.
+
+10
+00:00:33.251 --> 00:00:36.046 line:78% position:50% align:center
+The first number says how far to walk to the right.
+
+11
+00:00:37.046 --> 00:00:39.414 line:78% position:50% align:center
+The second number says how far to go up.
+
+12
+00:00:40.414 --> 00:00:43.230 line:78% position:50% align:center
+The third number says how far to come toward you.
+
+13
+00:00:44.230 --> 00:00:48.710 line:78% position:50% align:center
+Follow all three directions and you reach one exact point in the room.
+
+14
+00:00:49.260 --> 00:00:51.009 line:78% position:50% align:center
+That point is the word cat.
+
+15
+00:00:52.009 --> 00:00:55.423 line:78% position:50% align:center
+Now draw an arrow from the center of the room to that point.
+
+16
+00:00:55.973 --> 00:00:57.893 line:78% position:50% align:center
+That arrow is the same vector.
+
+17
+00:00:58.443 --> 00:01:01.600 line:78% position:50% align:center
+Point and arrow are two ways of seeing the same thing.
+
+18
+00:01:02.600 --> 00:01:04.989 line:78% position:50% align:center
+Let's place a second word: dog.
+
+19
+00:01:05.539 --> 00:01:07.331 line:78% position:50% align:center
+It has its own three numbers.
+
+20
+00:01:08.331 --> 00:01:10.486 line:78% position:50% align:center
+Cat and dog end up very close.
+
+21
+00:01:11.036 --> 00:01:11.804 line:78% position:50% align:center
+Why?
+
+22
+00:01:12.354 --> 00:01:15.853 line:78% position:50% align:center
+Because during training they appeared in similar sentences.
+
+23
+00:01:16.853 --> 00:01:19.605 line:78% position:50% align:center
+If we add more words, neighborhoods appear.
+
+24
+00:01:20.155 --> 00:01:21.584 line:78% position:50% align:center
+Animals over here.
+
+25
+00:01:22.134 --> 00:01:23.457 line:78% position:50% align:center
+Cities over there.
+
+26
+00:01:24.007 --> 00:01:25.841 line:78% position:50% align:center
+Actions in another corner.
+
+27
+00:01:26.841 --> 00:01:30.276 line:78% position:50% align:center
+At the start of training, all the points are placed at random.
+
+28
+00:01:31.276 --> 00:01:34.177 line:78% position:50% align:center
+Every training step nudges them a tiny bit.
+
+29
+00:01:34.727 --> 00:01:37.287 line:78% position:50% align:center
+And little by little, the neighborhoods form.
+
+30
+00:01:38.287 --> 00:01:40.015 line:78% position:50% align:center
+Directions have meaning too.
+
+31
+00:01:40.565 --> 00:01:45.984 line:78% position:50% align:center
+The arrow from man to woman points almost the same way as the arrow from king to queen.
+
+32
+00:01:46.984 --> 00:01:50.717 line:78% position:50% align:center
+But how does the model know whether two arrows point the same way?
+
+33
+00:01:51.717 --> 00:01:54.043 line:78% position:50% align:center
+It does a very simple calculation.
+
+34
+00:01:54.593 --> 00:01:59.222 line:78% position:50% align:center
+It multiplies the matching numbers, one by one, and then adds them up.
+
+35
+00:01:59.772 --> 00:02:02.567 line:78% position:50% align:center
+That calculation is called a dot product.
+
+36
+00:02:03.567 --> 00:02:07.620 line:78% position:50% align:center
+In the room, it measures how far one arrow reaches along the other.
+
+37
+00:02:08.170 --> 00:02:10.858 line:78% position:50% align:center
+It is like the shadow of one arrow on the other.
+
+38
+00:02:11.858 --> 00:02:15.229 line:78% position:50% align:center
+If the arrows point the same way, the result is large.
+
+39
+00:02:15.779 --> 00:02:18.467 line:78% position:50% align:center
+If they form a right angle, it is zero.
+
+40
+00:02:19.017 --> 00:02:22.643 line:78% position:50% align:center
+And if they point in opposite directions, it is negative.
+
+41
+00:02:23.643 --> 00:02:29.659 line:78% position:50% align:center
+If we also remove the effect of how long the arrows are, we are left with a pure measure of direction.
+
+42
+00:02:30.209 --> 00:02:32.492 line:78% position:50% align:center
+It goes from minus one to plus one.
+
+43
+00:02:33.042 --> 00:02:35.154 line:78% position:50% align:center
+It is called cosine similarity.
+
+44
+00:02:36.154 --> 00:02:37.882 line:78% position:50% align:center
+Now, an honest warning.
+
+45
+00:02:38.432 --> 00:02:41.504 line:78% position:50% align:center
+Real models do not use three numbers per word.
+
+46
+00:02:42.054 --> 00:02:43.974 line:78% position:50% align:center
+They use about four thousand.
+
+47
+00:02:44.974 --> 00:02:47.406 line:78% position:50% align:center
+We cannot draw four thousand directions.
+
+48
+00:02:47.956 --> 00:02:50.964 line:78% position:50% align:center
+So this room is like a shadow of the real space.
+
+49
+00:02:51.514 --> 00:02:54.522 line:78% position:50% align:center
+It keeps part of the shape, and loses another part.
+
+50
+00:02:55.522 --> 00:02:57.869 line:78% position:50% align:center
+Even so, the idea is the same.
+
+51
+00:02:58.419 --> 00:03:01.384 line:78% position:50% align:center
+From here on, the model never sees words again.
+
+52
+00:03:01.934 --> 00:03:04.323 line:78% position:50% align:center
+It only moves points inside this space.
+
+53
+00:03:05.323 --> 00:03:09.398 line:78% position:50% align:center
+Every layer of the model reads these points and pushes them a little.
+
+54
+00:03:09.948 --> 00:03:13.724 line:78% position:50% align:center
+That way, each word moves closer to what it means in its sentence.

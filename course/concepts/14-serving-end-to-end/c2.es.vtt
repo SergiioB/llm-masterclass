@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.761 line:78% position:50% align:center
+Cuando escribe para una sola persona, la tarjeta gráfica pasa casi todo el tiempo esperando.
+
+2
+00:00:07.311 --> 00:00:09.877 line:78% position:50% align:center
+Espera a que lleguen los pesos desde la memoria.
+
+3
+00:00:10.427 --> 00:00:13.388 line:78% position:50% align:center
+Sus unidades de cálculo se quedan casi paradas.
+
+4
+00:00:14.388 --> 00:00:17.685 line:78% position:50% align:center
+Agrupar a varios usuarios ataca ese desperdicio.
+
+5
+00:00:18.685 --> 00:00:25.790 line:78% position:50% align:center
+Si ocho personas necesitan una palabra a la vez, el servidor lee los pesos una sola vez, y los usa para las ocho.
+
+6
+00:00:26.790 --> 00:00:32.212 line:78% position:50% align:center
+Así sale más trabajo total por segundo, porque los mismos datos alimentan más cálculo.
+
+7
+00:00:33.212 --> 00:00:34.907 line:78% position:50% align:center
+Pero agrupar no es gratis.
+
+8
+00:00:35.907 --> 00:00:38.891 line:78% position:50% align:center
+Las peticiones llegan en momentos distintos.
+
+9
+00:00:39.441 --> 00:00:41.658 line:78% position:50% align:center
+Unas son largas, otras cortas.
+
+10
+00:00:42.208 --> 00:00:44.379 line:78% position:50% align:center
+Y terminan en momentos distintos.
+
+11
+00:00:45.379 --> 00:00:50.000 line:78% position:50% align:center
+El servidor tiene que decidir: ¿espero a juntar más gente, o empiezo ya?
+
+12
+00:00:51.000 --> 00:00:55.052 line:78% position:50% align:center
+Esperar mejora el trabajo total, pero cada persona espera más.
+
+13
+00:00:56.052 --> 00:00:59.860 line:78% position:50% align:center
+Además, cada usuario necesita su propio cuaderno de notas.
+
+14
+00:01:00.410 --> 00:01:04.729 line:78% position:50% align:center
+Más usuarios significa menos memoria libre para conversaciones largas.
+
+15
+00:01:05.729 --> 00:01:13.043 line:78% position:50% align:center
+Una técnica ayuda mucho: dejar que quien termina salga, y que entre gente nueva, en cada paso, sin parar a los demás.
+
+16
+00:01:14.043 --> 00:01:17.050 line:78% position:50% align:center
+El tamaño de grupo correcto depende del objetivo.
+
+17
+00:01:17.600 --> 00:01:20.990 line:78% position:50% align:center
+¿Quieres el máximo trabajo total para muchas personas?
+
+18
+00:01:21.540 --> 00:01:23.793 line:78% position:50% align:center
+¿O la espera más corta para una sola?
+
+19
+00:01:24.793 --> 00:01:28.392 line:78% position:50% align:center
+Son dos objetivos distintos, con ajustes distintos.

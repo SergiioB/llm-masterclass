@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.445 line:78% position:50% align:center
+So how do you tame a giant spike without throwing away any information?
+
+2
+00:00:05.865 --> 00:00:08.916 line:78% position:50% align:center
+Trick number one: mix the knobs before you round them.
+
+3
+00:00:09.336 --> 00:00:20.899 line:78% position:50% align:center
+This uses a classic mathematical pattern called a Hadamard transform, and the magic is that it uses nothing but additions and subtractions, zero slow multiplications.
+
+4
+00:00:21.319 --> 00:00:26.929 line:78% position:50% align:center
+Let's trace a four-knob example completely by hand: ten, zero, zero, zero.
+
+5
+00:00:27.349 --> 00:00:29.099 line:78% position:50% align:center
+Stage one pairs neighbors.
+
+6
+00:00:29.519 --> 00:00:34.276 line:78% position:50% align:center
+Add ten plus zero to get ten, and subtract ten minus zero to get ten.
+
+7
+00:00:34.696 --> 00:00:36.893 line:78% position:50% align:center
+The bottom pair is zero and zero.
+
+8
+00:00:37.313 --> 00:00:40.023 line:78% position:50% align:center
+Already, the spike has split across two lanes.
+
+9
+00:00:40.443 --> 00:00:42.512 line:78% position:50% align:center
+Stage two pairs across halves.
+
+10
+00:00:42.932 --> 00:00:46.943 line:78% position:50% align:center
+Add lane zero plus lane two, ten plus zero equals ten.
+
+11
+00:00:47.363 --> 00:00:51.885 line:78% position:50% align:center
+Subtract lane zero minus lane two, ten minus zero equals ten.
+
+12
+00:00:52.305 --> 00:00:54.289 line:78% position:50% align:center
+Do the same for lanes one and three.
+
+13
+00:00:54.709 --> 00:00:56.629 line:78% position:50% align:center
+Now all four lanes hold ten.
+
+14
+00:00:57.049 --> 00:01:03.087 line:78% position:50% align:center
+Finally, divide by two, which is the square root of four, to keep the total energy unchanged.
+
+15
+00:01:03.507 --> 00:01:05.896 line:78% position:50% align:center
+We land on five, five, five, five.
+
+16
+00:01:06.316 --> 00:01:09.196 line:78% position:50% align:center
+Check the energy: ten squared is one hundred.
+
+17
+00:01:09.616 --> 00:01:15.867 line:78% position:50% align:center
+And five squared plus five squared plus five squared plus five squared is still exactly one hundred!
+
+18
+00:01:16.287 --> 00:01:19.380 line:78% position:50% align:center
+Yet the peak dropped in half, from ten down to five.
+
+19
+00:01:19.800 --> 00:01:28.696 line:78% position:50% align:center
+Across sixteen knobs, the peak drops four times smaller, from ten down to two point five, shrinking the ruler so the quiet knobs survive.

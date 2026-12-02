@@ -8,7 +8,7 @@ Thank you for helping improve this resource! This document explains how to contr
 
 All sections are built from video transcripts, but nuances can be lost in summarization. The most valuable thing you can do:
 
-1. Open `index.html` or `julia.html`
+1. Open `karpathy.html` or `julia.html`
 2. Pick a section that interests you
 3. Watch the corresponding video segment
 4. Compare what the instructor said vs. what we wrote
@@ -120,13 +120,13 @@ Before submitting a pull request:
 
 ```bash
 # Verify JS syntax
-sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/test.js
+sed -n '/<script>/,/<\/script>/p' karpathy.html | sed '1d;$d' > /tmp/test.js
 node --check /tmp/test.js
 
 # Open in browser
-open index.html    # macOS
-start index.html   # Windows
-xdg-open index.html # Linux
+open karpathy.html    # macOS
+start karpathy.html   # Windows
+xdg-open karpathy.html # Linux
 ```
 
 ---

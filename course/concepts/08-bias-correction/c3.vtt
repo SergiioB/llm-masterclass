@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:08.325 line:78% position:50% align:center
+Let's see how much that tiny re-centering nudge actually helps in real life, and when you must refuse to apply it.
+
+2
+00:00:08.745 --> 00:00:20.329 line:78% position:50% align:center
+At extreme two-bit compression, each knob only has four notches total, so the rounding error delta W is huge, and its steady lean drags the model's predictions off a cliff.
+
+3
+00:00:20.749 --> 00:00:27.832 line:78% position:50% align:center
+On our one-hundred-sixty-task test suite, a plain two-bit model scores just thirty-one out of one hundred sixty.
+
+4
+00:00:28.252 --> 00:00:44.999 line:78% position:50% align:center
+Add that single opposite nudge per layer, using under zero point one percent extra memory and less than zero point three percent slowdown, and the score triples to ninety-three out of one hundred sixty, with math jumping from eight to fifty out of sixty!
+
+5
+00:00:45.419 --> 00:00:58.837 line:78% position:50% align:center
+At clean four-bit compression, the knobs are already much closer to the truth, moving gently from two hundred eighty-two to two hundred eighty-four out of three hundred twenty-nine tasks, because random wiggle dominates.
+
+6
+00:00:59.257 --> 00:01:08.729 line:78% position:50% align:center
+Now look at the right side: what if a model's layers are already nicely balanced around zero, or your calibration text does not match real usage?
+
+7
+00:01:09.149 --> 00:01:14.525 line:78% position:50% align:center
+Pushing an already centered pendulum actually knocks it off center and makes answers worse!
+
+8
+00:01:14.945 --> 00:01:18.188 line:78% position:50% align:center
+That is why our pipeline never trusts a nudge blindly.
+
+9
+00:01:18.608 --> 00:01:25.371 line:78% position:50% align:center
+Every candidate must pass a four-domain safety gate: prose, code, chat, and reverse-order prompts.
+
+10
+00:01:25.791 --> 00:01:30.249 line:78% position:50% align:center
+If even one domain regresses, the gate blocks the nudge automatically.

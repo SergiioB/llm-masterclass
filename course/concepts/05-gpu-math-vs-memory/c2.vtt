@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.536 line:78% position:50% align:center
+Now flip the camera to what happens one second later, when the AI starts writing its answer back to you.
+
+2
+00:00:07.956 --> 00:00:15.977 line:78% position:50% align:center
+Language models generate replies one single word at a time, because word two depends on whatever word one turned out to be.
+
+3
+00:00:16.397 --> 00:00:18.467 line:78% position:50% align:center
+Engineers call this phase decode.
+
+4
+00:00:18.887 --> 00:00:25.457 line:78% position:50% align:center
+Picture that exact same restaurant kitchen, except now only one single diner sits in the dining room.
+
+5
+00:00:25.877 --> 00:00:41.088 line:78% position:50% align:center
+To cook that one word, the GPU still has to haul the entire seventeen-gigabyte model across the memory pipe from video RAM into the chip, multiply by just one word, and throw the weights away until the very next word.
+
+6
+00:00:41.508 --> 00:00:48.612 line:78% position:50% align:center
+Now the chefs are standing around bored at only five to ten percent of their math power, waiting on the delivery truck.
+
+7
+00:00:49.032 --> 00:00:52.488 line:78% position:50% align:center
+Engineers call this memory-limited, or bandwidth-bound.
+
+8
+00:00:52.908 --> 00:00:57.516 line:78% position:50% align:center
+Keep these two speed limits pinned to the top of your mind for the rest of this course.
+
+9
+00:00:57.936 --> 00:01:00.219 line:78% position:50% align:center
+Faster math speeds up prompt reading.
+
+10
+00:01:00.639 --> 00:01:05.076 line:78% position:50% align:center
+Fewer bytes over the memory pipe speeds up writing one word at a time.
+
+11
+00:01:05.496 --> 00:01:10.573 line:78% position:50% align:center
+That single split explains almost every benchmark surprise in AI serving.

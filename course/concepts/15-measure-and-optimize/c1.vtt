@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.165 line:78% position:50% align:center
+A speed number on its own means almost nothing.
+
+2
+00:00:05.165 --> 00:00:07.576 line:78% position:50% align:center
+Forty tokens per second sounds good.
+
+3
+00:00:08.126 --> 00:00:10.302 line:78% position:50% align:center
+But you have to ask: which model?
+
+4
+00:00:10.852 --> 00:00:12.580 line:78% position:50% align:center
+With what rounding of the weights?
+
+5
+00:00:13.130 --> 00:00:14.474 line:78% position:50% align:center
+With which program?
+
+6
+00:00:15.024 --> 00:00:16.709 line:78% position:50% align:center
+With what conversation length?
+
+7
+00:00:17.259 --> 00:00:18.902 line:78% position:50% align:center
+How many users at once?
+
+8
+00:00:19.452 --> 00:00:20.881 line:78% position:50% align:center
+With what power limit?
+
+9
+00:00:21.881 --> 00:00:24.911 line:78% position:50% align:center
+That full description is the shape of the measurement.
+
+10
+00:00:25.911 --> 00:00:29.900 line:78% position:50% align:center
+If you change just one part, you may be measuring a different system.
+
+11
+00:00:30.900 --> 00:00:34.377 line:78% position:50% align:center
+A short message can hide how long the reading phase takes.
+
+12
+00:00:35.377 --> 00:00:39.665 line:78% position:50% align:center
+A test with a single user can hide what happens when there are many.
+
+13
+00:00:40.665 --> 00:00:44.911 line:78% position:50% align:center
+A model that is already loaded can hide how long it takes to start.
+
+14
+00:00:45.911 --> 00:00:50.796 line:78% position:50% align:center
+And a faster program may be changing the answers without anyone noticing.
+
+15
+00:00:51.796 --> 00:00:55.017 line:78% position:50% align:center
+To measure honestly, you compare in a controlled way.
+
+16
+00:00:56.017 --> 00:00:59.921 line:78% position:50% align:center
+Keep everything the same, except the one thing you want to test.
+
+17
+00:01:00.921 --> 00:01:06.297 line:78% position:50% align:center
+Measure several times, because heat, the chip's clocks, and other programs add noise.
+
+18
+00:01:07.297 --> 00:01:11.777 line:78% position:50% align:center
+And check that the answers are still correct, not just that they come faster.
+
+19
+00:01:12.777 --> 00:01:16.703 line:78% position:50% align:center
+That is why, in this project, every number comes with its shape.
+
+20
+00:01:17.703 --> 00:01:19.559 line:78% position:50% align:center
+The shape is not paperwork.
+
+21
+00:01:20.559 --> 00:01:23.673 line:78% position:50% align:center
+It is what lets another person repeat the measurement.

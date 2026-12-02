@@ -1,0 +1,720 @@
+[
+  {
+    "k": 1,
+    "scene": 27,
+    "title": "Attention as questions, indexes, and answers",
+    "video": "concepts/12-attention-and-context/c1.mp4",
+    "poster": "concepts/12-attention-and-context/c1.jpg",
+    "vtt": "concepts/12-attention-and-context/c1.vtt",
+    "duration": 118.105,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 4.72,
+        "text": "Attention sounds mysterious, but the idea is simple."
+      },
+      {
+        "start": 5.27,
+        "end": 8.043,
+        "text": "It is a system for looking up information."
+      },
+      {
+        "start": 9.043,
+        "end": 12.606,
+        "text": "For each token, the model prepares three lists of numbers."
+      },
+      {
+        "start": 13.606,
+        "end": 15.291,
+        "text": "The first is the query."
+      },
+      {
+        "start": 15.841,
+        "end": 20.641,
+        "text": "It is the question this token is asking, for example: who are we talking about?"
+      },
+      {
+        "start": 21.641,
+        "end": 23.113,
+        "text": "The second is the key."
+      },
+      {
+        "start": 23.663,
+        "end": 28.25,
+        "text": "It is like the label on an index card, saying what each token can offer."
+      },
+      {
+        "start": 29.25,
+        "end": 30.935,
+        "text": "The third is the value."
+      },
+      {
+        "start": 31.485,
+        "end": 35.752,
+        "text": "It is the information handed over when the query and the key match."
+      },
+      {
+        "start": 36.752,
+        "end": 41.915,
+        "text": "Let's take an example with this sentence: the cat sat on the mat because it was soft."
+      },
+      {
+        "start": 42.915,
+        "end": 46.52,
+        "text": "When the model reaches the word it, it asks: what was soft?"
+      },
+      {
+        "start": 47.07,
+        "end": 50.718,
+        "text": "Its query is compared with the keys of all the earlier words."
+      },
+      {
+        "start": 51.268,
+        "end": 52.249,
+        "text": "With cat."
+      },
+      {
+        "start": 52.799,
+        "end": 53.717,
+        "text": "With mat."
+      },
+      {
+        "start": 54.267,
+        "end": 55.504,
+        "text": "And with the others."
+      },
+      {
+        "start": 56.504,
+        "end": 64.035,
+        "text": "To compare, it multiplies the numbers of the query by those of the key, one by one, and adds up the results."
+      },
+      {
+        "start": 64.585,
+        "end": 67.379,
+        "text": "That calculation is called a dot product."
+      },
+      {
+        "start": 68.379,
+        "end": 71.729,
+        "text": "A high score means: pay more attention to that word."
+      },
+      {
+        "start": 72.729,
+        "end": 76.761,
+        "text": "The scores are turned into percentages that add up to one hundred."
+      },
+      {
+        "start": 77.311,
+        "end": 82.687,
+        "text": "And the final information is a blend of the values, mixed by those percentages."
+      },
+      {
+        "start": 83.687,
+        "end": 90.044,
+        "text": "In this sentence, it should look mostly at mat, because a mat can be soft, and a cat fits less well."
+      },
+      {
+        "start": 91.044,
+        "end": 94.372,
+        "text": "The model does not do one lookup, but several at once."
+      },
+      {
+        "start": 94.922,
+        "end": 96.501,
+        "text": "We call each one a head."
+      },
+      {
+        "start": 97.501,
+        "end": 99.527,
+        "text": "One head may focus on grammar."
+      },
+      {
+        "start": 100.077,
+        "end": 102.381,
+        "text": "Another, on who is being talked about."
+      },
+      {
+        "start": 102.931,
+        "end": 105.299,
+        "text": "Another, on position or formatting."
+      },
+      {
+        "start": 106.299,
+        "end": 109.009,
+        "text": "Attention is not magic understanding."
+      },
+      {
+        "start": 110.009,
+        "end": 115.705,
+        "text": "It is a learned way to move useful information from the earlier words to the current word."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "A soft lookup",
+        "detail": "A question is compared with every index card; the best matches contribute most."
+      },
+      {
+        "t": 8.79,
+        "title": "Three vectors per token",
+        "detail": "Three learned matrices turn each token vector into a query, a key, and a value."
+      },
+      {
+        "t": 13.36,
+        "title": "Query, key, value",
+        "detail": "Question, advertisement, content."
+      },
+      {
+        "t": 36.5,
+        "title": "Looking back",
+        "detail": "The token \u00b7it asks every earlier token what it can offer. Later tokens stay hidden."
+      },
+      {
+        "t": 56.25,
+        "title": "Scores from dot products",
+        "detail": "Each score is query \u00b7 key: the alignment test from the vector lesson."
+      },
+      {
+        "t": 72.48,
+        "title": "Normalize, then blend",
+        "detail": "Softmax turns scores into weights; the output is a weighted mix of values."
+      },
+      {
+        "t": 83.44,
+        "title": "\u00b7it leans toward \u00b7mat",
+        "detail": "The strongest weight lands where the meaning fits the sentence."
+      },
+      {
+        "t": 90.79,
+        "title": "Many heads in parallel",
+        "detail": "Each head learns its own pattern of where to look."
+      },
+      {
+        "t": 106.05,
+        "title": "The attention map",
+        "detail": "Every row is one token's weights over earlier tokens."
+      }
+    ],
+    "es": {
+      "title": "La atenci\u00f3n como preguntas, fichas y respuestas",
+      "video": "concepts/12-attention-and-context/c1.es.mp4",
+      "poster": "concepts/12-attention-and-context/c1.es.jpg",
+      "vtt": "concepts/12-attention-and-context/c1.es.vtt",
+      "duration": 120.311,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 4.904,
+          "text": "La atenci\u00f3n suena misteriosa, pero la idea es sencilla."
+        },
+        {
+          "start": 5.454,
+          "end": 7.868,
+          "text": "Es un sistema para buscar informaci\u00f3n."
+        },
+        {
+          "start": 8.868,
+          "end": 12.537,
+          "text": "Para cada token, el modelo prepara tres listas de n\u00fameros."
+        },
+        {
+          "start": 13.537,
+          "end": 15.383,
+          "text": "La primera es la consulta."
+        },
+        {
+          "start": 15.933,
+          "end": 20.008,
+          "text": "Es la pregunta que hace este token, por ejemplo: \u00bfde qui\u00e9n hablamos?"
+        },
+        {
+          "start": 21.008,
+          "end": 22.703,
+          "text": "La segunda es la clave."
+        },
+        {
+          "start": 23.253,
+          "end": 27.735,
+          "text": "Es como la etiqueta de una ficha, que dice qu\u00e9 puede ofrecer cada token."
+        },
+        {
+          "start": 28.735,
+          "end": 30.5,
+          "text": "La tercera es el valor."
+        },
+        {
+          "start": 31.05,
+          "end": 35.45,
+          "text": "Es la informaci\u00f3n que se entrega cuando la consulta y la clave encajan."
+        },
+        {
+          "start": 36.45,
+          "end": 41.581,
+          "text": "Veamos un ejemplo con esta frase: el gato se tumb\u00f3 en la alfombra porque era blanda."
+        },
+        {
+          "start": 42.581,
+          "end": 46.773,
+          "text": "Cuando el modelo llega a la palabra era, se pregunta: \u00bfqui\u00e9n era blanda?"
+        },
+        {
+          "start": 47.323,
+          "end": 51.758,
+          "text": "Su consulta se compara con las claves de todas las palabras anteriores."
+        },
+        {
+          "start": 52.308,
+          "end": 52.958,
+          "text": "Con gato."
+        },
+        {
+          "start": 53.508,
+          "end": 54.402,
+          "text": "Con alfombra."
+        },
+        {
+          "start": 54.952,
+          "end": 56.02,
+          "text": "Y con las dem\u00e1s."
+        },
+        {
+          "start": 57.02,
+          "end": 63.637,
+          "text": "Para comparar, multiplica los n\u00fameros de la consulta por los de la clave, uno a uno, y suma los resultados."
+        },
+        {
+          "start": 64.187,
+          "end": 66.626,
+          "text": "Esa cuenta se llama producto escalar."
+        },
+        {
+          "start": 67.626,
+          "end": 72.061,
+          "text": "Una puntuaci\u00f3n alta significa: presta m\u00e1s atenci\u00f3n a esa palabra."
+        },
+        {
+          "start": 73.061,
+          "end": 76.66,
+          "text": "Las puntuaciones se convierten en porcentajes que suman cien."
+        },
+        {
+          "start": 77.21,
+          "end": 82.55,
+          "text": "Y la informaci\u00f3n final es una mezcla de los valores, seg\u00fan esos porcentajes."
+        },
+        {
+          "start": 83.55,
+          "end": 91.201,
+          "text": "En esta frase, era deber\u00eda fijarse sobre todo en alfombra, porque una alfombra puede ser blanda, y un gato encaja menos."
+        },
+        {
+          "start": 92.201,
+          "end": 95.94,
+          "text": "El modelo no hace una sola b\u00fasqueda, sino varias a la vez."
+        },
+        {
+          "start": 96.49,
+          "end": 98.452,
+          "text": "A cada una la llamamos cabeza."
+        },
+        {
+          "start": 99.452,
+          "end": 102.261,
+          "text": "Una cabeza puede fijarse en la gram\u00e1tica."
+        },
+        {
+          "start": 102.811,
+          "end": 104.599,
+          "text": "Otra, en de qui\u00e9n se habla."
+        },
+        {
+          "start": 105.149,
+          "end": 107.483,
+          "text": "Otra, en la posici\u00f3n o el formato."
+        },
+        {
+          "start": 108.483,
+          "end": 110.828,
+          "text": "La atenci\u00f3n no es comprensi\u00f3n m\u00e1gica."
+        },
+        {
+          "start": 111.828,
+          "end": 117.912,
+          "text": "Es una forma aprendida de mover informaci\u00f3n \u00fatil desde las palabras anteriores hasta la palabra actual."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Una b\u00fasqueda suave",
+          "detail": "Una pregunta se compara con cada ficha; las mejores coincidencias aportan m\u00e1s."
+        },
+        {
+          "t": 8.62,
+          "title": "Tres vectores por token",
+          "detail": "Tres matrices aprendidas convierten cada vector en una consulta, una clave y un valor."
+        },
+        {
+          "t": 13.29,
+          "title": "Consulta, clave, valor",
+          "detail": "Pregunta, anuncio, contenido."
+        },
+        {
+          "t": 36.2,
+          "title": "Mirar atr\u00e1s",
+          "detail": "El token \u00b7era pregunta a cada token anterior qu\u00e9 puede ofrecer. Los posteriores quedan ocultos."
+        },
+        {
+          "t": 56.77,
+          "title": "Puntuaciones con productos escalares",
+          "detail": "Cada puntuaci\u00f3n es consulta \u00b7 clave: la prueba de alineaci\u00f3n de la lecci\u00f3n de vectores."
+        },
+        {
+          "t": 72.81,
+          "title": "Normalizar y mezclar",
+          "detail": "Softmax convierte puntuaciones en pesos; la salida es una mezcla ponderada de valores."
+        },
+        {
+          "t": 83.3,
+          "title": "\u00b7era se inclina hacia \u00b7alfombra",
+          "detail": "El peso m\u00e1s fuerte cae donde el significado encaja en la frase."
+        },
+        {
+          "t": 91.95,
+          "title": "Muchas cabezas en paralelo",
+          "detail": "Cada cabeza aprende su propio patr\u00f3n de d\u00f3nde mirar."
+        },
+        {
+          "t": 108.23,
+          "title": "El mapa de atenci\u00f3n",
+          "detail": "Cada fila son los pesos de un token sobre los tokens anteriores."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 28,
+    "title": "Why long context fills the notebook",
+    "video": "concepts/12-attention-and-context/c2.mp4",
+    "poster": "concepts/12-attention-and-context/c2.jpg",
+    "vtt": "concepts/12-attention-and-context/c2.vtt",
+    "duration": 104.345,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.744,
+        "text": "Attention also explains why long conversations are expensive."
+      },
+      {
+        "start": 6.744,
+        "end": 15.171,
+        "text": "Without any trick, every new word would force the model to recompute the keys and values of the whole conversation, from the beginning."
+      },
+      {
+        "start": 16.171,
+        "end": 22.251,
+        "text": "To avoid that, the model stores the keys and values of every word in the graphics card's memory."
+      },
+      {
+        "start": 22.801,
+        "end": 24.955,
+        "text": "That store is called the K V cache."
+      },
+      {
+        "start": 25.505,
+        "end": 27.105,
+        "text": "It is like a notebook."
+      },
+      {
+        "start": 28.105,
+        "end": 30.687,
+        "text": "Thanks to the notebook, writing is fast."
+      },
+      {
+        "start": 31.237,
+        "end": 33.477,
+        "text": "But the notebook grows with every word."
+      },
+      {
+        "start": 34.477,
+        "end": 38.018,
+        "text": "Ten thousand tokens need ten thousand sets of notes."
+      },
+      {
+        "start": 39.018,
+        "end": 44.97,
+        "text": "Two hundred fifty-six thousand tokens need two hundred fifty-six thousand sets of notes."
+      },
+      {
+        "start": 45.52,
+        "end": 48.827,
+        "text": "And that is in every layer and in every attention head."
+      },
+      {
+        "start": 49.827,
+        "end": 53.837,
+        "text": "Memory grows at roughly the same pace as the conversation."
+      },
+      {
+        "start": 54.387,
+        "end": 56.649,
+        "text": "Twice the text, twice the notebook."
+      },
+      {
+        "start": 57.649,
+        "end": 60.209,
+        "text": "The calculation tells a different story."
+      },
+      {
+        "start": 61.209,
+        "end": 66.67,
+        "text": "In the simplest version of attention, every word is compared with all the words before it."
+      },
+      {
+        "start": 67.67,
+        "end": 71.489,
+        "text": "If you double the conversation, the comparisons do not double."
+      },
+      {
+        "start": 72.039,
+        "end": 73.724,
+        "text": "They multiply by four."
+      },
+      {
+        "start": 74.724,
+        "end": 77.561,
+        "text": "Real programs use tricks to cut that cost."
+      },
+      {
+        "start": 78.111,
+        "end": 83.21,
+        "text": "For example, looking only at a window of recent words, or only at some of them."
+      },
+      {
+        "start": 83.76,
+        "end": 86.853,
+        "text": "They help a lot, but something is always given up."
+      },
+      {
+        "start": 87.853,
+        "end": 90.179,
+        "text": "A long conversation is not free."
+      },
+      {
+        "start": 91.179,
+        "end": 93.013,
+        "text": "It is a budget decision."
+      },
+      {
+        "start": 94.013,
+        "end": 99.197,
+        "text": "That is why, in the second part of the course, the notebook is the second memory wall."
+      },
+      {
+        "start": 99.747,
+        "end": 101.945,
+        "text": "The first one is the model's weights."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Without a cache",
+        "detail": "Every new token would redo the keys and values for the whole conversation."
+      },
+      {
+        "t": 15.92,
+        "title": "The KV cache",
+        "detail": "Save each token's key and value once, then reuse them every step."
+      },
+      {
+        "t": 34.23,
+        "title": "Notes for every token",
+        "detail": "Tokens \u00d7 layers \u00d7 heads \u00d7 head size \u00d7 2 \u00d7 bytes."
+      },
+      {
+        "t": 49.58,
+        "title": "Memory grows linearly",
+        "detail": "Twice the context, roughly twice the notebook."
+      },
+      {
+        "t": 57.4,
+        "title": "Compute grows faster",
+        "detail": "Full attention compares each token with all earlier ones: about N\u00b2 / 2 pairs."
+      },
+      {
+        "t": 74.47,
+        "title": "Engines fight back",
+        "detail": "Tiling, windows, sparsity and recurrent layers cut the cost; none is free."
+      },
+      {
+        "t": 87.6,
+        "title": "A budget choice",
+        "detail": "Weights and the KV cache compete for the same memory: two walls."
+      }
+    ],
+    "es": {
+      "title": "Por qu\u00e9 el contexto largo llena el cuaderno",
+      "video": "concepts/12-attention-and-context/c2.es.mp4",
+      "poster": "concepts/12-attention-and-context/c2.es.jpg",
+      "vtt": "concepts/12-attention-and-context/c2.es.vtt",
+      "duration": 106.848,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 5.74,
+          "text": "La atenci\u00f3n tambi\u00e9n explica por qu\u00e9 las conversaciones largas salen caras."
+        },
+        {
+          "start": 6.74,
+          "end": 14.228,
+          "text": "Sin ning\u00fan truco, cada palabra nueva obligar\u00eda a recalcular las claves y los valores de toda la conversaci\u00f3n, desde el principio."
+        },
+        {
+          "start": 15.228,
+          "end": 21.753,
+          "text": "Para evitarlo, el modelo guarda las claves y los valores de cada palabra en la memoria de la tarjeta gr\u00e1fica."
+        },
+        {
+          "start": 22.303,
+          "end": 24.729,
+          "text": "Ese almac\u00e9n se llama cach\u00e9 KV."
+        },
+        {
+          "start": 25.279,
+          "end": 27.195,
+          "text": "Es como un cuaderno de notas."
+        },
+        {
+          "start": 28.195,
+          "end": 30.912,
+          "text": "Gracias al cuaderno, escribir es r\u00e1pido."
+        },
+        {
+          "start": 31.462,
+          "end": 33.795,
+          "text": "Pero el cuaderno crece con cada palabra."
+        },
+        {
+          "start": 34.795,
+          "end": 38.069,
+          "text": "Diez mil tokens necesitan diez mil juegos de notas."
+        },
+        {
+          "start": 39.069,
+          "end": 45.362,
+          "text": "Doscientos cincuenta y seis mil tokens necesitan doscientos cincuenta y seis mil juegos de notas."
+        },
+        {
+          "start": 45.912,
+          "end": 49.139,
+          "text": "Y eso en cada capa y en cada cabeza de atenci\u00f3n."
+        },
+        {
+          "start": 50.139,
+          "end": 54.133,
+          "text": "La memoria crece m\u00e1s o menos al mismo ritmo que la conversaci\u00f3n."
+        },
+        {
+          "start": 54.683,
+          "end": 57.377,
+          "text": "El doble de texto, el doble de cuaderno."
+        },
+        {
+          "start": 58.377,
+          "end": 60.548,
+          "text": "El c\u00e1lculo cuenta otra historia."
+        },
+        {
+          "start": 61.548,
+          "end": 66.842,
+          "text": "En la versi\u00f3n m\u00e1s simple de la atenci\u00f3n, cada palabra se compara con todas las anteriores."
+        },
+        {
+          "start": 67.842,
+          "end": 71.766,
+          "text": "Si duplicas la conversaci\u00f3n, las comparaciones no se duplican."
+        },
+        {
+          "start": 72.316,
+          "end": 74.034,
+          "text": "Se multiplican por cuatro."
+        },
+        {
+          "start": 75.034,
+          "end": 78.784,
+          "text": "Los programas reales usan trucos para reducir ese coste."
+        },
+        {
+          "start": 79.334,
+          "end": 84.698,
+          "text": "Por ejemplo, mirar solo una ventana de palabras recientes, o mirar solo algunas."
+        },
+        {
+          "start": 85.248,
+          "end": 88.278,
+          "text": "Ayudan mucho, pero siempre se renuncia a algo."
+        },
+        {
+          "start": 89.278,
+          "end": 91.705,
+          "text": "Una conversaci\u00f3n larga no sale gratis."
+        },
+        {
+          "start": 92.705,
+          "end": 94.748,
+          "text": "Es una decisi\u00f3n de presupuesto."
+        },
+        {
+          "start": 95.748,
+          "end": 101.739,
+          "text": "Por eso, en la segunda parte del curso, el cuaderno de notas es el segundo muro de memoria."
+        },
+        {
+          "start": 102.289,
+          "end": 104.449,
+          "text": "El primero son los pesos del modelo."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Sin cach\u00e9",
+          "detail": "Cada token nuevo rehacer\u00eda las claves y valores de toda la conversaci\u00f3n."
+        },
+        {
+          "t": 14.98,
+          "title": "La cach\u00e9 KV",
+          "detail": "Guarda la clave y el valor de cada token una vez y re\u00fasalos en cada paso."
+        },
+        {
+          "t": 34.55,
+          "title": "Notas para cada token",
+          "detail": "Tokens \u00d7 capas \u00d7 cabezas \u00d7 tama\u00f1o de cabeza \u00d7 2 \u00d7 bytes."
+        },
+        {
+          "t": 49.89,
+          "title": "La memoria crece en l\u00ednea recta",
+          "detail": "El doble de contexto, m\u00e1s o menos el doble de cuaderno."
+        },
+        {
+          "t": 58.13,
+          "title": "El c\u00e1lculo crece m\u00e1s r\u00e1pido",
+          "detail": "La atenci\u00f3n completa compara cada token con todos los anteriores: unos N\u00b2 / 2 pares."
+        },
+        {
+          "t": 74.78,
+          "title": "Los motores responden",
+          "detail": "Mosaicos, ventanas, dispersi\u00f3n y capas recurrentes bajan el coste; ninguno es gratis."
+        },
+        {
+          "t": 89.03,
+          "title": "Una decisi\u00f3n de presupuesto",
+          "detail": "Los pesos y la cach\u00e9 KV compiten por la misma memoria: dos muros."
+        }
+      ]
+    }
+  }
+]

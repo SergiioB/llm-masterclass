@@ -1,0 +1,540 @@
+[
+  {
+    "k": 1,
+    "scene": 31,
+    "title": "The serving path after you press Enter",
+    "video": "concepts/14-serving-end-to-end/c1.mp4",
+    "poster": "concepts/14-serving-end-to-end/c1.jpg",
+    "vtt": "concepts/14-serving-end-to-end/c1.vtt",
+    "duration": 82.82,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 3.504,
+        "text": "Now press Enter in a real chat app."
+      },
+      {
+        "start": 4.504,
+        "end": 10.605,
+        "text": "First, the app packs up your message, the earlier conversation, the chosen model, and a few settings."
+      },
+      {
+        "start": 11.155,
+        "end": 13.971,
+        "text": "All of that travels together in one request."
+      },
+      {
+        "start": 14.971,
+        "end": 23.483,
+        "text": "A program on the server checks it, puts it in the format the model expects, cuts it into tokens, and places it in a waiting line."
+      },
+      {
+        "start": 24.483,
+        "end": 27.811,
+        "text": "Then the graphics card reads your whole message at once."
+      },
+      {
+        "start": 28.361,
+        "end": 30.644,
+        "text": "This reading phase is called prefill."
+      },
+      {
+        "start": 31.194,
+        "end": 36.335,
+        "text": "When it finishes, it fills the notebook and produces the first word of the answer."
+      },
+      {
+        "start": 37.335,
+        "end": 42.562,
+        "text": "The time you wait until you see that first word has a name: time to first token."
+      },
+      {
+        "start": 43.562,
+        "end": 46.229,
+        "text": "After reading, the writing phase begins."
+      },
+      {
+        "start": 46.779,
+        "end": 48.315,
+        "text": "It is called decoding."
+      },
+      {
+        "start": 49.315,
+        "end": 57.251,
+        "text": "At every step, the model reads its weights, checks the notebook, picks a word, sends it to you, and writes it down in the notebook."
+      },
+      {
+        "start": 57.801,
+        "end": 59.358,
+        "text": "And then it starts again."
+      },
+      {
+        "start": 60.358,
+        "end": 63.537,
+        "text": "Writing speed is measured in tokens per second."
+      },
+      {
+        "start": 64.537,
+        "end": 67.225,
+        "text": "Reading and writing are two different speeds."
+      },
+      {
+        "start": 68.225,
+        "end": 72.342,
+        "text": "A system can read fast and write slowly, or the other way around."
+      },
+      {
+        "start": 73.342,
+        "end": 75.411,
+        "text": "Serving well means watching both."
+      },
+      {
+        "start": 75.961,
+        "end": 80.42,
+        "text": "And also memory, stability, and how long a conversation it accepts."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "The client packs a request",
+        "detail": "Message, history, model choice and sampling settings travel together."
+      },
+      {
+        "t": 14.72,
+        "title": "The API server",
+        "detail": "Validate, apply the chat template, tokenize, and wait in the scheduler queue."
+      },
+      {
+        "t": 24.23,
+        "title": "Prefill",
+        "detail": "The GPU reads the whole prompt in parallel, fills the KV cache, makes token one."
+      },
+      {
+        "t": 37.09,
+        "title": "Time to first token",
+        "detail": "TTFT = queue + prefill: everything before the first visible word."
+      },
+      {
+        "t": 43.31,
+        "title": "The decode loop",
+        "detail": "Read weights, read the notebook, sample, stream, append. One token per lap."
+      },
+      {
+        "t": 64.29,
+        "title": "Two clocks, more numbers",
+        "detail": "Prefill speed and decode speed are separate claims, with memory and context."
+      }
+    ],
+    "es": {
+      "title": "El camino del servidor despu\u00e9s de pulsar Enter",
+      "video": "concepts/14-serving-end-to-end/c1.es.mp4",
+      "poster": "concepts/14-serving-end-to-end/c1.es.jpg",
+      "vtt": "concepts/14-serving-end-to-end/c1.es.vtt",
+      "duration": 86.153,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 4.323,
+          "text": "Ahora pulsa Enter en una aplicaci\u00f3n de chat real."
+        },
+        {
+          "start": 5.323,
+          "end": 12.44,
+          "text": "Primero, la aplicaci\u00f3n empaqueta tu mensaje, la conversaci\u00f3n anterior, el modelo elegido y algunos ajustes."
+        },
+        {
+          "start": 12.99,
+          "end": 15.718,
+          "text": "Todo eso viaja junto en una petici\u00f3n."
+        },
+        {
+          "start": 16.718,
+          "end": 24.567,
+          "text": "Un programa en el servidor la revisa, le da el formato que espera el modelo, la corta en tokens, y la pone en una cola de espera."
+        },
+        {
+          "start": 25.567,
+          "end": 29.212,
+          "text": "Despu\u00e9s, la tarjeta gr\u00e1fica lee todo tu mensaje de golpe."
+        },
+        {
+          "start": 29.762,
+          "end": 32.27,
+          "text": "Esta fase de lectura se llama prefill."
+        },
+        {
+          "start": 32.82,
+          "end": 38.056,
+          "text": "Al terminarla, llena el cuaderno de notas y produce la primera palabra de la respuesta."
+        },
+        {
+          "start": 39.056,
+          "end": 44.362,
+          "text": "El tiempo que esperas hasta ver esa primera palabra tiene nombre: tiempo hasta el primer token."
+        },
+        {
+          "start": 45.362,
+          "end": 48.369,
+          "text": "Tras la lectura, empieza la fase de escritura."
+        },
+        {
+          "start": 48.919,
+          "end": 50.684,
+          "text": "Se llama decodificaci\u00f3n."
+        },
+        {
+          "start": 51.684,
+          "end": 59.451,
+          "text": "En cada paso, el modelo lee sus pesos, consulta el cuaderno, elige una palabra, te la env\u00eda, y la apunta en el cuaderno."
+        },
+        {
+          "start": 60.001,
+          "end": 61.173,
+          "text": "Y vuelta a empezar."
+        },
+        {
+          "start": 62.173,
+          "end": 65.505,
+          "text": "La velocidad de escritura se mide en tokens por segundo."
+        },
+        {
+          "start": 66.505,
+          "end": 69.837,
+          "text": "Leer y escribir son dos velocidades distintas."
+        },
+        {
+          "start": 70.837,
+          "end": 74.889,
+          "text": "Un sistema puede leer r\u00e1pido y escribir lento, o al rev\u00e9s."
+        },
+        {
+          "start": 75.889,
+          "end": 78.467,
+          "text": "Servir bien significa vigilar las dos."
+        },
+        {
+          "start": 79.017,
+          "end": 83.754,
+          "text": "Y tambi\u00e9n la memoria, la estabilidad y la longitud de conversaci\u00f3n que se admite."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "El cliente prepara una petici\u00f3n",
+          "detail": "Mensaje, historial, modelo y ajustes de muestreo viajan juntos."
+        },
+        {
+          "t": 16.47,
+          "title": "El servidor API",
+          "detail": "Validar, aplicar la plantilla de chat, tokenizar y esperar en la cola del planificador."
+        },
+        {
+          "t": 25.32,
+          "title": "Prefill",
+          "detail": "La GPU lee todo el prompt en paralelo, llena la cach\u00e9 KV y genera el primer token."
+        },
+        {
+          "t": 38.81,
+          "title": "Tiempo hasta el primer token",
+          "detail": "TTFT = cola + prefill: todo lo que pasa antes de la primera palabra visible."
+        },
+        {
+          "t": 45.11,
+          "title": "El bucle de decodificaci\u00f3n",
+          "detail": "Leer pesos, leer el cuaderno, muestrear, enviar, a\u00f1adir. Un token por vuelta."
+        },
+        {
+          "t": 66.25,
+          "title": "Dos relojes, m\u00e1s cifras",
+          "detail": "La velocidad de prefill y la de decodificaci\u00f3n son cifras distintas, junto a memoria y contexto."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 32,
+    "title": "Batching many users without hiding latency",
+    "video": "concepts/14-serving-end-to-end/c2.mp4",
+    "poster": "concepts/14-serving-end-to-end/c2.jpg",
+    "vtt": "concepts/14-serving-end-to-end/c2.vtt",
+    "duration": 86.162,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.363,
+        "text": "When it writes for a single person, the graphics card spends almost all its time waiting."
+      },
+      {
+        "start": 6.913,
+        "end": 9.409,
+        "text": "It waits for the weights to arrive from memory."
+      },
+      {
+        "start": 9.959,
+        "end": 12.711,
+        "text": "Its calculation units sit nearly idle."
+      },
+      {
+        "start": 13.711,
+        "end": 16.335,
+        "text": "Grouping several users attacks that waste."
+      },
+      {
+        "start": 17.335,
+        "end": 24.353,
+        "text": "If eight people need a word at the same time, the server reads the weights only once, and uses them for all eight."
+      },
+      {
+        "start": 25.353,
+        "end": 31.22,
+        "text": "That gets more total work done per second, because the same data feeds more calculation."
+      },
+      {
+        "start": 32.22,
+        "end": 33.884,
+        "text": "But grouping is not free."
+      },
+      {
+        "start": 34.884,
+        "end": 37.039,
+        "text": "Requests arrive at different times."
+      },
+      {
+        "start": 37.589,
+        "end": 39.402,
+        "text": "Some are long, others short."
+      },
+      {
+        "start": 39.952,
+        "end": 42.043,
+        "text": "And they finish at different times."
+      },
+      {
+        "start": 43.043,
+        "end": 48.163,
+        "text": "The server has to decide: do I wait to gather more people, or do I start now?"
+      },
+      {
+        "start": 49.163,
+        "end": 53.173,
+        "text": "Waiting improves the total work, but each person waits longer."
+      },
+      {
+        "start": 54.173,
+        "end": 57.032,
+        "text": "Also, every user needs their own notebook."
+      },
+      {
+        "start": 57.582,
+        "end": 61.465,
+        "text": "More users means less free memory for long conversations."
+      },
+      {
+        "start": 62.465,
+        "end": 70.614,
+        "text": "One technique helps a lot: let whoever finishes leave, and let new people join, at every step, without stopping the others."
+      },
+      {
+        "start": 71.614,
+        "end": 74.131,
+        "text": "The right group size depends on the goal."
+      },
+      {
+        "start": 74.681,
+        "end": 77.177,
+        "text": "Do you want the most total work for many people?"
+      },
+      {
+        "start": 77.727,
+        "end": 79.797,
+        "text": "Or the shortest wait for just one?"
+      },
+      {
+        "start": 80.797,
+        "end": 83.762,
+        "text": "Those are two different goals, with different settings."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "One user leaves math idle",
+        "detail": "Decode spends its time fetching weights; the math units wait."
+      },
+      {
+        "t": 13.46,
+        "title": "Batching shares the fetch",
+        "detail": "Fetch each weight once, apply it to many users' rows."
+      },
+      {
+        "t": 31.97,
+        "title": "Real traffic is messy",
+        "detail": "Arrivals, prompt sizes and answer lengths all differ."
+      },
+      {
+        "t": 48.91,
+        "title": "Wait or run now?",
+        "detail": "Waiting builds bigger batches but adds delay for each user."
+      },
+      {
+        "t": 53.92,
+        "title": "Memory pressure",
+        "detail": "Every extra user needs their own KV cache."
+      },
+      {
+        "t": 62.22,
+        "title": "Continuous batching",
+        "detail": "Requests join and leave at every step instead of in fixed groups."
+      },
+      {
+        "t": 71.36,
+        "title": "Pick a goal",
+        "detail": "Fleet throughput and single-user latency need different tuning."
+      }
+    ],
+    "es": {
+      "title": "Agrupar usuarios sin esconder la latencia",
+      "video": "concepts/14-serving-end-to-end/c2.es.mp4",
+      "poster": "concepts/14-serving-end-to-end/c2.es.jpg",
+      "vtt": "concepts/14-serving-end-to-end/c2.es.vtt",
+      "duration": 90.792,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 6.761,
+          "text": "Cuando escribe para una sola persona, la tarjeta gr\u00e1fica pasa casi todo el tiempo esperando."
+        },
+        {
+          "start": 7.311,
+          "end": 9.877,
+          "text": "Espera a que lleguen los pesos desde la memoria."
+        },
+        {
+          "start": 10.427,
+          "end": 13.388,
+          "text": "Sus unidades de c\u00e1lculo se quedan casi paradas."
+        },
+        {
+          "start": 14.388,
+          "end": 17.685,
+          "text": "Agrupar a varios usuarios ataca ese desperdicio."
+        },
+        {
+          "start": 18.685,
+          "end": 25.79,
+          "text": "Si ocho personas necesitan una palabra a la vez, el servidor lee los pesos una sola vez, y los usa para las ocho."
+        },
+        {
+          "start": 26.79,
+          "end": 32.212,
+          "text": "As\u00ed sale m\u00e1s trabajo total por segundo, porque los mismos datos alimentan m\u00e1s c\u00e1lculo."
+        },
+        {
+          "start": 33.212,
+          "end": 34.907,
+          "text": "Pero agrupar no es gratis."
+        },
+        {
+          "start": 35.907,
+          "end": 38.891,
+          "text": "Las peticiones llegan en momentos distintos."
+        },
+        {
+          "start": 39.441,
+          "end": 41.658,
+          "text": "Unas son largas, otras cortas."
+        },
+        {
+          "start": 42.208,
+          "end": 44.379,
+          "text": "Y terminan en momentos distintos."
+        },
+        {
+          "start": 45.379,
+          "end": 50.0,
+          "text": "El servidor tiene que decidir: \u00bfespero a juntar m\u00e1s gente, o empiezo ya?"
+        },
+        {
+          "start": 51.0,
+          "end": 55.052,
+          "text": "Esperar mejora el trabajo total, pero cada persona espera m\u00e1s."
+        },
+        {
+          "start": 56.052,
+          "end": 59.86,
+          "text": "Adem\u00e1s, cada usuario necesita su propio cuaderno de notas."
+        },
+        {
+          "start": 60.41,
+          "end": 64.729,
+          "text": "M\u00e1s usuarios significa menos memoria libre para conversaciones largas."
+        },
+        {
+          "start": 65.729,
+          "end": 73.043,
+          "text": "Una t\u00e9cnica ayuda mucho: dejar que quien termina salga, y que entre gente nueva, en cada paso, sin parar a los dem\u00e1s."
+        },
+        {
+          "start": 74.043,
+          "end": 77.05,
+          "text": "El tama\u00f1o de grupo correcto depende del objetivo."
+        },
+        {
+          "start": 77.6,
+          "end": 80.99,
+          "text": "\u00bfQuieres el m\u00e1ximo trabajo total para muchas personas?"
+        },
+        {
+          "start": 81.54,
+          "end": 83.793,
+          "text": "\u00bfO la espera m\u00e1s corta para una sola?"
+        },
+        {
+          "start": 84.793,
+          "end": 88.392,
+          "text": "Son dos objetivos distintos, con ajustes distintos."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Un solo usuario deja el c\u00e1lculo ocioso",
+          "detail": "La decodificaci\u00f3n pasa el tiempo trayendo pesos; las unidades de c\u00e1lculo esperan."
+        },
+        {
+          "t": 14.14,
+          "title": "El batching comparte la lectura",
+          "detail": "Trae cada peso una vez y apl\u00edcalo a las filas de muchos usuarios."
+        },
+        {
+          "t": 32.96,
+          "title": "El tr\u00e1fico real es desordenado",
+          "detail": "Llegadas, tama\u00f1os de prompt y longitudes de respuesta var\u00edan."
+        },
+        {
+          "t": 50.75,
+          "title": "\u00bfEsperar o ejecutar ya?",
+          "detail": "Esperar forma lotes mayores pero a\u00f1ade retraso a cada usuario."
+        },
+        {
+          "t": 55.8,
+          "title": "Presi\u00f3n de memoria",
+          "detail": "Cada usuario extra necesita su propia cach\u00e9 KV."
+        },
+        {
+          "t": 65.48,
+          "title": "Batching continuo",
+          "detail": "Las peticiones entran y salen en cada paso, no en grupos fijos."
+        },
+        {
+          "t": 73.79,
+          "title": "Elige un objetivo",
+          "detail": "El rendimiento total y la latencia de un usuario requieren ajustes distintos."
+        }
+      ]
+    }
+  }
+]

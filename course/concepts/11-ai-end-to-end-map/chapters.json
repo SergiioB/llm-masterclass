@@ -1,0 +1,925 @@
+[
+  {
+    "k": 1,
+    "scene": 25,
+    "title": "The complete prompt-to-answer pipeline",
+    "video": "concepts/11-ai-end-to-end-map/c1.mp4",
+    "poster": "concepts/11-ai-end-to-end-map/c1.jpg",
+    "vtt": "concepts/11-ai-end-to-end-map/c1.vtt",
+    "duration": 147.21,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.936,
+        "text": "Let's follow, without hurrying, one complete trip inside an AI chat."
+      },
+      {
+        "start": 6.486,
+        "end": 10.689,
+        "text": "Before we talk about tricks and speed, it helps to see the whole road."
+      },
+      {
+        "start": 11.689,
+        "end": 14.803,
+        "text": "It all starts when you type a sentence and press Enter."
+      },
+      {
+        "start": 15.803,
+        "end": 18.534,
+        "text": "The first step is not intelligent at all."
+      },
+      {
+        "start": 19.534,
+        "end": 21.177,
+        "text": "It is pure bookkeeping."
+      },
+      {
+        "start": 21.727,
+        "end": 25.78,
+        "text": "The computer only sees characters, and every character is a number."
+      },
+      {
+        "start": 26.78,
+        "end": 31.004,
+        "text": "A program called a tokenizer cuts your text into small pieces."
+      },
+      {
+        "start": 31.554,
+        "end": 33.389,
+        "text": "We call each piece a token."
+      },
+      {
+        "start": 34.389,
+        "end": 36.778,
+        "text": "Sometimes a token is a whole word."
+      },
+      {
+        "start": 37.328,
+        "end": 41.275,
+        "text": "Sometimes it is half a word, a punctuation mark, or a space."
+      },
+      {
+        "start": 42.275,
+        "end": 46.029,
+        "text": "Each token has an ID number, like a membership number."
+      },
+      {
+        "start": 46.579,
+        "end": 49.63,
+        "text": "So your sentence becomes a short list of numbers."
+      },
+      {
+        "start": 50.63,
+        "end": 53.361,
+        "text": "That ID number says nothing about meaning."
+      },
+      {
+        "start": 53.911,
+        "end": 58.519,
+        "text": "So a table swaps each number for a longer list of numbers, called a vector."
+      },
+      {
+        "start": 59.069,
+        "end": 61.415,
+        "text": "That list does hold clues about meaning."
+      },
+      {
+        "start": 62.415,
+        "end": 64.826,
+        "text": "Those vectors enter a stack of layers."
+      },
+      {
+        "start": 65.376,
+        "end": 71.563,
+        "text": "Each layer is one stage of calculation, and the model has many of them, one on top of another."
+      },
+      {
+        "start": 72.563,
+        "end": 74.611,
+        "text": "Two things happen in every layer."
+      },
+      {
+        "start": 75.161,
+        "end": 79.705,
+        "text": "First, each token looks at the earlier words to understand the context."
+      },
+      {
+        "start": 80.255,
+        "end": 81.855,
+        "text": "That is called attention."
+      },
+      {
+        "start": 82.405,
+        "end": 86.074,
+        "text": "Then a small calculator adjusts each token on its own."
+      },
+      {
+        "start": 87.074,
+        "end": 91.917,
+        "text": "After the last layer, the model gives a score to every word that could come next."
+      },
+      {
+        "start": 92.917,
+        "end": 94.538,
+        "text": "Those scores are still raw."
+      },
+      {
+        "start": 95.088,
+        "end": 96.624,
+        "text": "They are called logits."
+      },
+      {
+        "start": 97.624,
+        "end": 101.635,
+        "text": "A calculation called softmax turns them into percentages."
+      },
+      {
+        "start": 102.185,
+        "end": 104.531,
+        "text": "Together, they add up to one hundred."
+      },
+      {
+        "start": 105.531,
+        "end": 108.07,
+        "text": "Then one single word has to be chosen."
+      },
+      {
+        "start": 109.07,
+        "end": 113.358,
+        "text": "The simplest way is to always pick the one with the highest percentage."
+      },
+      {
+        "start": 114.358,
+        "end": 119.883,
+        "text": "You can also add a little controlled randomness, so the answers are not always the same."
+      },
+      {
+        "start": 120.433,
+        "end": 123.761,
+        "text": "That is what the temperature and top p settings are for."
+      },
+      {
+        "start": 124.761,
+        "end": 129.625,
+        "text": "The chosen word is added to the text, and the whole trip repeats for the next word."
+      },
+      {
+        "start": 130.625,
+        "end": 132.332,
+        "text": "That is the complete road."
+      },
+      {
+        "start": 132.882,
+        "end": 134.482,
+        "text": "From text to tokens."
+      },
+      {
+        "start": 135.032,
+        "end": 136.803,
+        "text": "From tokens to vectors."
+      },
+      {
+        "start": 137.353,
+        "end": 139.23,
+        "text": "From vectors through the layers."
+      },
+      {
+        "start": 139.78,
+        "end": 141.849,
+        "text": "From the layers to percentages."
+      },
+      {
+        "start": 142.399,
+        "end": 144.81,
+        "text": "And from percentages to one new word."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "One complete trip",
+        "detail": "Seven stages turn your text into the next token. Watch the data change shape."
+      },
+      {
+        "t": 11.44,
+        "title": "Step 0: characters",
+        "detail": "Pressing Enter sends plain characters. A computer stores each one as a number code."
+      },
+      {
+        "t": 26.53,
+        "title": "Step 1: tokenizer",
+        "detail": "Text is cut into learned pieces: whole words, word parts, spaces, punctuation."
+      },
+      {
+        "t": 42.02,
+        "title": "Token IDs",
+        "detail": "Each piece is looked up in a fixed vocabulary table and replaced by its integer ID."
+      },
+      {
+        "t": 50.38,
+        "title": "Step 2: embeddings",
+        "detail": "Each ID selects one row of a learned table: a vector of thousands of numbers."
+      },
+      {
+        "t": 62.16,
+        "title": "Step 3: transformer layers",
+        "detail": "Every layer: attention looks back at earlier tokens, feed-forward transforms each token."
+      },
+      {
+        "t": 86.82,
+        "title": "Step 4: logits",
+        "detail": "The last token's final vector is scored against every vocabulary piece."
+      },
+      {
+        "t": 97.37,
+        "title": "Step 5: softmax",
+        "detail": "exp( ) makes scores positive; dividing by the sum makes them add to 1."
+      },
+      {
+        "t": 105.28,
+        "title": "Step 6: sampler",
+        "detail": "Greedy takes the top slice. Temperature reshapes the row; top-p trims the tail."
+      },
+      {
+        "t": 124.51,
+        "title": "The generation loop",
+        "detail": "The chosen token joins the text, and the whole pass runs again for the next one."
+      },
+      {
+        "t": 130.38,
+        "title": "The whole shape",
+        "detail": "Text, tokens, IDs, vectors, layers, probabilities, one token, repeat."
+      }
+    ],
+    "es": {
+      "title": "El recorrido completo, de la pregunta a la respuesta",
+      "video": "concepts/11-ai-end-to-end-map/c1.es.mp4",
+      "poster": "concepts/11-ai-end-to-end-map/c1.es.jpg",
+      "vtt": "concepts/11-ai-end-to-end-map/c1.es.vtt",
+      "duration": 155.729,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 6.842,
+          "text": "Vamos a seguir, sin prisa, un viaje completo dentro de un chat con inteligencia artificial."
+        },
+        {
+          "start": 7.392,
+          "end": 11.827,
+          "text": "Antes de hablar de trucos y de velocidad, conviene ver el camino entero."
+        },
+        {
+          "start": 12.827,
+          "end": 16.287,
+          "text": "Todo empieza cuando escribes una frase y pulsas Enter."
+        },
+        {
+          "start": 17.287,
+          "end": 19.958,
+          "text": "El primer paso no tiene nada de inteligente."
+        },
+        {
+          "start": 20.958,
+          "end": 22.641,
+          "text": "Es pura contabilidad."
+        },
+        {
+          "start": 23.191,
+          "end": 26.848,
+          "text": "El ordenador solo ve letras, y cada letra es un n\u00famero."
+        },
+        {
+          "start": 27.848,
+          "end": 31.691,
+          "text": "Un programa llamado tokenizador corta tu texto en trocitos."
+        },
+        {
+          "start": 32.241,
+          "end": 34.586,
+          "text": "A cada trocito lo llamamos token."
+        },
+        {
+          "start": 35.586,
+          "end": 37.943,
+          "text": "A veces un token es una palabra entera."
+        },
+        {
+          "start": 38.493,
+          "end": 42.858,
+          "text": "A veces es media palabra, un signo de puntuaci\u00f3n o un espacio."
+        },
+        {
+          "start": 43.858,
+          "end": 48.131,
+          "text": "Cada token tiene un n\u00famero de identificaci\u00f3n, como un n\u00famero de socio."
+        },
+        {
+          "start": 48.681,
+          "end": 52.384,
+          "text": "As\u00ed, tu frase se convierte en una lista corta de n\u00fameros."
+        },
+        {
+          "start": 53.384,
+          "end": 56.484,
+          "text": "Ese n\u00famero de socio no dice nada del significado."
+        },
+        {
+          "start": 57.034,
+          "end": 62.491,
+          "text": "Por eso, una tabla cambia cada n\u00famero por una lista m\u00e1s larga de n\u00fameros, llamada vector."
+        },
+        {
+          "start": 63.041,
+          "end": 65.909,
+          "text": "Esa lista s\u00ed guarda pistas sobre el significado."
+        },
+        {
+          "start": 66.909,
+          "end": 69.695,
+          "text": "Esos vectores entran en una pila de capas."
+        },
+        {
+          "start": 70.245,
+          "end": 75.388,
+          "text": "Cada capa es una etapa de c\u00e1lculo, y el modelo tiene muchas, una encima de otra."
+        },
+        {
+          "start": 76.388,
+          "end": 78.548,
+          "text": "En cada capa pasan dos cosas."
+        },
+        {
+          "start": 79.098,
+          "end": 83.544,
+          "text": "Primero, cada token mira a las palabras anteriores para entender el contexto."
+        },
+        {
+          "start": 84.094,
+          "end": 85.906,
+          "text": "Eso se llama atenci\u00f3n."
+        },
+        {
+          "start": 86.456,
+          "end": 90.554,
+          "text": "Despu\u00e9s, una peque\u00f1a calculadora retoca cada token por separado."
+        },
+        {
+          "start": 91.554,
+          "end": 98.288,
+          "text": "Al salir de la \u00faltima capa, el modelo da una puntuaci\u00f3n a cada palabra posible que podr\u00eda venir despu\u00e9s."
+        },
+        {
+          "start": 99.288,
+          "end": 102.004,
+          "text": "Esas puntuaciones todav\u00eda est\u00e1n en bruto."
+        },
+        {
+          "start": 102.554,
+          "end": 103.901,
+          "text": "Se llaman logits."
+        },
+        {
+          "start": 104.901,
+          "end": 108.558,
+          "text": "Una cuenta llamada softmax las convierte en porcentajes."
+        },
+        {
+          "start": 109.108,
+          "end": 110.885,
+          "text": "Al final, todos suman cien."
+        },
+        {
+          "start": 111.885,
+          "end": 114.427,
+          "text": "Luego hay que elegir una sola palabra."
+        },
+        {
+          "start": 115.427,
+          "end": 119.874,
+          "text": "La forma m\u00e1s simple es elegir siempre la que tiene el porcentaje m\u00e1s alto."
+        },
+        {
+          "start": 120.874,
+          "end": 126.795,
+          "text": "Tambi\u00e9n se puede a\u00f1adir un poco de azar controlado, para que las respuestas no sean siempre iguales."
+        },
+        {
+          "start": 127.345,
+          "end": 130.631,
+          "text": "Para eso sirven los ajustes de temperatura y top p."
+        },
+        {
+          "start": 131.631,
+          "end": 137.238,
+          "text": "La palabra elegida se a\u00f1ade al texto, y todo el viaje se repite para la siguiente palabra."
+        },
+        {
+          "start": 138.238,
+          "end": 140.142,
+          "text": "Ese es el camino completo."
+        },
+        {
+          "start": 140.692,
+          "end": 142.41,
+          "text": "Del texto a los tokens."
+        },
+        {
+          "start": 142.96,
+          "end": 144.83,
+          "text": "De los tokens a los vectores."
+        },
+        {
+          "start": 145.38,
+          "end": 147.156,
+          "text": "De los vectores a las capas."
+        },
+        {
+          "start": 147.706,
+          "end": 149.819,
+          "text": "De las capas a los porcentajes."
+        },
+        {
+          "start": 150.369,
+          "end": 153.33,
+          "text": "Y de los porcentajes a una sola palabra nueva."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Un viaje completo",
+          "detail": "Siete etapas convierten tu texto en el siguiente token. Mira c\u00f3mo cambia la forma de los datos."
+        },
+        {
+          "t": 12.58,
+          "title": "Paso 0: caracteres",
+          "detail": "Al pulsar Enter se env\u00edan caracteres. El ordenador guarda cada uno como un c\u00f3digo num\u00e9rico."
+        },
+        {
+          "t": 27.6,
+          "title": "Paso 1: tokenizador",
+          "detail": "El texto se corta en piezas aprendidas: palabras, trozos de palabra, espacios, puntuaci\u00f3n."
+        },
+        {
+          "t": 43.61,
+          "title": "IDs de token",
+          "detail": "Cada pieza se busca en una tabla de vocabulario fija y se cambia por su ID entero."
+        },
+        {
+          "t": 53.13,
+          "title": "Paso 2: embeddings",
+          "detail": "Cada ID elige una fila de una tabla aprendida: un vector de miles de n\u00fameros."
+        },
+        {
+          "t": 66.66,
+          "title": "Paso 3: capas transformer",
+          "detail": "En cada capa, la atenci\u00f3n mira tokens anteriores y la red feed-forward transforma cada token."
+        },
+        {
+          "t": 91.3,
+          "title": "Paso 4: logits",
+          "detail": "El vector final del \u00faltimo token se punt\u00faa contra cada pieza del vocabulario."
+        },
+        {
+          "t": 104.65,
+          "title": "Paso 5: softmax",
+          "detail": "exp( ) vuelve positivas las puntuaciones; al dividir por la suma, suman 1."
+        },
+        {
+          "t": 111.64,
+          "title": "Paso 6: muestreo",
+          "detail": "Greedy toma la porci\u00f3n mayor. La temperatura reforma la fila; top-p recorta la cola."
+        },
+        {
+          "t": 131.38,
+          "title": "El bucle de generaci\u00f3n",
+          "detail": "El token elegido se une al texto y todo el recorrido se repite para el siguiente."
+        },
+        {
+          "t": 137.99,
+          "title": "La forma completa",
+          "detail": "Texto, tokens, IDs, vectores, capas, probabilidades, un token, repetir."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 26,
+    "title": "Training vs inference: what changes and what stays frozen",
+    "video": "concepts/11-ai-end-to-end-map/c2.mp4",
+    "poster": "concepts/11-ai-end-to-end-map/c2.jpg",
+    "vtt": "concepts/11-ai-end-to-end-map/c2.vtt",
+    "duration": 128.475,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.829,
+        "text": "Now let's separate two words that often get mixed up: training and inference."
+      },
+      {
+        "start": 6.829,
+        "end": 9.453,
+        "text": "The model is made of billions of numbers."
+      },
+      {
+        "start": 10.003,
+        "end": 11.326,
+        "text": "We call them weights."
+      },
+      {
+        "start": 11.876,
+        "end": 13.561,
+        "text": "Think of them as knobs."
+      },
+      {
+        "start": 14.111,
+        "end": 17.055,
+        "text": "Training is the process that sets those knobs."
+      },
+      {
+        "start": 18.055,
+        "end": 20.487,
+        "text": "Inference is using the finished model."
+      },
+      {
+        "start": 21.037,
+        "end": 23.768,
+        "text": "It is what happens every time you chat with it."
+      },
+      {
+        "start": 24.768,
+        "end": 29.355,
+        "text": "During training, the model reads an example and tries to guess the next word."
+      },
+      {
+        "start": 29.905,
+        "end": 32.763,
+        "text": "Then its guess is compared with the correct word."
+      },
+      {
+        "start": 33.313,
+        "end": 35.041,
+        "text": "The difference is the error."
+      },
+      {
+        "start": 36.041,
+        "end": 38.879,
+        "text": "That error travels backward through the whole model."
+      },
+      {
+        "start": 39.429,
+        "end": 44.485,
+        "text": "And every knob turns a tiny bit, in the direction that makes the error smaller."
+      },
+      {
+        "start": 45.485,
+        "end": 48.002,
+        "text": "This repeats over billions of examples."
+      },
+      {
+        "start": 48.552,
+        "end": 52.285,
+        "text": "Little by little, the knobs settle into useful positions."
+      },
+      {
+        "start": 53.285,
+        "end": 56.891,
+        "text": "During inference, on the other hand, the knobs are frozen."
+      },
+      {
+        "start": 57.891,
+        "end": 60.28,
+        "text": "While you chat, the model learns nothing."
+      },
+      {
+        "start": 60.83,
+        "end": 62.537,
+        "text": "Its weights do not change."
+      },
+      {
+        "start": 63.537,
+        "end": 65.819,
+        "text": "What does change is temporary data."
+      },
+      {
+        "start": 66.369,
+        "end": 70.828,
+        "text": "For example, the numbers flowing through the model while it reads your sentence."
+      },
+      {
+        "start": 71.378,
+        "end": 73.085,
+        "text": "We call them activations."
+      },
+      {
+        "start": 73.635,
+        "end": 75.619,
+        "text": "A notebook also changes."
+      },
+      {
+        "start": 76.169,
+        "end": 81.225,
+        "text": "It is called the K V cache, and it is where the model keeps what it has already read."
+      },
+      {
+        "start": 82.225,
+        "end": 83.505,
+        "text": "A picture helps."
+      },
+      {
+        "start": 84.055,
+        "end": 85.569,
+        "text": "The weights are the machine."
+      },
+      {
+        "start": 86.119,
+        "end": 90.002,
+        "text": "The activations are the electricity running through it right now."
+      },
+      {
+        "start": 91.002,
+        "end": 94.97,
+        "text": "This difference matters a lot when you want to make a model faster."
+      },
+      {
+        "start": 95.97,
+        "end": 100.749,
+        "text": "Quantization stores each weight with fewer digits, like rounding a number."
+      },
+      {
+        "start": 101.299,
+        "end": 104.755,
+        "text": "The machine then takes less memory and is read faster."
+      },
+      {
+        "start": 105.755,
+        "end": 110.192,
+        "text": "Compressing the K V cache makes the conversation's notebook smaller."
+      },
+      {
+        "start": 111.192,
+        "end": 117.699,
+        "text": "And a faster kernel is a small graphics card program that does the same calculation, with less waste."
+      },
+      {
+        "start": 118.699,
+        "end": 120.555,
+        "text": "These are three different levers."
+      },
+      {
+        "start": 121.105,
+        "end": 126.075,
+        "text": "And each one needs its own test, to check that the model still answers correctly."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Two different jobs",
+        "detail": "Training sets the weights. Inference uses them, unchanged."
+      },
+      {
+        "t": 24.52,
+        "title": "Predict, then compare",
+        "detail": "The model guesses the next token; the gap to the right answer is the error."
+      },
+      {
+        "t": 35.79,
+        "title": "The error flows backward",
+        "detail": "Backpropagation sends the error back and nudges every weight a little."
+      },
+      {
+        "t": 45.23,
+        "title": "Repeat at enormous scale",
+        "detail": "Billions to trillions of tokens slowly push the error down."
+      },
+      {
+        "t": 53.03,
+        "title": "Inference: frozen weights",
+        "detail": "Chatting does not change the model. The fingerprint stays identical."
+      },
+      {
+        "t": 63.29,
+        "title": "What does change",
+        "detail": "Activations, attention scores and the KV cache: temporary, per conversation."
+      },
+      {
+        "t": 90.75,
+        "title": "Three different levers",
+        "detail": "Each optimization touches a different part of the system."
+      },
+      {
+        "t": 118.45,
+        "title": "Each lever, its own check",
+        "detail": "A speedup is only real once its specific correctness test passes."
+      }
+    ],
+    "es": {
+      "title": "Entrenamiento e inferencia: qu\u00e9 cambia y qu\u00e9 queda congelado",
+      "video": "concepts/11-ai-end-to-end-map/c2.es.mp4",
+      "poster": "concepts/11-ai-end-to-end-map/c2.es.jpg",
+      "vtt": "concepts/11-ai-end-to-end-map/c2.es.vtt",
+      "duration": 133.188,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 5.832,
+          "text": "Ahora separemos dos palabras que se mezclan a menudo: entrenamiento e inferencia."
+        },
+        {
+          "start": 6.832,
+          "end": 10.141,
+          "text": "El modelo est\u00e1 hecho de miles de millones de n\u00fameros."
+        },
+        {
+          "start": 10.691,
+          "end": 12.142,
+          "text": "Los llamamos pesos."
+        },
+        {
+          "start": 12.692,
+          "end": 14.573,
+          "text": "Piensa en ellos como perillas."
+        },
+        {
+          "start": 15.123,
+          "end": 18.85,
+          "text": "El entrenamiento es el proceso que ajusta esas perillas."
+        },
+        {
+          "start": 19.85,
+          "end": 22.962,
+          "text": "La inferencia es usar el modelo ya terminado."
+        },
+        {
+          "start": 23.512,
+          "end": 26.101,
+          "text": "Es lo que ocurre cada vez que chateas con \u00e9l."
+        },
+        {
+          "start": 27.101,
+          "end": 32.372,
+          "text": "Durante el entrenamiento, el modelo lee un ejemplo e intenta adivinar la siguiente palabra."
+        },
+        {
+          "start": 32.922,
+          "end": 36.079,
+          "text": "Luego se compara su apuesta con la palabra correcta."
+        },
+        {
+          "start": 36.629,
+          "end": 38.499,
+          "text": "La diferencia es el error."
+        },
+        {
+          "start": 39.499,
+          "end": 42.459,
+          "text": "Ese error viaja hacia atr\u00e1s por todo el modelo."
+        },
+        {
+          "start": 43.009,
+          "end": 47.316,
+          "text": "Y cada perilla se gira un poquito, en la direcci\u00f3n que reduce el error."
+        },
+        {
+          "start": 48.316,
+          "end": 51.196,
+          "text": "Esto se repite con miles de millones de ejemplos."
+        },
+        {
+          "start": 51.746,
+          "end": 55.24,
+          "text": "Poco a poco, las perillas quedan en posiciones \u00fatiles."
+        },
+        {
+          "start": 56.24,
+          "end": 60.548,
+          "text": "Durante la inferencia, en cambio, las perillas est\u00e1n congeladas."
+        },
+        {
+          "start": 61.548,
+          "end": 64.392,
+          "text": "Mientras chateas, el modelo no aprende nada."
+        },
+        {
+          "start": 64.942,
+          "end": 66.289,
+          "text": "Sus pesos no cambian."
+        },
+        {
+          "start": 67.289,
+          "end": 69.855,
+          "text": "Lo que s\u00ed cambia son datos temporales."
+        },
+        {
+          "start": 70.405,
+          "end": 75.246,
+          "text": "Por ejemplo, los n\u00fameros que van pasando por el modelo mientras lee tu frase."
+        },
+        {
+          "start": 75.796,
+          "end": 77.77,
+          "text": "Los llamamos activaciones."
+        },
+        {
+          "start": 78.32,
+          "end": 84.09,
+          "text": "Tambi\u00e9n cambia un cuaderno de notas, llamado cach\u00e9 KV, donde el modelo guarda lo que ya ley\u00f3."
+        },
+        {
+          "start": 85.09,
+          "end": 86.344,
+          "text": "Una imagen ayuda."
+        },
+        {
+          "start": 86.894,
+          "end": 88.554,
+          "text": "Los pesos son la m\u00e1quina."
+        },
+        {
+          "start": 89.104,
+          "end": 93.504,
+          "text": "Las activaciones son la corriente el\u00e9ctrica que la recorre en este momento."
+        },
+        {
+          "start": 94.504,
+          "end": 98.347,
+          "text": "Esta diferencia importa mucho a la hora de acelerar un modelo."
+        },
+        {
+          "start": 99.347,
+          "end": 104.142,
+          "text": "La cuantizaci\u00f3n guarda cada peso con menos cifras, como cuando redondeas un n\u00famero."
+        },
+        {
+          "start": 104.692,
+          "end": 108.314,
+          "text": "As\u00ed la m\u00e1quina ocupa menos memoria y se lee m\u00e1s r\u00e1pido."
+        },
+        {
+          "start": 109.314,
+          "end": 113.9,
+          "text": "Comprimir la cach\u00e9 KV hace m\u00e1s peque\u00f1o el cuaderno de notas de la conversaci\u00f3n."
+        },
+        {
+          "start": 114.9,
+          "end": 121.843,
+          "text": "Y un kernel m\u00e1s r\u00e1pido es un peque\u00f1o programa de la tarjeta gr\u00e1fica que hace la misma cuenta, pero con menos desperdicio."
+        },
+        {
+          "start": 122.843,
+          "end": 124.84,
+          "text": "Son tres palancas distintas."
+        },
+        {
+          "start": 125.39,
+          "end": 130.789,
+          "text": "Y cada una necesita su propia prueba, para comprobar que el modelo sigue respondiendo bien."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Dos trabajos distintos",
+          "detail": "El entrenamiento fija los pesos. La inferencia los usa sin cambiarlos."
+        },
+        {
+          "t": 26.85,
+          "title": "Predecir y comparar",
+          "detail": "El modelo adivina el siguiente token; la distancia a la respuesta correcta es el error."
+        },
+        {
+          "t": 39.25,
+          "title": "El error fluye hacia atr\u00e1s",
+          "detail": "La retropropagaci\u00f3n env\u00eda el error hacia atr\u00e1s y empuja un poco cada peso."
+        },
+        {
+          "t": 48.07,
+          "title": "Repetir a escala enorme",
+          "detail": "Miles de millones de tokens bajan el error poco a poco."
+        },
+        {
+          "t": 55.99,
+          "title": "Inferencia: pesos congelados",
+          "detail": "Chatear no cambia el modelo. La huella sigue id\u00e9ntica."
+        },
+        {
+          "t": 67.04,
+          "title": "Lo que s\u00ed cambia",
+          "detail": "Activaciones, puntuaciones de atenci\u00f3n y cach\u00e9 KV: temporales, por conversaci\u00f3n."
+        },
+        {
+          "t": 94.25,
+          "title": "Tres palancas distintas",
+          "detail": "Cada optimizaci\u00f3n toca una parte distinta del sistema."
+        },
+        {
+          "t": 122.59,
+          "title": "Cada palanca, su propia prueba",
+          "detail": "Una mejora de velocidad solo es real cuando pasa su prueba de exactitud."
+        }
+      ]
+    }
+  }
+]

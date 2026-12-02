@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.832 line:78% position:50% align:center
+Ahora separemos dos palabras que se mezclan a menudo: entrenamiento e inferencia.
+
+2
+00:00:06.832 --> 00:00:10.141 line:78% position:50% align:center
+El modelo está hecho de miles de millones de números.
+
+3
+00:00:10.691 --> 00:00:12.142 line:78% position:50% align:center
+Los llamamos pesos.
+
+4
+00:00:12.692 --> 00:00:14.573 line:78% position:50% align:center
+Piensa en ellos como perillas.
+
+5
+00:00:15.123 --> 00:00:18.850 line:78% position:50% align:center
+El entrenamiento es el proceso que ajusta esas perillas.
+
+6
+00:00:19.850 --> 00:00:22.962 line:78% position:50% align:center
+La inferencia es usar el modelo ya terminado.
+
+7
+00:00:23.512 --> 00:00:26.101 line:78% position:50% align:center
+Es lo que ocurre cada vez que chateas con él.
+
+8
+00:00:27.101 --> 00:00:32.372 line:78% position:50% align:center
+Durante el entrenamiento, el modelo lee un ejemplo e intenta adivinar la siguiente palabra.
+
+9
+00:00:32.922 --> 00:00:36.079 line:78% position:50% align:center
+Luego se compara su apuesta con la palabra correcta.
+
+10
+00:00:36.629 --> 00:00:38.499 line:78% position:50% align:center
+La diferencia es el error.
+
+11
+00:00:39.499 --> 00:00:42.459 line:78% position:50% align:center
+Ese error viaja hacia atrás por todo el modelo.
+
+12
+00:00:43.009 --> 00:00:47.316 line:78% position:50% align:center
+Y cada perilla se gira un poquito, en la dirección que reduce el error.
+
+13
+00:00:48.316 --> 00:00:51.196 line:78% position:50% align:center
+Esto se repite con miles de millones de ejemplos.
+
+14
+00:00:51.746 --> 00:00:55.240 line:78% position:50% align:center
+Poco a poco, las perillas quedan en posiciones útiles.
+
+15
+00:00:56.240 --> 00:01:00.548 line:78% position:50% align:center
+Durante la inferencia, en cambio, las perillas están congeladas.
+
+16
+00:01:01.548 --> 00:01:04.392 line:78% position:50% align:center
+Mientras chateas, el modelo no aprende nada.
+
+17
+00:01:04.942 --> 00:01:06.289 line:78% position:50% align:center
+Sus pesos no cambian.
+
+18
+00:01:07.289 --> 00:01:09.855 line:78% position:50% align:center
+Lo que sí cambia son datos temporales.
+
+19
+00:01:10.405 --> 00:01:15.246 line:78% position:50% align:center
+Por ejemplo, los números que van pasando por el modelo mientras lee tu frase.
+
+20
+00:01:15.796 --> 00:01:17.770 line:78% position:50% align:center
+Los llamamos activaciones.
+
+21
+00:01:18.320 --> 00:01:24.090 line:78% position:50% align:center
+También cambia un cuaderno de notas, llamado caché KV, donde el modelo guarda lo que ya leyó.
+
+22
+00:01:25.090 --> 00:01:26.344 line:78% position:50% align:center
+Una imagen ayuda.
+
+23
+00:01:26.894 --> 00:01:28.554 line:78% position:50% align:center
+Los pesos son la máquina.
+
+24
+00:01:29.104 --> 00:01:33.504 line:78% position:50% align:center
+Las activaciones son la corriente eléctrica que la recorre en este momento.
+
+25
+00:01:34.504 --> 00:01:38.347 line:78% position:50% align:center
+Esta diferencia importa mucho a la hora de acelerar un modelo.
+
+26
+00:01:39.347 --> 00:01:44.142 line:78% position:50% align:center
+La cuantización guarda cada peso con menos cifras, como cuando redondeas un número.
+
+27
+00:01:44.692 --> 00:01:48.314 line:78% position:50% align:center
+Así la máquina ocupa menos memoria y se lee más rápido.
+
+28
+00:01:49.314 --> 00:01:53.900 line:78% position:50% align:center
+Comprimir la caché KV hace más pequeño el cuaderno de notas de la conversación.
+
+29
+00:01:54.900 --> 00:02:01.843 line:78% position:50% align:center
+Y un kernel más rápido es un pequeño programa de la tarjeta gráfica que hace la misma cuenta, pero con menos desperdicio.
+
+30
+00:02:02.843 --> 00:02:04.840 line:78% position:50% align:center
+Son tres palancas distintas.
+
+31
+00:02:05.390 --> 00:02:10.789 line:78% position:50% align:center
+Y cada una necesita su propia prueba, para comprobar que el modelo sigue respondiendo bien.

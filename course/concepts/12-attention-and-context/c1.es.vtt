@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.904 line:78% position:50% align:center
+La atención suena misteriosa, pero la idea es sencilla.
+
+2
+00:00:05.454 --> 00:00:07.868 line:78% position:50% align:center
+Es un sistema para buscar información.
+
+3
+00:00:08.868 --> 00:00:12.537 line:78% position:50% align:center
+Para cada token, el modelo prepara tres listas de números.
+
+4
+00:00:13.537 --> 00:00:15.383 line:78% position:50% align:center
+La primera es la consulta.
+
+5
+00:00:15.933 --> 00:00:20.008 line:78% position:50% align:center
+Es la pregunta que hace este token, por ejemplo: ¿de quién hablamos?
+
+6
+00:00:21.008 --> 00:00:22.703 line:78% position:50% align:center
+La segunda es la clave.
+
+7
+00:00:23.253 --> 00:00:27.735 line:78% position:50% align:center
+Es como la etiqueta de una ficha, que dice qué puede ofrecer cada token.
+
+8
+00:00:28.735 --> 00:00:30.500 line:78% position:50% align:center
+La tercera es el valor.
+
+9
+00:00:31.050 --> 00:00:35.450 line:78% position:50% align:center
+Es la información que se entrega cuando la consulta y la clave encajan.
+
+10
+00:00:36.450 --> 00:00:41.581 line:78% position:50% align:center
+Veamos un ejemplo con esta frase: el gato se tumbó en la alfombra porque era blanda.
+
+11
+00:00:42.581 --> 00:00:46.773 line:78% position:50% align:center
+Cuando el modelo llega a la palabra era, se pregunta: ¿quién era blanda?
+
+12
+00:00:47.323 --> 00:00:51.758 line:78% position:50% align:center
+Su consulta se compara con las claves de todas las palabras anteriores.
+
+13
+00:00:52.308 --> 00:00:52.958 line:78% position:50% align:center
+Con gato.
+
+14
+00:00:53.508 --> 00:00:54.402 line:78% position:50% align:center
+Con alfombra.
+
+15
+00:00:54.952 --> 00:00:56.020 line:78% position:50% align:center
+Y con las demás.
+
+16
+00:00:57.020 --> 00:01:03.637 line:78% position:50% align:center
+Para comparar, multiplica los números de la consulta por los de la clave, uno a uno, y suma los resultados.
+
+17
+00:01:04.187 --> 00:01:06.626 line:78% position:50% align:center
+Esa cuenta se llama producto escalar.
+
+18
+00:01:07.626 --> 00:01:12.061 line:78% position:50% align:center
+Una puntuación alta significa: presta más atención a esa palabra.
+
+19
+00:01:13.061 --> 00:01:16.660 line:78% position:50% align:center
+Las puntuaciones se convierten en porcentajes que suman cien.
+
+20
+00:01:17.210 --> 00:01:22.550 line:78% position:50% align:center
+Y la información final es una mezcla de los valores, según esos porcentajes.
+
+21
+00:01:23.550 --> 00:01:31.201 line:78% position:50% align:center
+En esta frase, era debería fijarse sobre todo en alfombra, porque una alfombra puede ser blanda, y un gato encaja menos.
+
+22
+00:01:32.201 --> 00:01:35.940 line:78% position:50% align:center
+El modelo no hace una sola búsqueda, sino varias a la vez.
+
+23
+00:01:36.490 --> 00:01:38.452 line:78% position:50% align:center
+A cada una la llamamos cabeza.
+
+24
+00:01:39.452 --> 00:01:42.261 line:78% position:50% align:center
+Una cabeza puede fijarse en la gramática.
+
+25
+00:01:42.811 --> 00:01:44.599 line:78% position:50% align:center
+Otra, en de quién se habla.
+
+26
+00:01:45.149 --> 00:01:47.483 line:78% position:50% align:center
+Otra, en la posición o el formato.
+
+27
+00:01:48.483 --> 00:01:50.828 line:78% position:50% align:center
+La atención no es comprensión mágica.
+
+28
+00:01:51.828 --> 00:01:57.912 line:78% position:50% align:center
+Es una forma aprendida de mover información útil desde las palabras anteriores hasta la palabra actual.

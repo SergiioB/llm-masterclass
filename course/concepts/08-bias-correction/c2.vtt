@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.941 line:78% position:50% align:center
+Wait: why is cancelling a tiny steady lean so much more important than the random wiggle left behind?
+
+2
+00:00:08.361 --> 00:00:15.337 line:78% position:50% align:center
+Let's look at the graph on the left, because this is one of the most useful laws in all of statistics and engineering.
+
+3
+00:00:15.757 --> 00:00:25.869 line:78% position:50% align:center
+Suppose a single step has a tiny steady lean of plus zero point zero five, and a random wiggle of plus or minus zero point zero five.
+
+4
+00:00:26.289 --> 00:00:28.593 line:78% position:50% align:center
+After one step, they look identical.
+
+5
+00:00:29.013 --> 00:00:33.557 line:78% position:50% align:center
+Now run a hundred steps across dozens of layers and thousands of words.
+
+6
+00:00:33.977 --> 00:00:42.084 line:78% position:50% align:center
+Because the steady lean pushes in the exact same direction every single time, it adds up in a straight line: N times the lean.
+
+7
+00:00:42.504 --> 00:00:50.227 line:78% position:50% align:center
+After one hundred steps, a tiny zero point zero five lean grows into a massive drift of five point zero.
+
+8
+00:00:50.647 --> 00:00:55.425 line:78% position:50% align:center
+Random wiggle, on the other hand, bounces left and right like a drunkard's walk.
+
+9
+00:00:55.845 --> 00:01:01.563 line:78% position:50% align:center
+Its steps mostly cancel each other, so its typical size grows only like the square root of N.
+
+10
+00:01:01.983 --> 00:01:10.985 line:78% position:50% align:center
+After one hundred steps, the square root of one hundred is just ten, leaving a tiny zero point five wiggle, ten times smaller than the drift!
+
+11
+00:01:11.405 --> 00:01:17.315 line:78% position:50% align:center
+And look at the right side for one critical pitfall: how do we measure the average input E of x?
+
+12
+00:01:17.735 --> 00:01:20.956 line:78% position:50% align:center
+We must skip token zero, the start-of-text marker.
+
+13
+00:01:21.376 --> 00:01:27.627 line:78% position:50% align:center
+Just like Chapter Three's outlier spike, token zero has a giant artificial activation spike.
+
+14
+00:01:28.047 --> 00:01:32.996 line:78% position:50% align:center
+Include it, and your average gets dragged off course for every normal word that follows.

@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.310 line:78% position:50% align:center
+Con la forma de la medición clara, el mapa de trucos se entiende mejor.
+
+2
+00:00:06.310 --> 00:00:09.584 line:78% position:50% align:center
+La cuantización guarda los pesos con menos cifras.
+
+3
+00:00:10.134 --> 00:00:14.836 line:78% position:50% align:center
+Ocupan menos memoria, se leen más rápido, y caben modelos más grandes.
+
+4
+00:00:15.836 --> 00:00:22.233 line:78% position:50% align:center
+Un kernel mejor es un programa de la tarjeta gráfica que hace la misma cuenta con menos pasos inútiles.
+
+5
+00:00:23.233 --> 00:00:27.122 line:78% position:50% align:center
+Comprimir el cuaderno de notas permite conversaciones más largas.
+
+6
+00:00:27.672 --> 00:00:31.248 line:78% position:50% align:center
+Pero si se comprime demasiado, el modelo recuerda peor.
+
+7
+00:00:32.248 --> 00:00:37.531 line:78% position:50% align:center
+Agrupar usuarios saca más trabajo total, a cambio de una organización más complicada.
+
+8
+00:00:38.531 --> 00:00:43.790 line:78% position:50% align:center
+La decodificación especulativa usa un ayudante rápido que propone varias palabras.
+
+9
+00:00:44.340 --> 00:00:47.730 line:78% position:50% align:center
+Después, el modelo grande las comprueba todas de una vez.
+
+10
+00:00:48.730 --> 00:00:52.480 line:78% position:50% align:center
+Algunos modelos están hechos de varios especialistas.
+
+11
+00:00:53.030 --> 00:00:58.545 line:78% position:50% align:center
+Agrupar las palabras por especialista evita cargar los mismos pesos una y otra vez.
+
+12
+00:00:59.545 --> 00:01:02.297 line:78% position:50% align:center
+Cada truco ataca un cuello de botella distinto.
+
+13
+00:01:02.847 --> 00:01:04.588 line:78% position:50% align:center
+Y cada uno tiene un riesgo.
+
+14
+00:01:05.588 --> 00:01:08.583 line:78% position:50% align:center
+La pregunta correcta no es si un truco es bueno.
+
+15
+00:01:09.583 --> 00:01:18.210 line:78% position:50% align:center
+La pregunta correcta es: ¿qué cuello de botella ataca, medido de qué forma, y qué prueba demuestra que las respuestas siguen siendo las mismas?

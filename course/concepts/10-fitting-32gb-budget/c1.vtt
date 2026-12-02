@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:10.651 line:78% position:50% align:center
+Let's put every single piece together and audit the real gigabytes on our thirty-two-gigabyte Intel Arc Pro B70, with zero hand-waving.
+
+2
+00:00:11.071 --> 00:00:15.273 line:78% position:50% align:center
+First, put two hundred fifty-six thousand tokens into human scale.
+
+3
+00:00:15.693 --> 00:00:24.440 line:78% position:50% align:center
+That is roughly three full-length novels, around six hundred book pages of code, logs, or chat held in active memory at once.
+
+4
+00:00:24.860 --> 00:00:26.332 line:78% position:50% align:center
+Look at the three bars.
+
+5
+00:00:26.752 --> 00:00:32.960 line:78% position:50% align:center
+On top, a full sixteen-bit model needs fifty-four gigabytes before you even open a chat.
+
+6
+00:00:33.380 --> 00:00:34.553 line:78% position:50% align:center
+It never fits.
+
+7
+00:00:34.973 --> 00:00:50.909 line:78% position:50% align:center
+In the middle, four-bit mixed knobs shrink the model to roughly seventeen gigabytes, specifically sixteen point eight two gigabytes for the four-bit knobs, lookup tables, and ruler scales, plus zero point one four gigabytes for small runtime buffers.
+
+8
+00:00:51.329 --> 00:00:57.729 line:78% position:50% align:center
+Add sixteen gigabytes of uncompressed sixteen-bit conversation notes, and you hit thirty-three gigabytes.
+
+9
+00:00:58.149 --> 00:01:01.456 line:78% position:50% align:center
+Still one gigabyte over the thirty-two-gigabyte wall!
+
+10
+00:01:01.876 --> 00:01:18.068 line:78% position:50% align:center
+Now look at the bottom bar: keep those exact same sixteen point eight two gigabytes of knobs and zero point one four gigabytes of buffers, and add compact three-point-five-bit mixed conversation notes at just three point five six gigabytes.
+
+11
+00:01:18.488 --> 00:01:27.384 line:78% position:50% align:center
+Add them up: sixteen point eight two plus zero point one four plus three point five six equals twenty point five two gigabytes!
+
+12
+00:01:27.804 --> 00:01:33.841 line:78% position:50% align:center
+The whole model plus three full novels fits comfortably with roughly eleven gigabytes to spare.

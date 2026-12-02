@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:12.464 line:78% position:50% align:center
+Now let's look at the real benchmark numbers measured on the Intel Arc Pro B70, and watch how Chapter Five's two speed limits explain all three outcomes immediately.
+
+2
+00:00:12.884 --> 00:00:16.852 line:78% position:50% align:center
+First, reading a prompt of one thousand to four thousand tokens.
+
+3
+00:00:17.272 --> 00:00:20.941 line:78% position:50% align:center
+Remember: prompt reading is math-limited, our packed kitchen.
+
+4
+00:00:21.361 --> 00:00:33.521 line:78% position:50% align:center
+Switching the math engine from sixteen-bit decimals to the double-speed INT8 lane gives the chefs faster stoves, delivering roughly a twenty-five percent real-world speedup.
+
+5
+00:00:33.941 --> 00:00:36.757 line:78% position:50% align:center
+Second, writing an answer one word at a time.
+
+6
+00:00:37.177 --> 00:00:40.335 line:78% position:50% align:center
+Remember: single-word decode is memory-limited.
+
+7
+00:00:40.755 --> 00:00:43.101 line:78% position:50% align:center
+The chefs are already waiting on delivery!
+
+8
+00:00:43.521 --> 00:00:51.927 line:78% position:50% align:center
+Adding a small extra step to pack inputs into INT8 actually costs about ten percent on single-word generation.
+
+9
+00:00:52.347 --> 00:01:01.328 line:78% position:50% align:center
+So a smart server switches lanes automatically: INT8 for prompt reading, standard sixteen-bit unpack for one-word writing.
+
+10
+00:01:01.748 --> 00:01:05.183 line:78% position:50% align:center
+Third, what about giant thirty-two-thousand-token prompts?
+
+11
+00:01:05.603 --> 00:01:09.827 line:78% position:50% align:center
+There, attention has to compare every word against every earlier word.
+
+12
+00:01:10.247 --> 00:01:21.767 line:78% position:50% align:center
+The number of pairs grows like length squared: one thousand tokens is one million pairs, while thirty-two thousand tokens is one billion pairs, a thousand times more work!
+
+13
+00:01:22.187 --> 00:01:26.944 line:78% position:50% align:center
+As attention dominates the clock, the linear-layer speedup naturally shrinks.
+
+14
+00:01:27.364 --> 00:01:30.841 line:78% position:50% align:center
+Honest engineering shows both the win and where it fades.

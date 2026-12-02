@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:08.987 line:78% position:50% align:center
+Our next trick, trick number three, tackles a wildly popular modern AI architecture called Mixture of Experts.
+
+2
+00:00:09.407 --> 00:00:15.465 line:78% position:50% align:center
+In a traditional dense model, every single word wakes up every single knob in the entire network.
+
+3
+00:00:15.885 --> 00:00:19.704 line:78% position:50% align:center
+A Mixture of Experts model works more like a hospital clinic.
+
+4
+00:00:20.124 --> 00:00:38.236 line:78% position:50% align:center
+Instead of every patient seeing every doctor in the building, a tiny receptionist called the router glances at each incoming word and sends it to just one or two specialist teams: maybe Team One for code, Team Two for math, Team Three for story, and Team Four for logic.
+
+5
+00:00:38.656 --> 00:00:44.864 line:78% position:50% align:center
+That keeps the total math small, yet it creates a nasty memory-pipe trap if you run it naively.
+
+6
+00:00:45.284 --> 00:00:56.783 line:78% position:50% align:center
+Watch twenty-four words arrive in mixed-up sentence order: word zero wants Team Two, word one wants Team Four, word two wants Team One, word three wants Team Two again.
+
+7
+00:00:57.203 --> 00:01:09.896 line:78% position:50% align:center
+If the GPU processes words in arrival order, it hauls Team Two's knobs across the memory pipe, drops them, loads Team Four, loads Team One, and then hauls Team Two all over again.
+
+8
+00:01:10.316 --> 00:01:15.500 line:78% position:50% align:center
+Twenty-four words cause twenty-four separate memory loads, thrashing the delivery truck.

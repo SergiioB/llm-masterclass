@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.875 line:78% position:50% align:center
+AI in the cloud and AI that runs on your own computer solve different problems.
+
+2
+00:00:07.875 --> 00:00:10.648 line:78% position:50% align:center
+The cloud gives quick access to huge models.
+
+3
+00:00:11.198 --> 00:00:14.633 line:78% position:50% align:center
+It grows without effort, and another team takes care of it.
+
+4
+00:00:15.633 --> 00:00:22.161 line:78% position:50% align:center
+In exchange, you need a connection, you pay every month, and you have to trust the company that provides it.
+
+5
+00:00:23.161 --> 00:00:26.382 line:78% position:50% align:center
+The local version runs on a machine you control.
+
+6
+00:00:27.382 --> 00:00:29.345 line:78% position:50% align:center
+What you type can stay on your machine.
+
+7
+00:00:30.345 --> 00:00:32.670 line:78% position:50% align:center
+And you can keep working without the internet.
+
+8
+00:00:33.670 --> 00:00:35.227 line:78% position:50% align:center
+The cost changes shape.
+
+9
+00:00:35.777 --> 00:00:37.484 line:78% position:50% align:center
+You no longer pay per word.
+
+10
+00:00:38.034 --> 00:00:42.194 line:78% position:50% align:center
+You pay for the machine, the electricity, and your time to look after it.
+
+11
+00:00:43.194 --> 00:00:49.146 line:78% position:50% align:center
+The wait can be shorter and steadier, but only if the model fits on your card and is well tuned.
+
+12
+00:00:50.146 --> 00:00:52.535 line:78% position:50% align:center
+Local does not mean private by itself.
+
+13
+00:00:53.535 --> 00:01:00.298 line:78% position:50% align:center
+Activity logs, browser extensions, sync tools, or a badly protected service can leak your data.
+
+14
+00:01:01.298 --> 00:01:03.965 line:78% position:50% align:center
+And the cloud is not unsafe by itself either.
+
+15
+00:01:04.965 --> 00:01:13.903 line:78% position:50% align:center
+An honest comparison looks at control, the shape of the cost, what each option can do, how reliable it is, and the work of looking after it.
+
+16
+00:01:14.903 --> 00:01:18.317 line:78% position:50% align:center
+Making local AI more efficient moves that line.
+
+17
+00:01:19.317 --> 00:01:23.818 line:78% position:50% align:center
+Models that once needed a server can run on a desktop graphics card.

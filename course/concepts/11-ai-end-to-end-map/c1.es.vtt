@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.842 line:78% position:50% align:center
+Vamos a seguir, sin prisa, un viaje completo dentro de un chat con inteligencia artificial.
+
+2
+00:00:07.392 --> 00:00:11.827 line:78% position:50% align:center
+Antes de hablar de trucos y de velocidad, conviene ver el camino entero.
+
+3
+00:00:12.827 --> 00:00:16.287 line:78% position:50% align:center
+Todo empieza cuando escribes una frase y pulsas Enter.
+
+4
+00:00:17.287 --> 00:00:19.958 line:78% position:50% align:center
+El primer paso no tiene nada de inteligente.
+
+5
+00:00:20.958 --> 00:00:22.641 line:78% position:50% align:center
+Es pura contabilidad.
+
+6
+00:00:23.191 --> 00:00:26.848 line:78% position:50% align:center
+El ordenador solo ve letras, y cada letra es un número.
+
+7
+00:00:27.848 --> 00:00:31.691 line:78% position:50% align:center
+Un programa llamado tokenizador corta tu texto en trocitos.
+
+8
+00:00:32.241 --> 00:00:34.586 line:78% position:50% align:center
+A cada trocito lo llamamos token.
+
+9
+00:00:35.586 --> 00:00:37.943 line:78% position:50% align:center
+A veces un token es una palabra entera.
+
+10
+00:00:38.493 --> 00:00:42.858 line:78% position:50% align:center
+A veces es media palabra, un signo de puntuación o un espacio.
+
+11
+00:00:43.858 --> 00:00:48.131 line:78% position:50% align:center
+Cada token tiene un número de identificación, como un número de socio.
+
+12
+00:00:48.681 --> 00:00:52.384 line:78% position:50% align:center
+Así, tu frase se convierte en una lista corta de números.
+
+13
+00:00:53.384 --> 00:00:56.484 line:78% position:50% align:center
+Ese número de socio no dice nada del significado.
+
+14
+00:00:57.034 --> 00:01:02.491 line:78% position:50% align:center
+Por eso, una tabla cambia cada número por una lista más larga de números, llamada vector.
+
+15
+00:01:03.041 --> 00:01:05.909 line:78% position:50% align:center
+Esa lista sí guarda pistas sobre el significado.
+
+16
+00:01:06.909 --> 00:01:09.695 line:78% position:50% align:center
+Esos vectores entran en una pila de capas.
+
+17
+00:01:10.245 --> 00:01:15.388 line:78% position:50% align:center
+Cada capa es una etapa de cálculo, y el modelo tiene muchas, una encima de otra.
+
+18
+00:01:16.388 --> 00:01:18.548 line:78% position:50% align:center
+En cada capa pasan dos cosas.
+
+19
+00:01:19.098 --> 00:01:23.544 line:78% position:50% align:center
+Primero, cada token mira a las palabras anteriores para entender el contexto.
+
+20
+00:01:24.094 --> 00:01:25.906 line:78% position:50% align:center
+Eso se llama atención.
+
+21
+00:01:26.456 --> 00:01:30.554 line:78% position:50% align:center
+Después, una pequeña calculadora retoca cada token por separado.
+
+22
+00:01:31.554 --> 00:01:38.288 line:78% position:50% align:center
+Al salir de la última capa, el modelo da una puntuación a cada palabra posible que podría venir después.
+
+23
+00:01:39.288 --> 00:01:42.004 line:78% position:50% align:center
+Esas puntuaciones todavía están en bruto.
+
+24
+00:01:42.554 --> 00:01:43.901 line:78% position:50% align:center
+Se llaman logits.
+
+25
+00:01:44.901 --> 00:01:48.558 line:78% position:50% align:center
+Una cuenta llamada softmax las convierte en porcentajes.
+
+26
+00:01:49.108 --> 00:01:50.885 line:78% position:50% align:center
+Al final, todos suman cien.
+
+27
+00:01:51.885 --> 00:01:54.427 line:78% position:50% align:center
+Luego hay que elegir una sola palabra.
+
+28
+00:01:55.427 --> 00:01:59.874 line:78% position:50% align:center
+La forma más simple es elegir siempre la que tiene el porcentaje más alto.
+
+29
+00:02:00.874 --> 00:02:06.795 line:78% position:50% align:center
+También se puede añadir un poco de azar controlado, para que las respuestas no sean siempre iguales.
+
+30
+00:02:07.345 --> 00:02:10.631 line:78% position:50% align:center
+Para eso sirven los ajustes de temperatura y top p.
+
+31
+00:02:11.631 --> 00:02:17.238 line:78% position:50% align:center
+La palabra elegida se añade al texto, y todo el viaje se repite para la siguiente palabra.
+
+32
+00:02:18.238 --> 00:02:20.142 line:78% position:50% align:center
+Ese es el camino completo.
+
+33
+00:02:20.692 --> 00:02:22.410 line:78% position:50% align:center
+Del texto a los tokens.
+
+34
+00:02:22.960 --> 00:02:24.830 line:78% position:50% align:center
+De los tokens a los vectores.
+
+35
+00:02:25.380 --> 00:02:27.156 line:78% position:50% align:center
+De los vectores a las capas.
+
+36
+00:02:27.706 --> 00:02:29.819 line:78% position:50% align:center
+De las capas a los porcentajes.
+
+37
+00:02:30.369 --> 00:02:33.330 line:78% position:50% align:center
+Y de los porcentajes a una sola palabra nueva.

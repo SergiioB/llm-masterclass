@@ -1,0 +1,86 @@
+[
+  [
+    "Token",
+    "A small chunk of text, sometimes a word, word piece, punctuation mark, or space, represented by an integer ID."
+  ],
+  [
+    "Logit",
+    "A raw next-token score before softmax turns the scores into probabilities."
+  ],
+  [
+    "Softmax",
+    "A normalization step that turns logits into probabilities summing to 1."
+  ],
+  [
+    "Sampling",
+    "Choosing the next token from the probability distribution, greedily or with controlled randomness."
+  ],
+  [
+    "Query / Key / Value",
+    "The three attention vectors: question, index card, and information passed forward."
+  ],
+  [
+    "Loss",
+    "A training number measuring how badly the model predicted the correct token."
+  ],
+  [
+    "Gradient",
+    "A slope saying how a tiny weight change would increase or decrease the loss."
+  ],
+  [
+    "Backpropagation",
+    "The training algorithm that sends error slopes backward through the network so weights can be updated."
+  ],
+  [
+    "Instruction Tuning",
+    "Training on prompt/answer examples so a pretrained model learns to follow directions."
+  ],
+  [
+    "TTFT",
+    "Time to first token: the wait before the first visible answer token."
+  ],
+  [
+    "Decode Tokens/Sec",
+    "Generation speed after the first token, measured one streamed token at a time."
+  ],
+  [
+    "Continuous Batching",
+    "Serving method where requests join and leave a running batch without restarting all other requests."
+  ],
+  [
+    "Measurement Shape",
+    "The full benchmark context needed to reproduce a speed number: model, quant, engine, context, concurrency, power, and cache state."
+  ],
+  [
+    "Speculative Decoding",
+    "Using a cheaper draft mechanism to propose tokens, then verifying them with the main model."
+  ],
+  [
+    "Energy per Token",
+    "The electricity cost of generating one token; a practical measure of serving efficiency."
+  ],
+  [
+    "Embedding Table",
+    "A learned lookup table with one vector row per token ID."
+  ],
+  [
+    "Dot Product",
+    "Multiply matching coordinates of two vectors and add the results; a measure of alignment."
+  ],
+  [
+    "Cosine Similarity",
+    "The dot product divided by both vector lengths; ranges from -1 (opposite) to +1 (same direction)."
+  ],
+  [
+    "Residual Stream",
+    "The per-token vector that runs through the whole model; each block adds its change to it."
+  ],
+  [
+    "Feed-Forward Network",
+    "The block that widens each token vector, applies a nonlinear gate, and projects it back down."
+  ],
+  [
+    "RMS Norm",
+    "Divides a vector by its root-mean-square size, then applies a learned scale, keeping values in a stable range."
+  ]
+]

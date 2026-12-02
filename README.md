@@ -2,8 +2,8 @@
 
 # 🧠 LLM Masterclass
 
-**An interactive deep dive into how Large Language Models work —  
-built directly from the lectures of Andrej Karpathy & Julia Turc.**
+**Learn how AI language models work, from the words you type to the graphics card that runs them.**  
+A narrated video course in English and Spanish, plus interactive notes on the lectures of Andrej Karpathy & Julia Turc.
 
 [![Open Site](https://img.shields.io/badge/Open-Live_Site-4ecdc4?style=for-the-badge&logo=github&logoColor=white)](https://sergiiob.github.io/llm-masterclass/)
 [![Karpathy](https://img.shields.io/badge/Karpathy-3_Videos-6c5ce7?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@AndrejKarpathy)
@@ -16,17 +16,30 @@ built directly from the lectures of Andrej Karpathy & Julia Turc.**
 
 ## What is this?
 
-A pair of interactive HTML documents that compress **9 video lectures** (22+ hours) into a searchable, skimmable reference you can keep open while coding. Every section is sourced from the creator's actual words — direct quotes, real examples, zero fabrication.
+Three things, one site: **[sergiiob.github.io/llm-masterclass](https://sergiiob.github.io/llm-masterclass/)**
 
-**No math required.** Concepts are explained with analogies, interactive demos, and visual breakdowns.
+| | What it is | Language | Open |
+|---|---|---|---|
+| 🎬 **Video course: AI end to end** | 17 animated lessons, 38 narrated videos (59 min), captions, quizzes, labs, glossary | English + Spanish (Part I), English (Part II) | [`course/`](course/) |
+| 📘 **Karpathy notes** | 3 lectures, 42 sections, 21 interactive demos | English | [`karpathy.html`](karpathy.html) |
+| 📗 **Julia Turc notes** | 6 videos on quantization and beyond, 60+ direct quotes | English | [`julia.html`](julia.html) |
 
-| | Karpathy | Julia Turc |
-|---|---|---|
-| File | [`index.html`](index.html) | [`julia.html`](julia.html) |
-| Videos | 3 | 5 |
-| Topics | Tokenization, Transformers, Training, RLHF, DeepSeek-R1, AlphaGo | Quantization, GGUF, 1-bit LLMs, FP4 Training, Text Diffusion |
-| Demos | 21 interactive | Visual cards & comparisons |
-| Works offline | ✅ | ✅ |
+**No background needed.** The video course explains every technical word the first time it uses it, at a slow pace.
+
+---
+
+## 🎬 The video course
+
+**Part I · How AI works (25 min, English and Spanish).** Follow one sentence through a model: tokens, vectors, layers, attention, the next-word percentages, training, serving, measuring, and why running AI on your own computer matters.
+
+**Part II · Fitting a big model on one graphics card (34 min, English).** How a 27-billion-parameter model plus a long conversation fits in 32 GB: quantization (storing numbers with fewer bits), outliers, Hadamard mixing, the GPU's math-vs-memory limits, the INT8 fast lane, expert (MoE) models, bias correction, and the KV cache.
+
+How it is made:
+- The animations are drawn frame by frame with Python and Cairo. A script checks every animation step so that no two elements touch or overlap.
+- The voices run on a local computer, with no cloud services: Kokoro (English) and Piper `es_ES` sharvard (Spanish, Spain accent).
+- Captions (`.vtt`) and a full transcript sit next to every video in `course/concepts/<lesson>/`.
+- Your progress, language and playback speed are saved only in your browser.
+- Open a language directly: [`course/?lang=en`](https://sergiiob.github.io/llm-masterclass/course/?lang=en) or [`course/?lang=es`](https://sergiiob.github.io/llm-masterclass/course/?lang=es).
 
 ---
 
@@ -40,6 +53,7 @@ A pair of interactive HTML documents that compress **9 video lectures** (22+ hou
 git clone https://github.com/SergiioB/llm-masterclass.git
 cd llm-masterclass
 # Open index.html in any browser — no server needed
+# (course/ also works offline from the file system)
 ```
 
 Zero dependencies. No install step. No build. Just HTML.
@@ -48,7 +62,7 @@ Zero dependencies. No install step. No build. Just HTML.
 
 ## 📺 Source Videos
 
-### Andrej Karpathy — [`index.html`](index.html)
+### Andrej Karpathy — [`karpathy.html`](karpathy.html)
 
 | # | Video | What You'll Learn |
 |---|-------|-------------------|
@@ -87,7 +101,7 @@ Zero dependencies. No install step. No build. Just HTML.
 ## 🔧 Tech
 
 - **Zero dependencies** — no frameworks, no CDN, no build step
-- **Single HTML files** — CSS + JS embedded inline
+- **Plain HTML files** — CSS + JS embedded inline; the course videos are plain MP4 files
 - **Dark theme** — easy on the eyes for long study sessions
 - **Mobile responsive** — works on phones and tablets
 - **Works offline** — no network required after download
@@ -99,7 +113,9 @@ Zero dependencies. No install step. No build. Just HTML.
 
 ```
 llm-masterclass/
-├── index.html          ← Karpathy: 3 videos, 42 sections, 21 interactive demos
+├── index.html          ← Home page (English / Spanish)
+├── course/             ← Video course: index.html player + concepts/<lesson>/ videos, captions, transcripts
+├── karpathy.html       ← Karpathy: 3 videos, 42 sections, 21 interactive demos
 ├── julia.html          ← Julia Turc: 6 videos, 60+ direct quotes from transcripts
 ├── README.md           ← You are here
 ├── CONTRIBUTING.md     ← How to help

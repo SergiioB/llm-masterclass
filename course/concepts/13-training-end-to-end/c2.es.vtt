@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.380 line:78% position:50% align:center
+Un asistente útil suele pasar por varias etapas de entrenamiento.
+
+2
+00:00:06.380 --> 00:00:09.746 line:78% position:50% align:center
+La primera, y la más grande, es el preentrenamiento.
+
+3
+00:00:10.296 --> 00:00:15.208 line:78% position:50% align:center
+El modelo aprende a adivinar la siguiente palabra en libros, código y páginas web.
+
+4
+00:00:16.208 --> 00:00:20.457 line:78% position:50% align:center
+Así aprende gramática, datos, formas de razonar y formatos.
+
+5
+00:00:21.007 --> 00:00:23.816 line:78% position:50% align:center
+Pero todavía no es un asistente cuidadoso.
+
+6
+00:00:24.816 --> 00:00:27.870 line:78% position:50% align:center
+Después viene el ajuste por instrucciones.
+
+7
+00:00:28.420 --> 00:00:34.503 line:78% position:50% align:center
+Se le enseñan ejemplos de preguntas con buenas respuestas, para que aprenda a seguir indicaciones.
+
+8
+00:00:35.503 --> 00:00:38.139 line:78% position:50% align:center
+Luego, el ajuste por preferencias.
+
+9
+00:00:38.689 --> 00:00:43.275 line:78% position:50% align:center
+Personas, o a veces otros modelos, ordenan varias respuestas de mejor a peor.
+
+10
+00:00:43.825 --> 00:00:46.402 line:78% position:50% align:center
+El modelo aprende a preferir las mejores.
+
+11
+00:00:47.402 --> 00:00:49.759 line:78% position:50% align:center
+En todas las etapas hay evaluación.
+
+12
+00:00:50.309 --> 00:00:54.640 line:78% position:50% align:center
+Se mide cuánto acierta, cuándo se niega a responder, y dónde falla.
+
+13
+00:00:55.640 --> 00:00:59.482 line:78% position:50% align:center
+Todo esto importa cuando usas un modelo en tu propio ordenador.
+
+14
+00:01:00.482 --> 00:01:04.244 line:78% position:50% align:center
+Su comportamiento no depende solo de cómo está construido.
+
+15
+00:01:05.244 --> 00:01:10.387 line:78% position:50% align:center
+Depende de los datos, de la receta de entrenamiento y de las decisiones de cada etapa.
+
+16
+00:01:10.937 --> 00:01:13.910 line:78% position:50% align:center
+Todo eso queda congelado dentro de los pesos.
+
+17
+00:01:14.910 --> 00:01:18.648 line:78% position:50% align:center
+Al acelerar un modelo, se puede hacer más barato o más rápido.
+
+18
+00:01:19.648 --> 00:01:23.653 line:78% position:50% align:center
+Pero no debería convertirlo, sin avisar, en un modelo distinto.

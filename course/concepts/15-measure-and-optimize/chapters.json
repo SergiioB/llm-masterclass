@@ -1,0 +1,560 @@
+[
+  {
+    "k": 1,
+    "scene": 33,
+    "title": "A speed number needs its shape",
+    "video": "concepts/15-measure-and-optimize/c1.mp4",
+    "poster": "concepts/15-measure-and-optimize/c1.jpg",
+    "vtt": "concepts/15-measure-and-optimize/c1.vtt",
+    "duration": 86.073,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 4.165,
+        "text": "A speed number on its own means almost nothing."
+      },
+      {
+        "start": 5.165,
+        "end": 7.576,
+        "text": "Forty tokens per second sounds good."
+      },
+      {
+        "start": 8.126,
+        "end": 10.302,
+        "text": "But you have to ask: which model?"
+      },
+      {
+        "start": 10.852,
+        "end": 12.58,
+        "text": "With what rounding of the weights?"
+      },
+      {
+        "start": 13.13,
+        "end": 14.474,
+        "text": "With which program?"
+      },
+      {
+        "start": 15.024,
+        "end": 16.709,
+        "text": "With what conversation length?"
+      },
+      {
+        "start": 17.259,
+        "end": 18.902,
+        "text": "How many users at once?"
+      },
+      {
+        "start": 19.452,
+        "end": 20.881,
+        "text": "With what power limit?"
+      },
+      {
+        "start": 21.881,
+        "end": 24.911,
+        "text": "That full description is the shape of the measurement."
+      },
+      {
+        "start": 25.911,
+        "end": 29.9,
+        "text": "If you change just one part, you may be measuring a different system."
+      },
+      {
+        "start": 30.9,
+        "end": 34.377,
+        "text": "A short message can hide how long the reading phase takes."
+      },
+      {
+        "start": 35.377,
+        "end": 39.665,
+        "text": "A test with a single user can hide what happens when there are many."
+      },
+      {
+        "start": 40.665,
+        "end": 44.911,
+        "text": "A model that is already loaded can hide how long it takes to start."
+      },
+      {
+        "start": 45.911,
+        "end": 50.796,
+        "text": "And a faster program may be changing the answers without anyone noticing."
+      },
+      {
+        "start": 51.796,
+        "end": 55.017,
+        "text": "To measure honestly, you compare in a controlled way."
+      },
+      {
+        "start": 56.017,
+        "end": 59.921,
+        "text": "Keep everything the same, except the one thing you want to test."
+      },
+      {
+        "start": 60.921,
+        "end": 66.297,
+        "text": "Measure several times, because heat, the chip's clocks, and other programs add noise."
+      },
+      {
+        "start": 67.297,
+        "end": 71.777,
+        "text": "And check that the answers are still correct, not just that they come faster."
+      },
+      {
+        "start": 72.777,
+        "end": 76.703,
+        "text": "That is why, in this project, every number comes with its shape."
+      },
+      {
+        "start": 77.703,
+        "end": 79.559,
+        "text": "The shape is not paperwork."
+      },
+      {
+        "start": 80.559,
+        "end": 83.673,
+        "text": "It is what lets another person repeat the measurement."
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "A bare number",
+        "detail": "40 tokens per second. Of what, where, and how?"
+      },
+      {
+        "t": 21.63,
+        "title": "The measurement shape",
+        "detail": "The full description of the system. Change one field, measure a new system."
+      },
+      {
+        "t": 30.65,
+        "title": "Four ways a number lies",
+        "detail": "Each shortcut hides a cost the real workload pays."
+      },
+      {
+        "t": 51.55,
+        "title": "Controlled comparison",
+        "detail": "Lock everything except the one variable you are testing."
+      },
+      {
+        "t": 60.67,
+        "title": "Repeat the run",
+        "detail": "Clocks, heat and background work add noise. Report the spread."
+      },
+      {
+        "t": 67.05,
+        "title": "Check the outputs",
+        "detail": "A faster build that changes tokens is not a speedup."
+      },
+      {
+        "t": 72.53,
+        "title": "Shape makes it reproducible",
+        "detail": "The number and its shape travel together, always."
+      }
+    ],
+    "es": {
+      "title": "Una cifra de velocidad necesita su forma",
+      "video": "concepts/15-measure-and-optimize/c1.es.mp4",
+      "poster": "concepts/15-measure-and-optimize/c1.es.jpg",
+      "vtt": "concepts/15-measure-and-optimize/c1.es.vtt",
+      "duration": 89.259,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 4.787,
+          "text": "Una cifra de velocidad, sola, casi no significa nada."
+        },
+        {
+          "start": 5.787,
+          "end": 8.191,
+          "text": "Cuarenta tokens por segundo suena bien."
+        },
+        {
+          "start": 8.741,
+          "end": 10.645,
+          "text": "Pero hay que preguntar: \u00bfqu\u00e9 modelo?"
+        },
+        {
+          "start": 11.195,
+          "end": 12.936,
+          "text": "\u00bfCon qu\u00e9 redondeo de los pesos?"
+        },
+        {
+          "start": 13.486,
+          "end": 14.52,
+          "text": "\u00bfCon qu\u00e9 programa?"
+        },
+        {
+          "start": 15.07,
+          "end": 17.02,
+          "text": "\u00bfCon qu\u00e9 longitud de conversaci\u00f3n?"
+        },
+        {
+          "start": 17.57,
+          "end": 19.335,
+          "text": "\u00bfCu\u00e1ntos usuarios a la vez?"
+        },
+        {
+          "start": 19.885,
+          "end": 21.464,
+          "text": "\u00bfCon qu\u00e9 l\u00edmite de potencia?"
+        },
+        {
+          "start": 22.464,
+          "end": 25.807,
+          "text": "Esa descripci\u00f3n completa es la forma de la medici\u00f3n."
+        },
+        {
+          "start": 26.807,
+          "end": 31.556,
+          "text": "Si cambias una sola parte, puede que est\u00e9s midiendo otro sistema distinto."
+        },
+        {
+          "start": 32.556,
+          "end": 36.155,
+          "text": "Un mensaje corto puede esconder lo que tarda la fase de lectura."
+        },
+        {
+          "start": 37.155,
+          "end": 41.718,
+          "text": "Una prueba con un solo usuario puede esconder lo que pasa cuando hay muchos."
+        },
+        {
+          "start": 42.718,
+          "end": 46.34,
+          "text": "Un modelo ya cargado puede esconder lo que tarda en arrancar."
+        },
+        {
+          "start": 47.34,
+          "end": 52.263,
+          "text": "Y un programa m\u00e1s r\u00e1pido puede estar cambiando las respuestas sin que nadie lo note."
+        },
+        {
+          "start": 53.263,
+          "end": 56.897,
+          "text": "Para medir con honestidad, se compara de forma controlada."
+        },
+        {
+          "start": 57.897,
+          "end": 61.774,
+          "text": "Se deja todo igual, excepto la \u00fanica cosa que quieres probar."
+        },
+        {
+          "start": 62.774,
+          "end": 68.347,
+          "text": "Se mide varias veces, porque el calor, los relojes del chip y otros programas meten ruido."
+        },
+        {
+          "start": 69.347,
+          "end": 74.212,
+          "text": "Y se comprueba que las respuestas siguen siendo correctas, no solo que van m\u00e1s r\u00e1pido."
+        },
+        {
+          "start": 75.212,
+          "end": 79.554,
+          "text": "Por eso, en este proyecto, cada cifra va acompa\u00f1ada de su forma."
+        },
+        {
+          "start": 80.554,
+          "end": 82.551,
+          "text": "La forma no es burocracia."
+        },
+        {
+          "start": 83.551,
+          "end": 86.86,
+          "text": "Es lo que permite que otra persona repita la medici\u00f3n."
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Una cifra sola",
+          "detail": "40 tokens por segundo. \u00bfDe qu\u00e9, d\u00f3nde y c\u00f3mo?"
+        },
+        {
+          "t": 22.21,
+          "title": "La forma de la medici\u00f3n",
+          "detail": "La descripci\u00f3n completa del sistema. Cambia un campo y mides otro sistema."
+        },
+        {
+          "t": 32.31,
+          "title": "Cuatro maneras en que una cifra enga\u00f1a",
+          "detail": "Cada atajo esconde un coste que la carga real s\u00ed paga."
+        },
+        {
+          "t": 53.01,
+          "title": "Comparaci\u00f3n controlada",
+          "detail": "Fija todo salvo la variable que est\u00e1s probando."
+        },
+        {
+          "t": 62.52,
+          "title": "Repite la prueba",
+          "detail": "Relojes, calor y procesos de fondo a\u00f1aden ruido. Informa de la dispersi\u00f3n."
+        },
+        {
+          "t": 69.1,
+          "title": "Revisa las salidas",
+          "detail": "Una versi\u00f3n m\u00e1s r\u00e1pida que cambia tokens no es una mejora."
+        },
+        {
+          "t": 74.96,
+          "title": "La forma la hace reproducible",
+          "detail": "La cifra y su forma viajan juntas, siempre."
+        }
+      ]
+    }
+  },
+  {
+    "k": 2,
+    "scene": 34,
+    "title": "The optimization lever map",
+    "video": "concepts/15-measure-and-optimize/c2.mp4",
+    "poster": "concepts/15-measure-and-optimize/c2.jpg",
+    "vtt": "concepts/15-measure-and-optimize/c2.vtt",
+    "duration": 76.257,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.232,
+        "text": "With the shape of the measurement clear, the map of tricks makes more sense."
+      },
+      {
+        "start": 6.232,
+        "end": 9.347,
+        "text": "Quantization stores the weights with fewer digits."
+      },
+      {
+        "start": 9.897,
+        "end": 14.099,
+        "text": "They take less memory, they are read faster, and bigger models fit."
+      },
+      {
+        "start": 15.099,
+        "end": 21.777,
+        "text": "A better kernel is a graphics card program that does the same calculation with fewer wasted steps."
+      },
+      {
+        "start": 22.777,
+        "end": 26.211,
+        "text": "Compressing the notebook allows longer conversations."
+      },
+      {
+        "start": 26.761,
+        "end": 30.196,
+        "text": "But if you compress it too much, the model remembers worse."
+      },
+      {
+        "start": 31.196,
+        "end": 36.721,
+        "text": "Grouping users gets more total work done, in exchange for more complicated scheduling."
+      },
+      {
+        "start": 37.721,
+        "end": 42.799,
+        "text": "Speculative decoding uses a fast helper that proposes several words."
+      },
+      {
+        "start": 43.349,
+        "end": 45.823,
+        "text": "Then the big model checks them all at once."
+      },
+      {
+        "start": 46.823,
+        "end": 49.49,
+        "text": "Some models are made of several specialists."
+      },
+      {
+        "start": 50.04,
+        "end": 55.053,
+        "text": "Grouping the words by specialist avoids loading the same weights again and again."
+      },
+      {
+        "start": 56.053,
+        "end": 58.421,
+        "text": "Each trick attacks a different bottleneck."
+      },
+      {
+        "start": 58.971,
+        "end": 60.806,
+        "text": "And each one carries a risk."
+      },
+      {
+        "start": 61.806,
+        "end": 64.729,
+        "text": "The right question is not whether a trick is good."
+      },
+      {
+        "start": 65.729,
+        "end": 73.857,
+        "text": "The right question is: which bottleneck does it attack, measured in what shape, and what test proves the answers are still the same?"
+      }
+    ],
+    "beats": [
+      {
+        "t": 0.0,
+        "title": "Six levers, one question",
+        "detail": "Every lever attacks a specific bottleneck."
+      },
+      {
+        "t": 5.98,
+        "title": "Quantization",
+        "detail": "Fewer bytes per weight: helps memory-bound decode and makes bigger models fit."
+      },
+      {
+        "t": 14.85,
+        "title": "Better kernels",
+        "detail": "Same math with fewer wasted instructions or memory moves."
+      },
+      {
+        "t": 22.53,
+        "title": "KV compression",
+        "detail": "A smaller notebook allows longer context, until recall suffers."
+      },
+      {
+        "t": 30.95,
+        "title": "Batching",
+        "detail": "One weight fetch, many users: throughput up, scheduling harder."
+      },
+      {
+        "t": 37.47,
+        "title": "Speculative decoding",
+        "detail": "A cheap draft proposes tokens; the main model verifies them in one pass."
+      },
+      {
+        "t": 46.57,
+        "title": "MoE grouping",
+        "detail": "Group tokens by expert to avoid loading the same expert weights repeatedly."
+      },
+      {
+        "t": 61.56,
+        "title": "The right question",
+        "detail": "Which bottleneck, under what shape, with what evidence the output matches."
+      }
+    ],
+    "es": {
+      "title": "El mapa de palancas de optimizaci\u00f3n",
+      "video": "concepts/15-measure-and-optimize/c2.es.mp4",
+      "poster": "concepts/15-measure-and-optimize/c2.es.jpg",
+      "vtt": "concepts/15-measure-and-optimize/c2.es.vtt",
+      "duration": 80.61,
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 5.31,
+          "text": "Con la forma de la medici\u00f3n clara, el mapa de trucos se entiende mejor."
+        },
+        {
+          "start": 6.31,
+          "end": 9.584,
+          "text": "La cuantizaci\u00f3n guarda los pesos con menos cifras."
+        },
+        {
+          "start": 10.134,
+          "end": 14.836,
+          "text": "Ocupan menos memoria, se leen m\u00e1s r\u00e1pido, y caben modelos m\u00e1s grandes."
+        },
+        {
+          "start": 15.836,
+          "end": 22.233,
+          "text": "Un kernel mejor es un programa de la tarjeta gr\u00e1fica que hace la misma cuenta con menos pasos in\u00fatiles."
+        },
+        {
+          "start": 23.233,
+          "end": 27.122,
+          "text": "Comprimir el cuaderno de notas permite conversaciones m\u00e1s largas."
+        },
+        {
+          "start": 27.672,
+          "end": 31.248,
+          "text": "Pero si se comprime demasiado, el modelo recuerda peor."
+        },
+        {
+          "start": 32.248,
+          "end": 37.531,
+          "text": "Agrupar usuarios saca m\u00e1s trabajo total, a cambio de una organizaci\u00f3n m\u00e1s complicada."
+        },
+        {
+          "start": 38.531,
+          "end": 43.79,
+          "text": "La decodificaci\u00f3n especulativa usa un ayudante r\u00e1pido que propone varias palabras."
+        },
+        {
+          "start": 44.34,
+          "end": 47.73,
+          "text": "Despu\u00e9s, el modelo grande las comprueba todas de una vez."
+        },
+        {
+          "start": 48.73,
+          "end": 52.48,
+          "text": "Algunos modelos est\u00e1n hechos de varios especialistas."
+        },
+        {
+          "start": 53.03,
+          "end": 58.545,
+          "text": "Agrupar las palabras por especialista evita cargar los mismos pesos una y otra vez."
+        },
+        {
+          "start": 59.545,
+          "end": 62.297,
+          "text": "Cada truco ataca un cuello de botella distinto."
+        },
+        {
+          "start": 62.847,
+          "end": 64.588,
+          "text": "Y cada uno tiene un riesgo."
+        },
+        {
+          "start": 65.588,
+          "end": 68.583,
+          "text": "La pregunta correcta no es si un truco es bueno."
+        },
+        {
+          "start": 69.583,
+          "end": 78.21,
+          "text": "La pregunta correcta es: \u00bfqu\u00e9 cuello de botella ataca, medido de qu\u00e9 forma, y qu\u00e9 prueba demuestra que las respuestas siguen siendo las mismas?"
+        }
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "title": "Seis palancas, una pregunta",
+          "detail": "Cada palanca ataca un cuello de botella concreto."
+        },
+        {
+          "t": 6.06,
+          "title": "Cuantizaci\u00f3n",
+          "detail": "Menos bytes por peso: ayuda a la decodificaci\u00f3n limitada por memoria y hace caber modelos m\u00e1s grandes."
+        },
+        {
+          "t": 15.59,
+          "title": "Mejores kernels",
+          "detail": "La misma cuenta con menos instrucciones o movimientos de memoria desperdiciados."
+        },
+        {
+          "t": 22.98,
+          "title": "Compresi\u00f3n KV",
+          "detail": "Un cuaderno m\u00e1s peque\u00f1o permite m\u00e1s contexto, hasta que falla la memoria."
+        },
+        {
+          "t": 32.0,
+          "title": "Batching",
+          "detail": "Una lectura de pesos, muchos usuarios: m\u00e1s rendimiento, planificaci\u00f3n m\u00e1s dif\u00edcil."
+        },
+        {
+          "t": 38.28,
+          "title": "Decodificaci\u00f3n especulativa",
+          "detail": "Un borrador barato propone tokens; el modelo principal los verifica en una pasada."
+        },
+        {
+          "t": 48.48,
+          "title": "Agrupaci\u00f3n MoE",
+          "detail": "Agrupa tokens por experto para no cargar los mismos pesos una y otra vez."
+        },
+        {
+          "t": 65.34,
+          "title": "La pregunta correcta",
+          "detail": "Qu\u00e9 cuello de botella, con qu\u00e9 forma y con qu\u00e9 evidencia de que la salida coincide."
+        }
+      ]
+    }
+  }
+]

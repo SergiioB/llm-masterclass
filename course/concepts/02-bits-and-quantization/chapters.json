@@ -1,0 +1,169 @@
+[
+  {
+    "k": 1,
+    "scene": 3,
+    "title": "What is a bit? From 65,536 patterns to 16 notches",
+    "video": "concepts/02-bits-and-quantization/c1.mp4",
+    "poster": "concepts/02-bits-and-quantization/c1.jpg",
+    "vtt": "concepts/02-bits-and-quantization/c1.vtt",
+    "duration": 78.159,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 4.763,
+        "text": "So how do you shrink a number from sixteen bits down to four bits?"
+      },
+      {
+        "start": 5.183,
+        "end": 8.063,
+        "text": "Let's make sure the word bit feels completely concrete."
+      },
+      {
+        "start": 8.483,
+        "end": 13.283,
+        "text": "One bit is just a single light switch: zero or one, giving two choices."
+      },
+      {
+        "start": 13.703,
+        "end": 16.519,
+        "text": "Two bits give two times two, four choices."
+      },
+      {
+        "start": 16.939,
+        "end": 18.965,
+        "text": "Four bits give sixteen choices."
+      },
+      {
+        "start": 19.385,
+        "end": 21.604,
+        "text": "Eight bits give two hundred fifty-six."
+      },
+      {
+        "start": 22.024,
+        "end": 27.208,
+        "text": "And sixteen bits give sixty-five thousand five hundred thirty-six distinct patterns."
+      },
+      {
+        "start": 27.628,
+        "end": 31.681,
+        "text": "Every extra bit simply doubles the number of choices on your ruler."
+      },
+      {
+        "start": 32.101,
+        "end": 35.28,
+        "text": "Now here is an honest detail many explainers skip."
+      },
+      {
+        "start": 35.7,
+        "end": 40.201,
+        "text": "A sixteen-bit floating-point ruler does not space its notches evenly."
+      },
+      {
+        "start": 40.621,
+        "end": 48.365,
+        "text": "It packs millions of ultra-fine notches near zero and spreads them wider for large values, like a logarithmic ruler."
+      },
+      {
+        "start": 48.785,
+        "end": 56.721,
+        "text": "A four-bit integer ruler is much simpler: just sixteen evenly spaced notches, labeled minus eight through plus seven."
+      },
+      {
+        "start": 57.141,
+        "end": 60.192,
+        "text": "Why sixteen instead of minus eight to plus eight?"
+      },
+      {
+        "start": 60.612,
+        "end": 66.948,
+        "text": "Because zero takes one of the sixteen slots, leaving eight negative slots and seven positive ones."
+      },
+      {
+        "start": 67.368,
+        "end": 73.427,
+        "text": "Trading sixty-five thousand patterns for sixteen notches shrinks the file four times smaller."
+      },
+      {
+        "start": 73.847,
+        "end": 75.959,
+        "text": "Now let's test that ruler by hand."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 4,
+    "title": "Rounding knobs by hand (worked example)",
+    "video": "concepts/02-bits-and-quantization/c2.mp4",
+    "poster": "concepts/02-bits-and-quantization/c2.jpg",
+    "vtt": "concepts/02-bits-and-quantization/c2.vtt",
+    "duration": 87.971,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 7.813,
+        "text": "Quantization sounds intimidating, yet the recipe has just three steps of basic division and rounding."
+      },
+      {
+        "start": 8.233,
+        "end": 17.044,
+        "text": "Let's work through a real set of sixteen smooth knobs, all sitting gently between minus zero point five and plus zero point five."
+      },
+      {
+        "start": 17.464,
+        "end": 20.323,
+        "text": "Step one: choose the spacing between notches."
+      },
+      {
+        "start": 20.743,
+        "end": 27.697,
+        "text": "Take the biggest magnitude in the group, zero point five, and divide by seven, the highest positive notch."
+      },
+      {
+        "start": 28.117,
+        "end": 33.323,
+        "text": "Zero point five divided by seven equals zero point zero seven one."
+      },
+      {
+        "start": 33.743,
+        "end": 35.3,
+        "text": "That is one ruler step."
+      },
+      {
+        "start": 35.72,
+        "end": 40.797,
+        "text": "Step two: divide each knob by that step and round to the nearest whole number."
+      },
+      {
+        "start": 41.217,
+        "end": 51.159,
+        "text": "Take plus zero point three five: divide by zero point zero seven one, you get four point nine three, which rounds cleanly to notch plus five."
+      },
+      {
+        "start": 51.579,
+        "end": 61.285,
+        "text": "Take minus zero point two two: divide by zero point zero seven one, you get minus three point one, which rounds to notch minus three."
+      },
+      {
+        "start": 61.705,
+        "end": 66.015,
+        "text": "Take plus zero point four eight: it lands right on notch plus seven."
+      },
+      {
+        "start": 66.435,
+        "end": 72.493,
+        "text": "Step three: whenever the AI needs that knob later, multiply the notch back by the spacing."
+      },
+      {
+        "start": 72.913,
+        "end": 80.871,
+        "text": "Five times zero point zero seven one gives zero point three five five, within half a hundredth of the original."
+      },
+      {
+        "start": 81.291,
+        "end": 85.771,
+        "text": "When knobs are smooth, four-bit rounding keeps nearly every bit of detail."
+      }
+    ]
+  }
+]

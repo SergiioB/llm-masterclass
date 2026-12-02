@@ -1,0 +1,290 @@
+[
+  {
+    "k": 1,
+    "scene": 7,
+    "title": "Mixing 4 knobs by hand (the Hadamard trick)",
+    "video": "concepts/04-hadamard-mixing/c1.mp4",
+    "poster": "concepts/04-hadamard-mixing/c1.jpg",
+    "vtt": "concepts/04-hadamard-mixing/c1.vtt",
+    "duration": 90.896,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 5.445,
+        "text": "So how do you tame a giant spike without throwing away any information?"
+      },
+      {
+        "start": 5.865,
+        "end": 8.916,
+        "text": "Trick number one: mix the knobs before you round them."
+      },
+      {
+        "start": 9.336,
+        "end": 20.899,
+        "text": "This uses a classic mathematical pattern called a Hadamard transform, and the magic is that it uses nothing but additions and subtractions, zero slow multiplications."
+      },
+      {
+        "start": 21.319,
+        "end": 26.929,
+        "text": "Let's trace a four-knob example completely by hand: ten, zero, zero, zero."
+      },
+      {
+        "start": 27.349,
+        "end": 29.099,
+        "text": "Stage one pairs neighbors."
+      },
+      {
+        "start": 29.519,
+        "end": 34.276,
+        "text": "Add ten plus zero to get ten, and subtract ten minus zero to get ten."
+      },
+      {
+        "start": 34.696,
+        "end": 36.893,
+        "text": "The bottom pair is zero and zero."
+      },
+      {
+        "start": 37.313,
+        "end": 40.023,
+        "text": "Already, the spike has split across two lanes."
+      },
+      {
+        "start": 40.443,
+        "end": 42.512,
+        "text": "Stage two pairs across halves."
+      },
+      {
+        "start": 42.932,
+        "end": 46.943,
+        "text": "Add lane zero plus lane two, ten plus zero equals ten."
+      },
+      {
+        "start": 47.363,
+        "end": 51.885,
+        "text": "Subtract lane zero minus lane two, ten minus zero equals ten."
+      },
+      {
+        "start": 52.305,
+        "end": 54.289,
+        "text": "Do the same for lanes one and three."
+      },
+      {
+        "start": 54.709,
+        "end": 56.629,
+        "text": "Now all four lanes hold ten."
+      },
+      {
+        "start": 57.049,
+        "end": 63.087,
+        "text": "Finally, divide by two, which is the square root of four, to keep the total energy unchanged."
+      },
+      {
+        "start": 63.507,
+        "end": 65.896,
+        "text": "We land on five, five, five, five."
+      },
+      {
+        "start": 66.316,
+        "end": 69.196,
+        "text": "Check the energy: ten squared is one hundred."
+      },
+      {
+        "start": 69.616,
+        "end": 75.867,
+        "text": "And five squared plus five squared plus five squared plus five squared is still exactly one hundred!"
+      },
+      {
+        "start": 76.287,
+        "end": 79.38,
+        "text": "Yet the peak dropped in half, from ten down to five."
+      },
+      {
+        "start": 79.8,
+        "end": 88.696,
+        "text": "Across sixteen knobs, the peak drops four times smaller, from ten down to two point five, shrinking the ruler so the quiet knobs survive."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 8,
+    "title": "Why mixing never scrambles the answer",
+    "video": "concepts/04-hadamard-mixing/c2.mp4",
+    "poster": "concepts/04-hadamard-mixing/c2.jpg",
+    "vtt": "concepts/04-hadamard-mixing/c2.vtt",
+    "duration": 99.073,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 2.309,
+        "text": "Wait a second."
+      },
+      {
+        "start": 2.729,
+        "end": 11.796,
+        "text": "A sharp viewer should immediately stop and ask: if you blend all the knobs together before saving them, why doesn't that scramble the AI's answer?"
+      },
+      {
+        "start": 12.216,
+        "end": 16.355,
+        "text": "Let's prove it first on two real numbers, so you can feel it in your bones."
+      },
+      {
+        "start": 16.775,
+        "end": 22.3,
+        "text": "Suppose our original knobs are ten and zero, and our live input numbers are two and three."
+      },
+      {
+        "start": 22.72,
+        "end": 27.776,
+        "text": "Multiply and add: ten times two plus zero times three equals twenty."
+      },
+      {
+        "start": 28.196,
+        "end": 30.287,
+        "text": "Remember that target: twenty."
+      },
+      {
+        "start": 30.707,
+        "end": 39.816,
+        "text": "Now mix the knobs with a two-by-two Hadamard: add and subtract, then divide by the square root of two, about one point four one four."
+      },
+      {
+        "start": 40.236,
+        "end": 42.924,
+        "text": "Both knobs become seven point zero seven."
+      },
+      {
+        "start": 43.344,
+        "end": 47.504,
+        "text": "Now apply that exact same mix to the incoming inputs two and three."
+      },
+      {
+        "start": 47.924,
+        "end": 53.001,
+        "text": "Two plus three divided by square root of two gives plus three point five four."
+      },
+      {
+        "start": 53.421,
+        "end": 58.989,
+        "text": "Two minus three divided by square root of two gives minus zero point seven one."
+      },
+      {
+        "start": 59.409,
+        "end": 62.46,
+        "text": "Now multiply the mixed knobs by the mixed inputs."
+      },
+      {
+        "start": 62.88,
+        "end": 67.915,
+        "text": "Seven point zero seven times three point five four equals twenty-five."
+      },
+      {
+        "start": 68.335,
+        "end": 74.159,
+        "text": "Seven point zero seven times minus zero point seven one equals minus five."
+      },
+      {
+        "start": 74.579,
+        "end": 76.968,
+        "text": "Twenty-five minus five equals twenty."
+      },
+      {
+        "start": 77.388,
+        "end": 78.647,
+        "text": "An exact match!"
+      },
+      {
+        "start": 79.067,
+        "end": 89.648,
+        "text": "In linear algebra, a reversible energy-preserving mix like this is called an orthogonal transform: H times H transpose equals the identity."
+      },
+      {
+        "start": 90.068,
+        "end": 96.873,
+        "text": "Mix the stored knobs once offline, mix live inputs on the fly, and the two mixes cancel out cleanly."
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "scene": 9,
+    "title": "One mix per block: why 64 beats 128 on a 704-wide layer",
+    "video": "concepts/04-hadamard-mixing/c3.mp4",
+    "poster": "concepts/04-hadamard-mixing/c3.jpg",
+    "vtt": "concepts/04-hadamard-mixing/c3.vtt",
+    "duration": 83.121,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 6.555,
+        "text": "There is one very practical engineering detail to get right with Hadamard mixing."
+      },
+      {
+        "start": 6.975,
+        "end": 10.9,
+        "text": "A real neural network layer can be thousands of knobs wide."
+      },
+      {
+        "start": 11.32,
+        "end": 13.859,
+        "text": "You do not mix all of them in one giant lump."
+      },
+      {
+        "start": 14.279,
+        "end": 25.5,
+        "text": "Instead, you slice the layer into fixed power-of-two blocks, like sixty-four or one hundred twenty-eight knobs at a time, and run one fast butterfly mix inside each block."
+      },
+      {
+        "start": 25.92,
+        "end": 31.381,
+        "text": "Look at what happens on a real layer from our model whose width is seven hundred four knobs."
+      },
+      {
+        "start": 31.801,
+        "end": 34.681,
+        "text": "Try block size one hundred twenty-eight first."
+      },
+      {
+        "start": 35.101,
+        "end": 38.344,
+        "text": "Five full blocks take you to six hundred forty knobs."
+      },
+      {
+        "start": 38.764,
+        "end": 42.263,
+        "text": "That leaves a sixty-four-knob tail hanging off the right edge."
+      },
+      {
+        "start": 42.683,
+        "end": 51.259,
+        "text": "Because it is only half a block, the mixing code has to pad it with zeros or fall back to an unmixed slow path, breaking uniformity."
+      },
+      {
+        "start": 51.679,
+        "end": 53.791,
+        "text": "Now try block size sixty-four."
+      },
+      {
+        "start": 54.211,
+        "end": 59.288,
+        "text": "Eleven blocks times sixty-four equals seven hundred four, with zero remainder."
+      },
+      {
+        "start": 59.708,
+        "end": 66.513,
+        "text": "Every single knob sits inside an exact full block, and every block gets the same clean butterfly mix."
+      },
+      {
+        "start": 66.933,
+        "end": 76.96,
+        "text": "Notice the trade-off: bigger blocks spread spikes across more neighbors, while smaller blocks fit more layer widths cleanly and stay faster in tiny on-chip memory."
+      },
+      {
+        "start": 77.38,
+        "end": 80.921,
+        "text": "Always check that your block size divides the layer width."
+      }
+    ]
+  }
+]

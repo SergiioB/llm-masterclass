@@ -1,0 +1,210 @@
+[
+  {
+    "k": 1,
+    "scene": 15,
+    "title": "What is Mixture of Experts? (And the naive reload trap)",
+    "video": "concepts/07-moe-team-grouping/c1.mp4",
+    "poster": "concepts/07-moe-team-grouping/c1.jpg",
+    "vtt": "concepts/07-moe-team-grouping/c1.vtt",
+    "duration": 77.7,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 8.987,
+        "text": "Our next trick, trick number three, tackles a wildly popular modern AI architecture called Mixture of Experts."
+      },
+      {
+        "start": 9.407,
+        "end": 15.465,
+        "text": "In a traditional dense model, every single word wakes up every single knob in the entire network."
+      },
+      {
+        "start": 15.885,
+        "end": 19.704,
+        "text": "A Mixture of Experts model works more like a hospital clinic."
+      },
+      {
+        "start": 20.124,
+        "end": 38.236,
+        "text": "Instead of every patient seeing every doctor in the building, a tiny receptionist called the router glances at each incoming word and sends it to just one or two specialist teams: maybe Team One for code, Team Two for math, Team Three for story, and Team Four for logic."
+      },
+      {
+        "start": 38.656,
+        "end": 44.864,
+        "text": "That keeps the total math small, yet it creates a nasty memory-pipe trap if you run it naively."
+      },
+      {
+        "start": 45.284,
+        "end": 56.783,
+        "text": "Watch twenty-four words arrive in mixed-up sentence order: word zero wants Team Two, word one wants Team Four, word two wants Team One, word three wants Team Two again."
+      },
+      {
+        "start": 57.203,
+        "end": 69.896,
+        "text": "If the GPU processes words in arrival order, it hauls Team Two's knobs across the memory pipe, drops them, loads Team Four, loads Team One, and then hauls Team Two all over again."
+      },
+      {
+        "start": 70.316,
+        "end": 75.5,
+        "text": "Twenty-four words cause twenty-four separate memory loads, thrashing the delivery truck."
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "scene": 16,
+    "title": "Sorting words on the GPU in 3 simple steps",
+    "video": "concepts/07-moe-team-grouping/c2.mp4",
+    "poster": "concepts/07-moe-team-grouping/c2.jpg",
+    "vtt": "concepts/07-moe-team-grouping/c2.vtt",
+    "duration": 82.489,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 4.955,
+        "text": "How do you stop reloading the same specialist team over and over?"
+      },
+      {
+        "start": 5.375,
+        "end": 8.041,
+        "text": "Group the words by team before you touch the weights!"
+      },
+      {
+        "start": 8.461,
+        "end": 16.291,
+        "text": "And crucially, do that grouping directly inside GPU memory so you never waste time copying data back to the CPU."
+      },
+      {
+        "start": 16.711,
+        "end": 18.844,
+        "text": "It takes three crystal-clear steps."
+      },
+      {
+        "start": 19.264,
+        "end": 22.763,
+        "text": "Step one: count how many words want each specialist team."
+      },
+      {
+        "start": 23.183,
+        "end": 31.631,
+        "text": "Look at our twenty-four-word batch: seven words want Team One, five want Team Two, eight want Team Three, and four want Team Four."
+      },
+      {
+        "start": 32.051,
+        "end": 36.787,
+        "text": "Check the sum: seven plus five plus eight plus four equals twenty-four."
+      },
+      {
+        "start": 37.207,
+        "end": 44.716,
+        "text": "Step two: add those counts up to assign each team its starting parking slot, an operation engineers call a prefix sum."
+      },
+      {
+        "start": 45.136,
+        "end": 49.211,
+        "text": "Team One starts at slot zero and gets slots zero through six."
+      },
+      {
+        "start": 49.631,
+        "end": 51.359,
+        "text": "Team Two starts at seven."
+      },
+      {
+        "start": 51.779,
+        "end": 55.085,
+        "text": "Team Three starts at seven plus five, which is twelve."
+      },
+      {
+        "start": 55.505,
+        "end": 58.727,
+        "text": "Team Four starts at twelve plus eight, which is twenty."
+      },
+      {
+        "start": 59.147,
+        "end": 63.477,
+        "text": "Step three: scatter every word directly into its team's reserved block."
+      },
+      {
+        "start": 63.897,
+        "end": 67.396,
+        "text": "Now all seven Team One words sit side by side."
+      },
+      {
+        "start": 67.816,
+        "end": 76.84,
+        "text": "The GPU loads Team One's knobs once, finishes all seven words, then loads Team Two once, Team Three once, and Team Four once."
+      },
+      {
+        "start": 77.26,
+        "end": 80.289,
+        "text": "Twenty-four memory loads drop straight down to four."
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "scene": 17,
+    "title": "Why answers stay identical, and the batch-size trade-off",
+    "video": "concepts/07-moe-team-grouping/c3.mp4",
+    "poster": "concepts/07-moe-team-grouping/c3.jpg",
+    "vtt": "concepts/07-moe-team-grouping/c3.vtt",
+    "duration": 88.475,
+    "cues": [
+      {
+        "start": 1.2,
+        "end": 3.867,
+        "text": "Two natural questions pop up immediately."
+      },
+      {
+        "start": 4.287,
+        "end": 10.239,
+        "text": "First: if we shuffled the order of the words to group them by team, did we change the AI's answer?"
+      },
+      {
+        "start": 10.659,
+        "end": 12.195,
+        "text": "Not by a single bit!"
+      },
+      {
+        "start": 12.615,
+        "end": 22.599,
+        "text": "Each word is processed independently inside its specialist layer, and the GPU keeps a simple ticket stub recording each word's original position."
+      },
+      {
+        "start": 23.019,
+        "end": 28.8,
+        "text": "Once the specialists finish, every output slides right back into its original sentence slot."
+      },
+      {
+        "start": 29.22,
+        "end": 35.343,
+        "text": "That property is called permutation invariance: exact same math, exact same output."
+      },
+      {
+        "start": 35.763,
+        "end": 47.453,
+        "text": "Second: if loads dropped six times, from twenty-four down to four, why is the measured real-world speedup on our B70 around three point five times instead of six times?"
+      },
+      {
+        "start": 47.873,
+        "end": 58.924,
+        "text": "Honest answer: grouping eliminates repeated weight loads, yet the GPU still pays for the tiny sort, the actual arithmetic, and reading the inputs and outputs."
+      },
+      {
+        "start": 59.344,
+        "end": 64.357,
+        "text": "And check our GPU one-oh-one rule one more time for the batch-size trade-off."
+      },
+      {
+        "start": 64.777,
+        "end": 75.551,
+        "text": "On small batches, from one to thirty-two words, the GPU is memory-limited, so compact four-bit knobs win hands down because they move four times fewer bytes."
+      },
+      {
+        "start": 75.971,
+        "end": 86.275,
+        "text": "On huge batches, once hundreds of words share each team, the layer flips to math-limited, and plain sixteen-bit knobs without unpacking overhead take the lead."
+      }
+    ]
+  }
+]

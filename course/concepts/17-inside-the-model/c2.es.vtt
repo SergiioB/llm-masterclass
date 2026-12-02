@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.494 line:78% position:50% align:center
+Ahora abramos una sola capa del modelo y sigamos a un único token mientras la atraviesa.
+
+2
+00:00:07.494 --> 00:00:12.510 line:78% position:50% align:center
+Imagina que cada token viaja por su propio carril, de abajo hacia arriba del modelo.
+
+3
+00:00:13.060 --> 00:00:15.753 line:78% position:50% align:center
+Ese carril se llama flujo residual.
+
+4
+00:00:16.753 --> 00:00:23.092 line:78% position:50% align:center
+Cada bloque del modelo lee lo que hay en el carril, calcula algo, y suma su resultado de vuelta al carril.
+
+5
+00:00:24.092 --> 00:00:25.822 line:78% position:50% align:center
+Nunca se borra lo anterior.
+
+6
+00:00:26.372 --> 00:00:28.694 line:78% position:50% align:center
+Los pequeños cambios se van acumulando.
+
+7
+00:00:29.694 --> 00:00:37.333 line:78% position:50% align:center
+Primero, un paso de normalización ajusta el tamaño de los números, para que no crezcan demasiado ni se queden demasiado pequeños.
+
+8
+00:00:38.333 --> 00:00:44.951 line:78% position:50% align:center
+Después, la atención deja que este token recoja información de los carriles de las palabras anteriores.
+
+9
+00:00:45.501 --> 00:00:47.881 line:78% position:50% align:center
+Ese resultado se suma a su carril.
+
+10
+00:00:48.881 --> 00:00:52.004 line:78% position:50% align:center
+Luego viene una pequeña calculadora para cada token.
+
+11
+00:00:52.554 --> 00:00:54.215 line:78% position:50% align:center
+Se llama red de avance.
+
+12
+00:00:55.215 --> 00:00:59.034 line:78% position:50% align:center
+Primero ensancha la lista de números, unas tres o cuatro veces.
+
+13
+00:00:59.584 --> 00:01:04.205 line:78% position:50% align:center
+Luego pasa por un filtro que deja pasar unas señales y apaga otras.
+
+14
+00:01:04.755 --> 00:01:07.147 line:78% position:50% align:center
+Y al final la vuelve a estrechar.
+
+15
+00:01:08.147 --> 00:01:12.419 line:78% position:50% align:center
+Puedes imaginar esa parte ancha como miles de pequeños detectores.
+
+16
+00:01:12.969 --> 00:01:17.427 line:78% position:50% align:center
+Cada uno se enciende cuando reconoce algo que aprendió durante el entrenamiento.
+
+17
+00:01:18.427 --> 00:01:20.146 line:78% position:50% align:center
+Esa es una capa completa.
+
+18
+00:01:20.696 --> 00:01:23.029 line:78% position:50% align:center
+Normalizar, mirar atrás, sumar.
+
+19
+00:01:23.579 --> 00:01:26.470 line:78% position:50% align:center
+Y después normalizar, transformar, sumar.
+
+20
+00:01:27.470 --> 00:01:30.361 line:78% position:50% align:center
+Un modelo grande apila decenas de estas capas.
+
+21
+00:01:30.911 --> 00:01:33.384 line:78% position:50% align:center
+Y cada capa tiene sus propios pesos.
+
+22
+00:01:34.384 --> 00:01:39.214 line:78% position:50% align:center
+Las primeras capas suelen ocuparse de la ortografía y de la gramática cercana.
+
+23
+00:01:39.764 --> 00:01:44.605 line:78% position:50% align:center
+Las últimas construyen ideas más abstractas y preparan la siguiente palabra.
+
+24
+00:01:45.605 --> 00:01:52.234 line:78% position:50% align:center
+Arriba del todo, la lista final del último token se compara con una fila por cada palabra del vocabulario.
+
+25
+00:01:52.784 --> 00:01:55.954 line:78% position:50% align:center
+Así sale una puntuación para cada palabra posible.
+
+26
+00:01:56.954 --> 00:01:59.496 line:78% position:50% align:center
+Y aquí está la clave de la velocidad.
+
+27
+00:02:00.046 --> 00:02:05.364 line:78% position:50% align:center
+Para escribir cada palabra nueva, el modelo tiene que leer todos sus pesos desde la memoria.
+
+28
+00:02:05.914 --> 00:02:10.790 line:78% position:50% align:center
+Por eso, el tamaño de los pesos y la velocidad de la memoria importan tanto.

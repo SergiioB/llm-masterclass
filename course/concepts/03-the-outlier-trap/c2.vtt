@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:12.677 line:78% position:50% align:center
+Let's run the exact same three-step rounding recipe with our new stretched step of one point four three, and watch what happens to those same three small knobs from two minutes ago.
+
+2
+00:00:13.097 --> 00:00:15.636 line:78% position:50% align:center
+First, take plus zero point three five.
+
+3
+00:00:16.056 --> 00:00:19.597 line:78% position:50% align:center
+Divide zero point three five by one point four three.
+
+4
+00:00:20.017 --> 00:00:21.831 line:78% position:50% align:center
+You get zero point two four.
+
+5
+00:00:22.251 --> 00:00:26.624 line:78% position:50% align:center
+Round zero point two four to the nearest whole number, and you get zero.
+
+6
+00:00:27.044 --> 00:00:30.521 line:78% position:50% align:center
+Multiply back by one point four three: still zero.
+
+7
+00:00:30.941 --> 00:00:33.928 line:78% position:50% align:center
+One hundred percent of that knob's value is gone.
+
+8
+00:00:34.348 --> 00:00:37.036 line:78% position:50% align:center
+Next, take minus zero point two two.
+
+9
+00:00:37.456 --> 00:00:41.659 line:78% position:50% align:center
+Divide by one point four three: minus zero point one five.
+
+10
+00:00:42.079 --> 00:00:43.316 line:78% position:50% align:center
+Rounds to zero.
+
+11
+00:00:43.736 --> 00:00:48.579 line:78% position:50% align:center
+Take plus zero point four eight, almost the largest normal knob in the group.
+
+12
+00:00:48.999 --> 00:00:52.860 line:78% position:50% align:center
+Divide by one point four three: plus zero point three four.
+
+13
+00:00:53.280 --> 00:00:54.944 line:78% position:50% align:center
+Still less than half a notch.
+
+14
+00:00:55.364 --> 00:00:56.857 line:78% position:50% align:center
+Still rounds to zero.
+
+15
+00:00:57.277 --> 00:01:07.411 line:78% position:50% align:center
+In fact, any knob between minus zero point seven one and plus zero point seven one falls inside the dead zone and gets erased completely.
+
+16
+00:01:07.831 --> 00:01:11.393 line:78% position:50% align:center
+Out of sixteen notches on our ruler, fourteen sit empty.
+
+17
+00:01:11.813 --> 00:01:14.992 line:78% position:50% align:center
+Only notch plus seven and notch zero get used.
+
+18
+00:01:15.412 --> 00:01:20.084 line:78% position:50% align:center
+And remember our plain definition of error: true knob minus rounded knob.
+
+19
+00:01:20.504 --> 00:01:26.627 line:78% position:50% align:center
+When fifteen knobs round to zero, all the subtle grammar and facts stored in them become pure error.

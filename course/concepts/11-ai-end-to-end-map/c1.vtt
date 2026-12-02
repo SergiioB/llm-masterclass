@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.936 line:78% position:50% align:center
+Let's follow, without hurrying, one complete trip inside an AI chat.
+
+2
+00:00:06.486 --> 00:00:10.689 line:78% position:50% align:center
+Before we talk about tricks and speed, it helps to see the whole road.
+
+3
+00:00:11.689 --> 00:00:14.803 line:78% position:50% align:center
+It all starts when you type a sentence and press Enter.
+
+4
+00:00:15.803 --> 00:00:18.534 line:78% position:50% align:center
+The first step is not intelligent at all.
+
+5
+00:00:19.534 --> 00:00:21.177 line:78% position:50% align:center
+It is pure bookkeeping.
+
+6
+00:00:21.727 --> 00:00:25.780 line:78% position:50% align:center
+The computer only sees characters, and every character is a number.
+
+7
+00:00:26.780 --> 00:00:31.004 line:78% position:50% align:center
+A program called a tokenizer cuts your text into small pieces.
+
+8
+00:00:31.554 --> 00:00:33.389 line:78% position:50% align:center
+We call each piece a token.
+
+9
+00:00:34.389 --> 00:00:36.778 line:78% position:50% align:center
+Sometimes a token is a whole word.
+
+10
+00:00:37.328 --> 00:00:41.275 line:78% position:50% align:center
+Sometimes it is half a word, a punctuation mark, or a space.
+
+11
+00:00:42.275 --> 00:00:46.029 line:78% position:50% align:center
+Each token has an ID number, like a membership number.
+
+12
+00:00:46.579 --> 00:00:49.630 line:78% position:50% align:center
+So your sentence becomes a short list of numbers.
+
+13
+00:00:50.630 --> 00:00:53.361 line:78% position:50% align:center
+That ID number says nothing about meaning.
+
+14
+00:00:53.911 --> 00:00:58.519 line:78% position:50% align:center
+So a table swaps each number for a longer list of numbers, called a vector.
+
+15
+00:00:59.069 --> 00:01:01.415 line:78% position:50% align:center
+That list does hold clues about meaning.
+
+16
+00:01:02.415 --> 00:01:04.826 line:78% position:50% align:center
+Those vectors enter a stack of layers.
+
+17
+00:01:05.376 --> 00:01:11.563 line:78% position:50% align:center
+Each layer is one stage of calculation, and the model has many of them, one on top of another.
+
+18
+00:01:12.563 --> 00:01:14.611 line:78% position:50% align:center
+Two things happen in every layer.
+
+19
+00:01:15.161 --> 00:01:19.705 line:78% position:50% align:center
+First, each token looks at the earlier words to understand the context.
+
+20
+00:01:20.255 --> 00:01:21.855 line:78% position:50% align:center
+That is called attention.
+
+21
+00:01:22.405 --> 00:01:26.074 line:78% position:50% align:center
+Then a small calculator adjusts each token on its own.
+
+22
+00:01:27.074 --> 00:01:31.917 line:78% position:50% align:center
+After the last layer, the model gives a score to every word that could come next.
+
+23
+00:01:32.917 --> 00:01:34.538 line:78% position:50% align:center
+Those scores are still raw.
+
+24
+00:01:35.088 --> 00:01:36.624 line:78% position:50% align:center
+They are called logits.
+
+25
+00:01:37.624 --> 00:01:41.635 line:78% position:50% align:center
+A calculation called softmax turns them into percentages.
+
+26
+00:01:42.185 --> 00:01:44.531 line:78% position:50% align:center
+Together, they add up to one hundred.
+
+27
+00:01:45.531 --> 00:01:48.070 line:78% position:50% align:center
+Then one single word has to be chosen.
+
+28
+00:01:49.070 --> 00:01:53.358 line:78% position:50% align:center
+The simplest way is to always pick the one with the highest percentage.
+
+29
+00:01:54.358 --> 00:01:59.883 line:78% position:50% align:center
+You can also add a little controlled randomness, so the answers are not always the same.
+
+30
+00:02:00.433 --> 00:02:03.761 line:78% position:50% align:center
+That is what the temperature and top p settings are for.
+
+31
+00:02:04.761 --> 00:02:09.625 line:78% position:50% align:center
+The chosen word is added to the text, and the whole trip repeats for the next word.
+
+32
+00:02:10.625 --> 00:02:12.332 line:78% position:50% align:center
+That is the complete road.
+
+33
+00:02:12.882 --> 00:02:14.482 line:78% position:50% align:center
+From text to tokens.
+
+34
+00:02:15.032 --> 00:02:16.803 line:78% position:50% align:center
+From tokens to vectors.
+
+35
+00:02:17.353 --> 00:02:19.230 line:78% position:50% align:center
+From vectors through the layers.
+
+36
+00:02:19.780 --> 00:02:21.849 line:78% position:50% align:center
+From the layers to percentages.
+
+37
+00:02:22.399 --> 00:02:24.810 line:78% position:50% align:center
+And from percentages to one new word.
