@@ -17,7 +17,7 @@ No background needed. Every technical word is explained the first time it appear
 Each lesson has:
 1. An animated video with captions, step markers and speed control.
 2. **What Karpathy and Turc say:** 1 to 3 verbatim quotes from their lectures, a link that opens the video at that minute, and a plain explanation of how it connects to the lesson.
-3. Steps, the full transcript, key ideas, a quiz, and in some lessons an interactive lab.
+3. Steps, the full transcript, key ideas, a quiz, and in 12 of the 17 topics an interactive lab with numbered things to try: choosing the next word (temperature, top-p), a tokenizer that learns pieces step by step (BPE), training one knob (learning rate), embeddings, context length, batching, outliers, INT8, drift and a 32 GB budget.
 
 The **Sources** button lists every cited lecture and the lessons that cite it.
 
